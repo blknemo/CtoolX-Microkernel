@@ -19,18 +19,9 @@ export default {
     getDomains() {
         return domains
     },
-    // chrome / edge / firefox 浏览器扩展  manifest.json permissions
+    // 宿主 manifest.json 已显式声明 sandbox 插件代发所需的 host_permissions，
+    // 构建期不再注入权限字符串（避免内核构建依赖插件清单）。
     getManifestPermissions() {
-        return domains.map(domain => {
-            domain = domain.trim();
-            const lists = domain.split('.')
-            if (lists.length < 2) {
-                return "";
-            }
-            if (lists.length === 2) {
-                return [`*.${domain}`, domain]
-            }
-            return lists.join(".");
-        }).flat().filter(str => str !== "").map(str => `*://${str}/*`)
+        return [];
     }
 }
