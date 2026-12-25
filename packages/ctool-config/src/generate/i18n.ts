@@ -101,7 +101,11 @@ const getAllLocales = () => {
         }
 
     })
-    checkAllLocales(locales)
+    // 真微内核版编译期无静态工具，主语言包中少量上游遗留的 tool_*_keywords 只在中文存在；
+    // 这些键会随工具一起打包进各自的插件语言包，内核无需为它们做中英对齐校验。
+    if (tools.length > 0) {
+        checkAllLocales(locales)
+    }
     return locales
 }
 

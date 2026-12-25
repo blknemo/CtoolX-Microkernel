@@ -1,228 +1,34 @@
 // 分类 定义
-const _categories = ["encryption", "conversion", "encoder_decoder", "check", "generate", "other"] as const;
+// 真微内核：内核不预置任何分类菜单，分类完全由已安装插件的 category 字段在运行时动态注册。
+// 0 插件时 categories 为空，顶部不会出现一排空菜单；安装第一个插件后才出现它带来的分类。
+const _categories = [] as const;
 
 // 工具 - 功能 - 父目录 定义
-export let _tools = {
-    hash: {
-        feature: ["hash"],
-        parent_directory: "",
-    },
-    aes: {
-        feature: ["encrypt", "decrypt"],
-        parent_directory: "encrypt",
-    },
-    des: {
-        feature: ["encrypt", "decrypt"],
-        parent_directory: "encrypt",
-    },
-    tripleDes: {
-        feature: ["encrypt", "decrypt"],
-        parent_directory: "encrypt",
-    },
-    rc4: {
-        feature: ["encrypt", "decrypt"],
-        parent_directory: "encrypt",
-    },
-    rabbit: {
-        feature: ["encrypt", "decrypt"],
-        parent_directory: "encrypt",
-    },
-    sm2: {
-        feature: ["encrypt", "decrypt", "sign", "verify"],
-        parent_directory: "encrypt",
-    },
-    sm4: {
-        feature: ["encrypt", "decrypt"],
-        parent_directory: "encrypt",
-    },
-    rsa: {
-        feature: ["encrypt", "decrypt"],
-        parent_directory: "encrypt",
-    },
-    sign: {
-        feature: ["sign"],
-        parent_directory: "",
-    },
-    base64: {
-        feature: ["encoder", "decoder"],
-        parent_directory: "",
-    },
-    json: {
-        feature: ["json"],
-        parent_directory: "",
-    },
-    url: {
-        feature: ["encoder", "decoder"],
-        parent_directory: "",
-    },
-    qrCode: {
-        feature: ["generate", "parse"],
-        parent_directory: "",
-    },
-    barcode: {
-        feature: ["barcode"],
-        parent_directory: "",
-    },
-    pinyin: {
-        feature: ["pinyin"],
-        parent_directory: "",
-    },
-    ip: {
-        feature: ["ip"],
-        parent_directory: "",
-    },
-    code: {
-        feature: ["code", "run"],
-        parent_directory: "",
-    },
-    unicode: {
-        feature: ["encoder", "decoder"],
-        parent_directory: "",
-    },
-    radix: {
-        feature: ["radix"],
-        parent_directory: "",
-    },
-    regex: {
-        feature: ["regex"],
-        parent_directory: "",
-    },
-    randomString: {
-        feature: ["randomString"],
-        parent_directory: "",
-    },
-    serialize: {
-        feature: ["serialize"],
-        parent_directory: "",
-    },
-    diffs: {
-        feature: ["diffs"],
-        parent_directory: "",
-    },
-    crontab: {
-        feature: ["crontab"],
-        parent_directory: "",
-    },
-    websocket: {
-        feature: ["websocket"],
-        parent_directory: "",
-    },
-    unit: {
-        feature: ["unit"],
-        parent_directory: "",
-    },
-    time: {
-        feature: ["timestamp", "timezone", "calculator"],
-        parent_directory: "",
-    },
-    uuid: {
-        feature: ["uuid"],
-        parent_directory: "",
-    },
-    ascii: {
-        feature: ["ascii"],
-        parent_directory: "",
-    },
-    variableConversion: {
-        feature: ["variableConversion"],
-        parent_directory: "",
-    },
-    jwt: {
-        feature: ["jwt"],
-        parent_directory: "",
-    },
-    hexString: {
-        feature: ["stringToHex", "hexToString"],
-        parent_directory: "",
-    },
-    text: {
-        feature: ["text"],
-        parent_directory: "",
-    },
-    html: {
-        feature: ["html"],
-        parent_directory: "",
-    },
-    binary: {
-        feature: ["binary"],
-        parent_directory: "",
-    },
-    arm: {
-        feature: ["armToHex", "hexToArm"],
-        parent_directory: "",
-    },
-    bcrypt: {
-        feature: ["bcrypt"],
-        parent_directory: "",
-    },
-    ipcalc: {
-        feature: ["ipv4", "ipv6"],
-        parent_directory: "",
-    },
-    sqlFillParameter: {
-        feature: ["sqlFillParameter"],
-        parent_directory: "",
-    },
-    httpSnippet: {
-        feature: ["httpSnippet"],
-        parent_directory: "",
-    },
-    dataValidation: {
-        feature: ["bcc", "crc", "lrc"],
-        parent_directory: "",
-    },
-    color: {
-        feature: ["color"],
-        parent_directory: "",
-    },
-    hmac: {
-        feature: ["hmac"],
-        parent_directory: "",
-    },
-    gzip: {
-        feature: ["encoder", "decoder"],
-        parent_directory: "",
-    },
-    punycode: {
-        feature: ["encoder", "decoder"],
-        parent_directory: "",
-    },
-    urlParse: {
-        feature: ["urlParse"],
-        parent_directory: "",
-    },
-    asn1: {
-        feature: ["asn1"],
-        parent_directory: "",
-    },
-    dockerCompose: {
-        feature: ["dockerCompose"],
-        parent_directory: "",
-    },
-    zhNumber: {
-        feature: ["zhNumber"],
-        parent_directory: "",
-    },
-} as const;
+/**
+ * 真微内核 · 编译期静态清单（已清空）
+ *
+ * 与 CtoolX 最小改动版的区别：
+ *   最小改动版保留了全部 50+ 内置工具，只在运行时额外追加插件；
+ *   本项目的内核不静态包含任何工具功能，全部 74 个功能由 catalog/ 中的独立单文件 HTML 插件提供，
+ *   用户按需从「插件库」安装后才进入 toolContainer / 路由 / 搜索 / 最近使用。
+ *
+ * 原始 _tools / _categoryTool / _common 已拆成 tools-builder/plugins/<id>/ 下
+ * 74 个自包含插件目录（各含 manifest.json + 源码 + i18n），
+ * 由 tools-builder/builder/build.mjs 逐一编译为独立插件并生成 catalog.json。
+ */
+export let _tools: Record<string, {feature: string[]; parent_directory: string}> = {};
 
-// 分类 配置
-export const _categoryTool: Record<CategoryType, ToolType[]> = {
-    encryption: ["hash", "hmac", "aes", "des", "tripleDes", "rc4", "rabbit", "sm2", "sm4", "rsa", "sign", "base64", "bcrypt"],
-    check: ["sign", "regex", "diffs", "crontab", "bcrypt", "dataValidation"],
-    encoder_decoder: ["base64", "url", "unicode", "jwt", "hexString", "html", "gzip", "asn1", "punycode"],
-    conversion: ["json", "pinyin", "radix", "serialize", "unit", "time", "ascii", "variableConversion", "hexString", "arm", "httpSnippet", "color", "urlParse", "dockerCompose", "zhNumber"],
-    generate: ["qrCode", "barcode", "randomString", "uuid", "binary", "ipcalc", "sqlFillParameter", "httpSnippet"],
-    other: ["ip", "code", "websocket", "unit", "text"],
-};
+// 编译期分类下工具列表为空：分类与工具一样全部由运行时插件注册表动态填充
+export const _categoryTool: Record<string, string[]> = {};
 
-// 默认常用
-export const _common: ToolType[] = ["hash", "json", "base64", "url", "time", "qrCode", "pinyin", "ip", "code", "unicode", "text", "randomString", "diffs"];
-
+// 编译期无默认常用工具：默认常用清单由插件库 catalog.json 的 common 字段下发
+// （见 tools-builder/builder/order.mjs 的 DEFAULT_COMMON），内核源码不再内置任何工具名。
+export const _common: string[] = [];
 
 // ================ 类型定义 ================ //
-export type ToolType = keyof typeof _tools
-export type FeatureType<T extends ToolType = ToolType> = typeof _tools[T]["feature"][number]
-export type CategoryType = typeof _categories[number]
+export type ToolType = string
+export type FeatureType<T extends ToolType = ToolType> = string
+export type CategoryType = typeof _categories[number] | string
 
 export interface ToolInterface<T extends ToolType = ToolType> {
     name: T,
