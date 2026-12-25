@@ -1,0 +1,18 @@
+{
+  "tool_regex": "正则表达式",
+  "regex_common": "常用",
+  "regex_expression": "正则表达式",
+  "regex_replace_content": "替换内容",
+  "regex_replace": "替换",
+  "regex_delete": "删除",
+  "regex_input": "输入待处理内容",
+  "regex_global": "全局搜索",
+  "regex_ignore_case": "忽略大小写",
+  "regex_output_count": "共 {0} 个匹配项",
+  "regex_output_empty": "没有匹配结果，请检查正则",
+  "regex_reference_name": "字符",
+  "regex_reference_text": "描述",
+  "tool_regex_regex": "正则表达式",
+  "main_ui_reference": "参考",
+  "main_ui_output": "输出"
+}

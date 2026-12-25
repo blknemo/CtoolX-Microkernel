@@ -1,0 +1,43 @@
+{
+  "id": "des-encrypt",
+  "tool": "des",
+  "feature": "encrypt",
+  "directory": "encrypt/des",
+  "component": "/tools/encrypt/des/Encrypt.vue",
+  "nameZh": "DES · 加密",
+  "nameEn": "DES · Encrypt",
+  "description": "DES",
+  "category": "encryption",
+  "categoryName": {
+    "zh": "加解密/签名",
+    "en": "Encryption / Signature"
+  },
+  "keywords": [
+    "des",
+    "encrypt",
+    "DES",
+    "加密",
+    "Encrypt"
+  ],
+  "search": [
+    "des",
+    "encrypt",
+    "加密",
+    "jiami",
+    "jm"
+  ],
+  "version": "1.0.0",
+  "source": "ctool",
+  "needs": {
+    "serialize": false,
+    "formatter": false,
+    "polyfills": [
+      "buffer",
+      "process"
+    ]
+  },
+  "categories": [
+    "encryption"
+  ],
+  "order": 0
+}

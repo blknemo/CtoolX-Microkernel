@@ -1,0 +1,6 @@
+{
+  "tool_dockerCompose": "Docker run到Compose",
+  "tool_dockerCompose_dockerCompose": "Docker run到Compose",
+  "main_ui_input": "输入",
+  "main_ui_output": "输出"
+}

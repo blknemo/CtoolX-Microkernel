@@ -1,6 +1,5 @@
 import { VNode } from "vue";
 import Text from "@/helper/text";
-import Serialize from "@/helper/serialize";
 import {
     ComponentSizeType,
     ButtonType,
@@ -25,12 +24,9 @@ import {
     AlignVertical,
     TextInputEncoderType,
     TextOutputEncoderType,
-    SerializeInputEncoderType,
-    SerializeOutputEncoderType,
     CheckboxValue,
     CheckboxOption,
 } from "@/types";
-import { SerializeInput, SerializeOutput } from "./serialize";
 import { TextInput, TextOutput } from "./text";
 import { IconType } from "@/helper/icon";
 
@@ -250,28 +246,6 @@ declare module "@vue/runtime-core" {
                 encoding?: boolean;
             };
             $emit: (e: "success") => void;
-        };
-        SerializeInput: new () => {
-            $props: {
-                modelValue: SerializeInput;
-                height?: number | string;
-                placeholder?: string;
-                allow?: SerializeInputEncoderType[];
-            };
-        };
-        SerializeOutput: new () => {
-            $props: {
-                modelValue: SerializeOutput;
-                height?: number | string;
-                placeholder?: string;
-                disabledBorder?: boolean;
-                allow?: SerializeOutputEncoderType[];
-                content: ComponentType<Serialize>;
-            };
-            $emit: (e: "success") => void;
-            $slots: {
-                default: () => VNode[];
-            };
         };
         Editor: new () => {
             $props: {

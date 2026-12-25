@@ -1,0 +1,9 @@
+{
+  "tool_arm": "ARM/HEX",
+  "tool_arm_armToHex": "ARM to HEX",
+  "tool_arm_hexToArm": "HEX to ARM",
+  "arm_info_source": "Information Source: ",
+  "arm_convert": "Convert",
+  "arm_output": "Output",
+  "arm_error": "error: {0}"
+}

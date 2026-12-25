@@ -1,0 +1,50 @@
+{
+  "id": "hash-hash",
+  "tool": "hash",
+  "feature": "hash",
+  "directory": "hash",
+  "component": "/tools/hash/Hash.vue",
+  "nameZh": "哈希(hash)",
+  "nameEn": "Hash",
+  "description": "哈希(hash)",
+  "category": "encryption",
+  "categoryName": {
+    "zh": "加解密/签名",
+    "en": "Encryption / Signature"
+  },
+  "keywords": [
+    "hash",
+    "哈希(hash)",
+    "md5",
+    "sha1",
+    "sha256",
+    "sha512",
+    "sm3",
+    "Hash"
+  ],
+  "search": [
+    "hash",
+    "哈希(hash)",
+    "md5",
+    "sha1",
+    "sha256",
+    "sha512",
+    "sm3",
+    "haxi(hash)",
+    "hx(hash)"
+  ],
+  "version": "1.0.0",
+  "source": "ctool",
+  "needs": {
+    "serialize": false,
+    "formatter": false,
+    "polyfills": [
+      "buffer",
+      "process"
+    ]
+  },
+  "categories": [
+    "encryption"
+  ],
+  "order": 0
+}

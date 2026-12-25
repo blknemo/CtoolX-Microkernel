@@ -1,0 +1,12 @@
+{
+  "tool_hash": "Hash",
+  "tool_hash_hash_keywords": "md5,sha1,sha256,sha512,sm3",
+  "hash_uppercase": "Uppercase",
+  "hash_salt": "Salt",
+  "hash_salt_value": "Salt",
+  "hash_salt_mode": "Mode",
+  "hash_salt_select": "Select Mode",
+  "hash_multiple": "Multiple",
+  "hash_multiple_tooltip": "Hash Operation By Row",
+  "tool_hash_hash": "Hash"
+}

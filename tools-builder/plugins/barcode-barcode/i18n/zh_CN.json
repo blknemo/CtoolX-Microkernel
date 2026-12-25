@@ -1,0 +1,23 @@
+{
+  "tool_barcode": "条形码",
+  "barcode_background": "背景",
+  "barcode_line_color": "线条颜色",
+  "barcode_bar_width": "宽",
+  "barcode_height": "高",
+  "barcode_margin": "边距",
+  "barcode_text": "文本",
+  "barcode_close": "隐藏",
+  "barcode_top": "上方",
+  "barcode_bottom": "下方",
+  "barcode_text_align": "对齐",
+  "barcode_left": "居左",
+  "barcode_center": "居中",
+  "barcode_right": "居右",
+  "barcode_font": "字体",
+  "barcode_bold": "粗体",
+  "barcode_italic": "斜体",
+  "barcode_font_size": "大小",
+  "barcode_generate_fail": "生成失败",
+  "tool_barcode_barcode": "条形码",
+  "main_ui_input": "输入"
+}

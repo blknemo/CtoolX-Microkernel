@@ -1,0 +1,13 @@
+{
+  "tool_randomString": "Random String",
+  "randomString_length": "Length",
+  "randomString_amount": "Amount",
+  "randomString_digital": "Digital",
+  "randomString_lowercase": "Lowercase",
+  "randomString_uppercase": "Uppercase",
+  "randomString_chars": "Chars",
+  "randomString_symbol": "Symbol",
+  "tool_randomString_randomString": "Random String",
+  "main_ui_setting": "Settings",
+  "main_ui_reset": "Reset"
+}

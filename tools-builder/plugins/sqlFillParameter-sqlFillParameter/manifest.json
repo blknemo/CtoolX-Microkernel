@@ -1,0 +1,41 @@
+{
+  "id": "sqlFillParameter-sqlFillParameter",
+  "tool": "sqlFillParameter",
+  "feature": "sqlFillParameter",
+  "directory": "sqlFillParameter",
+  "component": "/tools/sqlFillParameter/SqlFillParameter.vue",
+  "nameZh": "SQL参数填充",
+  "nameEn": "Fill SQL Parameters",
+  "description": "SQL参数填充",
+  "category": "generate",
+  "categoryName": {
+    "zh": "生成",
+    "en": "Generate"
+  },
+  "keywords": [
+    "sqlFillParameter",
+    "SQL参数填充",
+    "Fill SQL Parameters"
+  ],
+  "search": [
+    "sqlfillparameter",
+    "sql参数填充",
+    "sqlcanshutianchong",
+    "sqlcstc",
+    "fill sql parameters"
+  ],
+  "version": "1.0.0",
+  "source": "ctool",
+  "needs": {
+    "serialize": false,
+    "formatter": false,
+    "polyfills": [
+      "buffer",
+      "process"
+    ]
+  },
+  "categories": [
+    "generate"
+  ],
+  "order": 0
+}

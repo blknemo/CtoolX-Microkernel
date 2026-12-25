@@ -1,0 +1,48 @@
+{
+  "id": "time-timestamp",
+  "tool": "time",
+  "feature": "timestamp",
+  "directory": "time",
+  "component": "/tools/time/Timestamp.vue",
+  "nameZh": "时间日期 · 时间戳",
+  "nameEn": "Data Time · Timestamp",
+  "description": "时间日期",
+  "category": "conversion",
+  "categoryName": {
+    "zh": "转换",
+    "en": "Conversion"
+  },
+  "keywords": [
+    "time",
+    "timestamp",
+    "时间日期",
+    "时间戳",
+    "Data Time",
+    "Timestamp"
+  ],
+  "search": [
+    "time",
+    "timestamp",
+    "时间日期",
+    "时间戳",
+    "shijianriqi",
+    "sjrq",
+    "shijianchuo",
+    "sjc",
+    "data time"
+  ],
+  "version": "1.0.0",
+  "source": "ctool",
+  "needs": {
+    "serialize": false,
+    "formatter": false,
+    "polyfills": [
+      "buffer",
+      "process"
+    ]
+  },
+  "categories": [
+    "conversion"
+  ],
+  "order": 0
+}

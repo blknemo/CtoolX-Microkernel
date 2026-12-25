@@ -1,0 +1,5 @@
+{
+  "tool_gzip": "GZIP",
+  "tool_gzip_encoder": "Encoder",
+  "tool_gzip_decoder": "Decoder"
+}

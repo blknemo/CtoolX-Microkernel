@@ -26,9 +26,9 @@ export default defineConfig({
         ReactivityTransform(),
     ],
     resolve: {
-        alias: {
-            "@": resolve(__dirname, "./src"),
-        },
+        // 内核源码已彻底不含工具业务代码（工具源码、编辑器、序列化组件、monaco 助手
+        // 均迁至 tools-builder/），无需再做排除别名，只需保留标准的 @ 路径映射。
+        alias: [{ find: "@", replacement: resolve(__dirname, "./src") }],
     },
     build: {
         emptyOutDir: true,
@@ -36,6 +36,8 @@ export default defineConfig({
             input: {
                 index: resolve(__dirname, "index.html"),
                 tool: resolve(__dirname, "tool.html"),
+                // 自定义/公共库插件的隔离宿主页（manifest 的 sandbox.pages 指向它）
+                sandbox: resolve(__dirname, "sandbox.html"),
             },
         },
         reportCompressedSize: false,

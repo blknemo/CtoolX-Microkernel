@@ -1,0 +1,36 @@
+{
+  "id": "crontab-crontab",
+  "tool": "crontab",
+  "feature": "crontab",
+  "directory": "crontab",
+  "component": "/tools/crontab/Crontab.vue",
+  "nameZh": "Crontab",
+  "nameEn": "Crontab",
+  "description": "Crontab",
+  "category": "check",
+  "categoryName": {
+    "zh": "校验",
+    "en": "Check"
+  },
+  "keywords": [
+    "crontab",
+    "Crontab"
+  ],
+  "search": [
+    "crontab"
+  ],
+  "version": "1.0.0",
+  "source": "ctool",
+  "needs": {
+    "serialize": false,
+    "formatter": false,
+    "polyfills": [
+      "buffer",
+      "process"
+    ]
+  },
+  "categories": [
+    "check"
+  ],
+  "order": 0
+}

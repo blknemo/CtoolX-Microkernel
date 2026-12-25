@@ -1,0 +1,6 @@
+{
+  "tool_dockerCompose": "Docker run to Compose",
+  "tool_dockerCompose_dockerCompose": "Docker run to Compose",
+  "main_ui_input": "Input",
+  "main_ui_output": "Output"
+}

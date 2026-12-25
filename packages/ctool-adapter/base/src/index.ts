@@ -29,7 +29,9 @@ const getReleasePath = () => {
 }
 
 export const release = async (path: string, name: string) => {
-    name = `ctool_${name}`
+    // 与上游 Ctool 商店版区分：本分支是带微内核插件能力的定制版 CtoolX，
+    // 打包产物统一命名为 ctoolx_<platform>.zip，避免和原版 ctool_<platform>.zip 混淆或误覆盖。
+    name = `ctoolx_${name}`
     if (!existsSync(path)) {
         throw new Error(`release path "${path}" not found`)
     }

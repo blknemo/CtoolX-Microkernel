@@ -1,0 +1,8 @@
+{
+  "tool_diffs": "文本比对",
+  "diffs_collapse": "折叠相同",
+  "diffs_revert_direction": "覆盖方向",
+  "diffs_left_to_right": "左 => 右",
+  "diffs_right_to_left": "左 <= 右",
+  "tool_diffs_diffs": "文本比对"
+}

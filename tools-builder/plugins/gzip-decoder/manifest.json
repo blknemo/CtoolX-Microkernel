@@ -1,0 +1,43 @@
+{
+  "id": "gzip-decoder",
+  "tool": "gzip",
+  "feature": "decoder",
+  "directory": "gzip",
+  "component": "/tools/gzip/Decoder.vue",
+  "nameZh": "GZIP · 解码/解压",
+  "nameEn": "GZIP · Decoder",
+  "description": "GZIP",
+  "category": "encoder_decoder",
+  "categoryName": {
+    "zh": "编解码",
+    "en": "Encoder / Decoder"
+  },
+  "keywords": [
+    "gzip",
+    "decoder",
+    "GZIP",
+    "解码/解压",
+    "Decoder"
+  ],
+  "search": [
+    "gzip",
+    "decoder",
+    "解码/解压",
+    "jiema/jieya",
+    "jm/jy"
+  ],
+  "version": "1.0.0",
+  "source": "ctool",
+  "needs": {
+    "serialize": false,
+    "formatter": false,
+    "polyfills": [
+      "buffer",
+      "process"
+    ]
+  },
+  "categories": [
+    "encoder_decoder"
+  ],
+  "order": 1
+}

@@ -1,0 +1,41 @@
+{
+  "id": "ip-ip",
+  "tool": "ip",
+  "feature": "ip",
+  "directory": "ip",
+  "component": "/tools/ip/Ip.vue",
+  "nameZh": "IP地址查询",
+  "nameEn": "Ip Query",
+  "description": "IP地址查询",
+  "category": "other",
+  "categoryName": {
+    "zh": "其他",
+    "en": "Other"
+  },
+  "keywords": [
+    "ip",
+    "IP地址查询",
+    "Ip Query"
+  ],
+  "search": [
+    "ip",
+    "ip地址查询",
+    "ipdizhichaxun",
+    "ipdzcx",
+    "ip query"
+  ],
+  "version": "1.0.0",
+  "source": "ctool",
+  "needs": {
+    "serialize": true,
+    "formatter": false,
+    "polyfills": [
+      "buffer",
+      "process"
+    ]
+  },
+  "categories": [
+    "other"
+  ],
+  "order": 0
+}

@@ -1,0 +1,48 @@
+{
+  "id": "time-timezone",
+  "tool": "time",
+  "feature": "timezone",
+  "directory": "time",
+  "component": "/tools/time/Timezone.vue",
+  "nameZh": "时间日期 · 时区",
+  "nameEn": "Data Time · Timezone",
+  "description": "时间日期",
+  "category": "conversion",
+  "categoryName": {
+    "zh": "转换",
+    "en": "Conversion"
+  },
+  "keywords": [
+    "time",
+    "timezone",
+    "时间日期",
+    "时区",
+    "Data Time",
+    "Timezone"
+  ],
+  "search": [
+    "time",
+    "timezone",
+    "时间日期",
+    "时区",
+    "shijianriqi",
+    "sjrq",
+    "shiqu",
+    "sq",
+    "data time"
+  ],
+  "version": "1.0.0",
+  "source": "ctool",
+  "needs": {
+    "serialize": false,
+    "formatter": false,
+    "polyfills": [
+      "buffer",
+      "process"
+    ]
+  },
+  "categories": [
+    "conversion"
+  ],
+  "order": 1
+}

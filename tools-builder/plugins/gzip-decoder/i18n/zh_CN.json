@@ -1,0 +1,5 @@
+{
+  "tool_gzip": "GZIP",
+  "tool_gzip_encoder": "编码/压缩",
+  "tool_gzip_decoder": "解码/解压"
+}

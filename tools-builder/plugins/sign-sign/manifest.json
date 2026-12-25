@@ -1,0 +1,41 @@
+{
+  "id": "sign-sign",
+  "tool": "sign",
+  "feature": "sign",
+  "directory": "sign",
+  "component": "/tools/sign/Sign.vue",
+  "nameZh": "签名/验签",
+  "nameEn": "Sign",
+  "description": "签名/验签",
+  "category": "encryption",
+  "categoryName": {
+    "zh": "加解密/签名",
+    "en": "Encryption / Signature"
+  },
+  "keywords": [
+    "sign",
+    "签名/验签",
+    "Sign"
+  ],
+  "search": [
+    "sign",
+    "签名/验签",
+    "qianming/yanqian",
+    "qm/yq"
+  ],
+  "version": "1.0.0",
+  "source": "ctool",
+  "needs": {
+    "serialize": false,
+    "formatter": false,
+    "polyfills": [
+      "buffer",
+      "process"
+    ]
+  },
+  "categories": [
+    "encryption",
+    "check"
+  ],
+  "order": 0
+}

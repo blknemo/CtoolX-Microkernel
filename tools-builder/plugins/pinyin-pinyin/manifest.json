@@ -1,0 +1,41 @@
+{
+  "id": "pinyin-pinyin",
+  "tool": "pinyin",
+  "feature": "pinyin",
+  "directory": "pinyin",
+  "component": "/tools/pinyin/Pinyin.vue",
+  "nameZh": "汉字转拼音",
+  "nameEn": "Chinese Pinyin",
+  "description": "汉字转拼音",
+  "category": "conversion",
+  "categoryName": {
+    "zh": "转换",
+    "en": "Conversion"
+  },
+  "keywords": [
+    "pinyin",
+    "汉字转拼音",
+    "Chinese Pinyin"
+  ],
+  "search": [
+    "pinyin",
+    "汉字转拼音",
+    "hanzizhuanpinyin",
+    "hzzpy",
+    "chinese pinyin"
+  ],
+  "version": "1.0.0",
+  "source": "ctool",
+  "needs": {
+    "serialize": false,
+    "formatter": false,
+    "polyfills": [
+      "buffer",
+      "process"
+    ]
+  },
+  "categories": [
+    "conversion"
+  ],
+  "order": 0
+}

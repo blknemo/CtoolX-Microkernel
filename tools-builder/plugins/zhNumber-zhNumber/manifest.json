@@ -1,0 +1,41 @@
+{
+  "id": "zhNumber-zhNumber",
+  "tool": "zhNumber",
+  "feature": "zhNumber",
+  "directory": "zhNumber",
+  "component": "/tools/zhNumber/ZhNumber.vue",
+  "nameZh": "中文数字转换",
+  "nameEn": "Chinese digital conversion",
+  "description": "中文数字转换",
+  "category": "conversion",
+  "categoryName": {
+    "zh": "转换",
+    "en": "Conversion"
+  },
+  "keywords": [
+    "zhNumber",
+    "中文数字转换",
+    "Chinese digital conversion"
+  ],
+  "search": [
+    "zhnumber",
+    "中文数字转换",
+    "zhongwenshuzizhuanhuan",
+    "zwszzh",
+    "chinese digital conversion"
+  ],
+  "version": "1.0.0",
+  "source": "ctool",
+  "needs": {
+    "serialize": false,
+    "formatter": false,
+    "polyfills": [
+      "buffer",
+      "process"
+    ]
+  },
+  "categories": [
+    "conversion"
+  ],
+  "order": 0
+}

@@ -1,0 +1,40 @@
+{
+  "id": "color-color",
+  "tool": "color",
+  "feature": "color",
+  "directory": "color",
+  "component": "/tools/color/Color.vue",
+  "nameZh": "颜色",
+  "nameEn": "Color",
+  "description": "颜色",
+  "category": "conversion",
+  "categoryName": {
+    "zh": "转换",
+    "en": "Conversion"
+  },
+  "keywords": [
+    "color",
+    "颜色",
+    "Color"
+  ],
+  "search": [
+    "color",
+    "颜色",
+    "yanse",
+    "ys"
+  ],
+  "version": "1.0.0",
+  "source": "ctool",
+  "needs": {
+    "serialize": false,
+    "formatter": false,
+    "polyfills": [
+      "buffer",
+      "process"
+    ]
+  },
+  "categories": [
+    "conversion"
+  ],
+  "order": 0
+}

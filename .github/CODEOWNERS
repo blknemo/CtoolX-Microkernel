@@ -1,0 +1,7 @@
+# 内核仓归核心维护者所有；插件维护者不在此仓提交代码，只向 CtoolX-Plugins 提 PR。
+/packages/ @blknemo
+/tools-builder/sdk/ @blknemo
+/tools-builder/builder/ @blknemo
+/tools-builder/_template/ @blknemo
+/.github/ @blknemo
+* @blknemo

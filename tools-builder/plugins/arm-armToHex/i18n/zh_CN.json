@@ -1,0 +1,9 @@
+{
+  "tool_arm": "ARM/HEX",
+  "tool_arm_armToHex": "ARM to HEX",
+  "tool_arm_hexToArm": "HEX to ARM",
+  "arm_info_source": "数据来源:",
+  "arm_convert": "转换",
+  "arm_output": "输出",
+  "arm_error": "错误: {0}"
+}

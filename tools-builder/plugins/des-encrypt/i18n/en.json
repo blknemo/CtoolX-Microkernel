@@ -1,0 +1,19 @@
+{
+  "tool_des": "DES",
+  "tool_des_encrypt": "Encrypt",
+  "tool_des_decrypt": "Decrypt",
+  "main_ui_advanced": "Advanced",
+  "main_ui_simple": "Simple",
+  "aes_iv_auto_fill": "Auto fill IV",
+  "rsa_private": "RSA private key",
+  "rsa_public": "RSA public key",
+  "rsa_decrypt_input": "Input ciphertext to decrypt",
+  "rsa_encrypt_input": "Input plaintext to encrypt",
+  "sm2_private_key": "Private key",
+  "sm2_public_key": "Public key",
+  "sm2_generate_keypair": "Generate keypair",
+  "public_key_error": "Invalid public key",
+  "sm2_userId": "User ID",
+  "sm2_source_data": "Source data",
+  "sm2_sign_value": "Signature value"
+}

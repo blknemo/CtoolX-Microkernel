@@ -1,0 +1,41 @@
+{
+  "id": "binary-binary",
+  "tool": "binary",
+  "feature": "binary",
+  "directory": "binary",
+  "component": "/tools/binary/Binary.vue",
+  "nameZh": "原码/反码/补码",
+  "nameEn": "trueForm/inverse/complement",
+  "description": "原码/反码/补码",
+  "category": "generate",
+  "categoryName": {
+    "zh": "生成",
+    "en": "Generate"
+  },
+  "keywords": [
+    "binary",
+    "原码/反码/补码",
+    "trueForm/inverse/complement"
+  ],
+  "search": [
+    "binary",
+    "原码/反码/补码",
+    "yuanma/fanma/buma",
+    "ym/fm/bm",
+    "trueform/inverse/complement"
+  ],
+  "version": "1.0.0",
+  "source": "ctool",
+  "needs": {
+    "serialize": false,
+    "formatter": false,
+    "polyfills": [
+      "buffer",
+      "process"
+    ]
+  },
+  "categories": [
+    "generate"
+  ],
+  "order": 0
+}

@@ -1,0 +1,44 @@
+{
+  "id": "sm2-verify",
+  "tool": "sm2",
+  "feature": "verify",
+  "directory": "encrypt/sm2",
+  "component": "/tools/encrypt/sm2/Verify.vue",
+  "nameZh": "SM2 · 验签",
+  "nameEn": "SM2 · VerifySign",
+  "description": "SM2",
+  "category": "encryption",
+  "categoryName": {
+    "zh": "加解密/签名",
+    "en": "Encryption / Signature"
+  },
+  "keywords": [
+    "sm2",
+    "verify",
+    "SM2",
+    "验签",
+    "VerifySign"
+  ],
+  "search": [
+    "sm2",
+    "verify",
+    "验签",
+    "yanqian",
+    "yq",
+    "verifysign"
+  ],
+  "version": "1.0.0",
+  "source": "ctool",
+  "needs": {
+    "serialize": false,
+    "formatter": false,
+    "polyfills": [
+      "buffer",
+      "process"
+    ]
+  },
+  "categories": [
+    "encryption"
+  ],
+  "order": 3
+}

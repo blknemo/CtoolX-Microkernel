@@ -1,0 +1,12 @@
+{
+  "tool_hash": "哈希(hash)",
+  "tool_hash_hash_keywords": "md5,sha1,sha256,sha512,sm3",
+  "hash_uppercase": "大写",
+  "hash_salt": "加盐",
+  "hash_salt_value": "盐值",
+  "hash_salt_mode": "模式",
+  "hash_salt_select": "选择常用",
+  "hash_multiple": "批量",
+  "hash_multiple_tooltip": "按行执行哈希操作",
+  "tool_hash_hash": "哈希(hash)"
+}

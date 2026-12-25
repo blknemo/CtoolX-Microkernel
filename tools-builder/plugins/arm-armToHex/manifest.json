@@ -1,0 +1,41 @@
+{
+  "id": "arm-armToHex",
+  "tool": "arm",
+  "feature": "armToHex",
+  "directory": "arm",
+  "component": "/tools/arm/ArmToHex.vue",
+  "nameZh": "ARM/HEX · ARM to HEX",
+  "nameEn": "ARM/HEX · ARM to HEX",
+  "description": "ARM/HEX",
+  "category": "conversion",
+  "categoryName": {
+    "zh": "转换",
+    "en": "Conversion"
+  },
+  "keywords": [
+    "arm",
+    "armToHex",
+    "ARM/HEX",
+    "ARM to HEX"
+  ],
+  "search": [
+    "arm",
+    "armtohex",
+    "arm/hex",
+    "arm to hex"
+  ],
+  "version": "1.0.0",
+  "source": "ctool",
+  "needs": {
+    "serialize": false,
+    "formatter": false,
+    "polyfills": [
+      "buffer",
+      "process"
+    ]
+  },
+  "categories": [
+    "conversion"
+  ],
+  "order": 0
+}

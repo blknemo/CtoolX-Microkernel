@@ -1,0 +1,23 @@
+{
+  "tool_barcode": "Barcode",
+  "barcode_background": "Background",
+  "barcode_line_color": "Line Color",
+  "barcode_bar_width": "Width",
+  "barcode_height": "Height",
+  "barcode_margin": "Margin",
+  "barcode_text": "Text",
+  "barcode_close": "Hide",
+  "barcode_top": "Top",
+  "barcode_bottom": "Bottom",
+  "barcode_text_align": "Align",
+  "barcode_left": "Left",
+  "barcode_center": "Center",
+  "barcode_right": "Right",
+  "barcode_font": "Font",
+  "barcode_bold": "Bold",
+  "barcode_italic": "Italic",
+  "barcode_font_size": "Size",
+  "barcode_generate_fail": "Generate Failure",
+  "tool_barcode_barcode": "Barcode",
+  "main_ui_input": "Input"
+}

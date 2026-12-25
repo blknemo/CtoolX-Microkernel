@@ -1,0 +1,44 @@
+{
+  "id": "httpSnippet-httpSnippet",
+  "tool": "httpSnippet",
+  "feature": "httpSnippet",
+  "directory": "httpSnippet",
+  "component": "/tools/httpSnippet/HttpSnippet.vue",
+  "nameZh": "Http请求代码",
+  "nameEn": "Http Request Code",
+  "description": "Http请求代码",
+  "category": "conversion",
+  "categoryName": {
+    "zh": "转换",
+    "en": "Conversion"
+  },
+  "keywords": [
+    "httpSnippet",
+    "Http请求代码",
+    "Http Request Code"
+  ],
+  "search": [
+    "httpsnippet",
+    "http请求代码",
+    "httpqingqiudaima",
+    "httpqqdm",
+    "http request code"
+  ],
+  "version": "1.0.0",
+  "source": "ctool",
+  "needs": {
+    "serialize": false,
+    "formatter": false,
+    "polyfills": [
+      "buffer",
+      "process",
+      "path",
+      "fs"
+    ]
+  },
+  "categories": [
+    "conversion",
+    "generate"
+  ],
+  "order": 0
+}

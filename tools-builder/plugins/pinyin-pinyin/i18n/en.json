@@ -1,0 +1,17 @@
+{
+  "tool_pinyin": "Chinese Pinyin",
+  "pinyin_normal": "No Tone",
+  "pinyin_tone": "Have Tone",
+  "pinyin_abbr": "First Letter",
+  "pinyin_delimiter_null": "No Delimiter",
+  "pinyin_delimiter_space": "Space Delimiter",
+  "pinyin_delimiter_1": "'-' Delimiter",
+  "pinyin_delimiter_2": "'_' Delimiter",
+  "pinyin_delimiter_3": "'.' Delimiter",
+  "pinyin_multiple_flag": "Show Polyphony",
+  "pinyin_tone_is_number": "Tone Number",
+  "pinyin_upper": "Uppercase",
+  "tool_pinyin_pinyin": "Chinese Pinyin",
+  "main_ui_input": "Input",
+  "main_ui_output": "Output"
+}

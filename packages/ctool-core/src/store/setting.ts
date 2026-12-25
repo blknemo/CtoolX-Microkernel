@@ -7,6 +7,21 @@ import {onMounted, watch, onUnmounted, nextTick} from 'vue';
 import {setCurrentLocale} from '@/i18n';
 import event from "@/event";
 
+/** 用户是否手动拖拽过常用工具：一旦自定义，插件库下发的默认常用清单不再覆盖 */
+const COMMON_CUSTOMIZED_KEY = "ctoolx_common_customized";
+/** 内核注册表持久化的目录默认常用清单键：store 只读这个纯数据键，避免反向依赖 kernel/registry */
+const CATALOG_COMMON_KEY = "ctoolx_catalog_common";
+
+/** 读取目录下发的默认常用清单（无目录或解析失败时返回空数组） */
+const catalogCommon = (): string[] => {
+    try {
+        const value = JSON.parse(localStorage.getItem(CATALOG_COMMON_KEY) || "[]");
+        return Array.isArray(value) ? value.map(String) : [];
+    } catch {
+        return [];
+    }
+};
+
 interface Setting {
     // 常用工具
     common: ToolType[],
@@ -58,9 +73,13 @@ const useSetting = defineStore('setting', () => {
 
     // 保存
     const save = <K extends keyof Setting>(key: K, value: Setting[K]) => {
-        if (key === 'common' && (value as string[]).length < 1) {
-            items['common'] = [...new Set(commonTool)]
-            return;
+        if (key === 'common') {
+            try { localStorage.setItem(COMMON_CUSTOMIZED_KEY, "1"); } catch { /* 忽略 */ }
+            if ((value as string[]).length < 1) {
+                const defaults = catalogCommon().length ? catalogCommon() : commonTool;
+                items['common'] = [...new Set(defaults)];
+                return;
+            }
         }
         items[key] = value
     }
@@ -73,7 +92,19 @@ const useSetting = defineStore('setting', () => {
         event.dispatch("theme_change", theme)
     })
 
+    const applyCatalogCommon = () => {
+        const common = catalogCommon();
+        if (!common.length) return;
+        try {
+            if (localStorage.getItem(COMMON_CUSTOMIZED_KEY)) return;
+        } catch { /* 忽略 */ }
+        items.common = [...new Set(common)];
+    };
+
     onMounted(() => {
+        event.addListener('catalog_layout_applied', applyCatalogCommon);
+        // 兜底：目录已先于 store 挂载完成加载时，这里直接应用一次
+        applyCatalogCommon();
         event.addListener('locale_change', async () => {
             await nextTick()
             // 语言变化重新计算窗口尺寸

@@ -22,24 +22,29 @@
 
 <script setup lang="ts">
 import useSetting from "@/store/setting"
-import {tools, ToolType} from "@/config"
+import {tools, toolExists, ToolType} from "@/config"
 import {watch} from "vue"
 import {VueDraggableNext as Draggable} from 'vue-draggable-next'
 
 const storeSetting = useSetting()
 
-let selected = $ref(storeSetting.items.common)
+// 微内核里「常用」可能包含尚未安装的默认工具：拖拽面板只展示已安装项，
+// 未安装项暂存在 pending 中，等用户安装后会自动回到常用列表，不被拖拽操作误删。
+let pending = storeSetting.items.common.filter(name => !toolExists(name));
+
+let selected = $ref<ToolType[]>(storeSetting.items.common.filter(name => toolExists(name)))
 
 let unselected = $ref<ToolType[]>(tools.filter((item) => {
     return !selected.includes(item.name)
 }).map(({name}) => name))
 
 watch(() => selected, (value) => {
-    storeSetting.save('common', value)
+    storeSetting.save('common', [...value, ...pending])
 })
 const reset = () => {
     storeSetting.save('common', [])
-    selected = storeSetting.items.common
+    pending = storeSetting.items.common.filter(name => !toolExists(name));
+    selected = storeSetting.items.common.filter(name => toolExists(name))
     unselected = tools.filter((item) => {
         return !selected.includes(item.name)
     }).map(({name}) => name)

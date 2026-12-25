@@ -1,0 +1,15 @@
+{
+  "tool_sign": "Sign",
+  "sign_sign_data": "Sign Data/Verify data",
+  "sign_verify_code": "Signature after Base64 encoding",
+  "sign_sign": "Sign",
+  "sign_verify": "Verify",
+  "sign_generate_keypair": "Generate Keypair",
+  "sign_public_key": "PEM Public Key",
+  "sign_private_key": "PEM Private Key",
+  "sign_keypair_type": "Type",
+  "sign_keypair_length": "Length",
+  "sign_verify_fail": "Verify Fail",
+  "sign_verify_ok": "Verify Success",
+  "tool_sign_sign": "Sign"
+}

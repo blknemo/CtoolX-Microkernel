@@ -1,0 +1,46 @@
+{
+  "id": "hexString-stringToHex",
+  "tool": "hexString",
+  "feature": "stringToHex",
+  "directory": "hexString",
+  "component": "/tools/hexString/StringToHex.vue",
+  "nameZh": "Hex/String · String => Hex",
+  "nameEn": "Hex/String · String => Hex",
+  "description": "Hex/String",
+  "category": "encoder_decoder",
+  "categoryName": {
+    "zh": "编解码",
+    "en": "Encoder / Decoder"
+  },
+  "keywords": [
+    "hexString",
+    "stringToHex",
+    "Hex/String",
+    "String => Hex",
+    "十六进制转字符串"
+  ],
+  "search": [
+    "hexstring",
+    "stringtohex",
+    "hex/string",
+    "string => hex",
+    "十六进制转字符串",
+    "shiliujinzhizhuanzifuchuan",
+    "sljzzzfc"
+  ],
+  "version": "1.0.0",
+  "source": "ctool",
+  "needs": {
+    "serialize": false,
+    "formatter": false,
+    "polyfills": [
+      "buffer",
+      "process"
+    ]
+  },
+  "categories": [
+    "encoder_decoder",
+    "conversion"
+  ],
+  "order": 0
+}

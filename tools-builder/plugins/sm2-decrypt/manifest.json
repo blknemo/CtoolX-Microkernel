@@ -1,0 +1,43 @@
+{
+  "id": "sm2-decrypt",
+  "tool": "sm2",
+  "feature": "decrypt",
+  "directory": "encrypt/sm2",
+  "component": "/tools/encrypt/sm2/Decrypt.vue",
+  "nameZh": "SM2 · 解密",
+  "nameEn": "SM2 · Decrypt",
+  "description": "SM2",
+  "category": "encryption",
+  "categoryName": {
+    "zh": "加解密/签名",
+    "en": "Encryption / Signature"
+  },
+  "keywords": [
+    "sm2",
+    "decrypt",
+    "SM2",
+    "解密",
+    "Decrypt"
+  ],
+  "search": [
+    "sm2",
+    "decrypt",
+    "解密",
+    "jiemi",
+    "jm"
+  ],
+  "version": "1.0.0",
+  "source": "ctool",
+  "needs": {
+    "serialize": false,
+    "formatter": false,
+    "polyfills": [
+      "buffer",
+      "process"
+    ]
+  },
+  "categories": [
+    "encryption"
+  ],
+  "order": 1
+}

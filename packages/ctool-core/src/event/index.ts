@@ -18,6 +18,10 @@ const events = [
     'tool_change',
     // 打开设置页面
     'open_setting',
+    // 打开插件管理面板（微内核）
+    'open_plugin_manager',
+    // 插件库下发了菜单布局元数据（微内核）
+    'catalog_layout_applied',
     // 页面内容一建清空
     'content_clear'
 ] as const
@@ -30,7 +34,8 @@ type Listener = () => void
 const event = {
     dispatch(name: Event, option: any = "") {
         debug(`dispatch event:${name}${option ? ` option ${option}` : ""}`)
-        window.dispatchEvent(new CustomEvent(eventName(name)))
+        // 透传 option 到 CustomEvent.detail：允许「空态强制打开插件库」这类不希望被 toggle 关闭的调用
+        window.dispatchEvent(new CustomEvent(eventName(name), {detail: option}))
     },
     addListener(name: Event | Event[], listener: Listener) {
         if (isArray(name)) {
@@ -52,8 +57,11 @@ const event = {
     }
 }
 
-// 获取操作区域高度
-const getMainOperateHeight = () => {
+// 获取操作区域高度（实时读取，不做模块级缓存）
+// 为什么不用缓存值：sandbox iframe 可能在脚本执行时尚未完成布局，缓存会停在 0；
+// 后台/隐藏 iframe 的布局变化也可能不触发 resize，缓存值将永久过期。
+// 由消费方（HeightResize）在挂载时直接调用本函数拿到当前高度，主链路少一层状态同步。
+export const getMainOperateHeight = (): number => {
     let el = document.querySelector<HTMLElement>('.ctool-main-tool')
     if (!el) {
         return window.innerHeight;
@@ -62,7 +70,6 @@ const getMainOperateHeight = () => {
     return Math.ceil(el.clientHeight - (parseFloat(styles['paddingTop']) + parseFloat(styles['paddingBottom'])));
 }
 
-export let mainToolHeight = getMainOperateHeight()
 export const heightResizeDispatch = throttle(function () {
     event.dispatch('window_height_resize')
     componentResizeDispatch()
@@ -73,11 +80,7 @@ export const componentResizeDispatch = throttle(function () {
 }, 500)
 
 window.addEventListener("resize", () => {
-    const temp = getMainOperateHeight();
-    if (mainToolHeight !== temp) {
-        mainToolHeight = temp
-        heightResizeDispatch()
-    }
+    heightResizeDispatch()
     componentResizeDispatch()
 });
 

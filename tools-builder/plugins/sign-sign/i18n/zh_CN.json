@@ -1,0 +1,15 @@
+{
+  "tool_sign": "签名/验签",
+  "sign_sign_data": "待签名内容/验签数据",
+  "sign_verify_code": "Base64编码后签名",
+  "sign_sign": "签名",
+  "sign_verify": "验签",
+  "sign_generate_keypair": "生成公钥/私钥",
+  "sign_public_key": "PEM格式公钥",
+  "sign_private_key": "PEM格式私钥",
+  "sign_keypair_type": "密钥格式",
+  "sign_keypair_length": "密钥长度",
+  "sign_verify_fail": "验签失败",
+  "sign_verify_ok": "验签成功",
+  "tool_sign_sign": "签名/验签"
+}

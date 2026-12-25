@@ -1,0 +1,7 @@
+{
+  "tool_sqlFillParameter": "SQL参数填充",
+  "sqlFillParameter_parameter": "参数",
+  "sqlFillParameter_parameter_too_little": "参数个数不足",
+  "tool_sqlFillParameter_sqlFillParameter": "SQL参数填充",
+  "main_ui_output": "输出"
+}

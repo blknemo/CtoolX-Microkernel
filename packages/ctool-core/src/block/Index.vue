@@ -2,6 +2,7 @@
 import useOperate from "@/store/operate"
 import {getCategory, categoryExists, toolExists, tools} from "@/config";
 import useSetting from "@/store/setting";
+import event from "@/event";
 import {onMounted} from "vue";
 
 const operate = useOperate()
@@ -23,7 +24,9 @@ const init = () => {
     if (categoryExists(redirect.category)) {
         redirect.tool = operate.getCategoryLastTool(redirect.category)
         if (!redirect.tool) {
-            redirect.tool = getCategory(redirect.category).firstTool().name
+            // 真微内核空态：分类可能存在但尚无任何已安装插件，firstTool() 会返回 undefined
+            const category = getCategory(redirect.category)
+            redirect.tool = category.tools.length ? category.firstTool().name : ""
         }
         if (toolExists(redirect.tool)) {
             return redirect
@@ -36,13 +39,20 @@ const init = () => {
         return redirect
     }
 
-    redirect.tool = tools[0].name
+    // 真微内核空态：tools 可能为空（0 内置工具且尚未安装任何插件），
+    // 不能无条件读 tools[0].name，否则首屏直接抛 Cannot read properties of undefined (reading 'name')。
+    redirect.tool = tools.length ? tools[0].name : ""
 
     return redirect
 }
 
 onMounted(() => {
     const {tool, feature, category} = init()
+    if (!tool) {
+        // 零工具时直接打开插件库面板，引导用户配置目录并按需安装，而不是跳进空工具页
+        event.dispatch('open_plugin_manager', {force: true})
+        return
+    }
     operate.redirectTool(tool, feature, category)
 })
 </script>

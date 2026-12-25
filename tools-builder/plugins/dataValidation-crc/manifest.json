@@ -1,0 +1,40 @@
+{
+  "id": "dataValidation-crc",
+  "tool": "dataValidation",
+  "feature": "crc",
+  "directory": "dataValidation",
+  "component": "/tools/dataValidation/Crc.vue",
+  "nameZh": "BCC/CRC/LRC · CRC",
+  "nameEn": "BCC/CRC/LRC · CRC",
+  "description": "BCC/CRC/LRC",
+  "category": "check",
+  "categoryName": {
+    "zh": "校验",
+    "en": "Check"
+  },
+  "keywords": [
+    "dataValidation",
+    "crc",
+    "BCC/CRC/LRC",
+    "CRC"
+  ],
+  "search": [
+    "datavalidation",
+    "crc",
+    "bcc/crc/lrc"
+  ],
+  "version": "1.0.0",
+  "source": "ctool",
+  "needs": {
+    "serialize": false,
+    "formatter": false,
+    "polyfills": [
+      "buffer",
+      "process"
+    ]
+  },
+  "categories": [
+    "check"
+  ],
+  "order": 1
+}

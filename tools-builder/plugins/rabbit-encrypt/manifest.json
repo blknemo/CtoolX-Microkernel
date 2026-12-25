@@ -1,0 +1,43 @@
+{
+  "id": "rabbit-encrypt",
+  "tool": "rabbit",
+  "feature": "encrypt",
+  "directory": "encrypt/rabbit",
+  "component": "/tools/encrypt/rabbit/Encrypt.vue",
+  "nameZh": "Rabbit · 加密",
+  "nameEn": "Rabbit · Encrypt",
+  "description": "Rabbit",
+  "category": "encryption",
+  "categoryName": {
+    "zh": "加解密/签名",
+    "en": "Encryption / Signature"
+  },
+  "keywords": [
+    "rabbit",
+    "encrypt",
+    "Rabbit",
+    "加密",
+    "Encrypt"
+  ],
+  "search": [
+    "rabbit",
+    "encrypt",
+    "加密",
+    "jiami",
+    "jm"
+  ],
+  "version": "1.0.0",
+  "source": "ctool",
+  "needs": {
+    "serialize": false,
+    "formatter": false,
+    "polyfills": [
+      "buffer",
+      "process"
+    ]
+  },
+  "categories": [
+    "encryption"
+  ],
+  "order": 0
+}

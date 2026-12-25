@@ -1,0 +1,8 @@
+{
+  "tool_diffs": "Compare Text",
+  "diffs_collapse": "Collapse Identical",
+  "diffs_revert_direction": "Revert Direction",
+  "diffs_left_to_right": "Left => Right",
+  "diffs_right_to_left": "Left <= Right",
+  "tool_diffs_diffs": "Compare Text"
+}

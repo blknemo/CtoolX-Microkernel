@@ -1,0 +1,43 @@
+{
+  "id": "unicode-encoder",
+  "tool": "unicode",
+  "feature": "encoder",
+  "directory": "unicode",
+  "component": "/tools/unicode/Encoder.vue",
+  "nameZh": "Unicode · 编码",
+  "nameEn": "Unicode · Encoder",
+  "description": "Unicode",
+  "category": "encoder_decoder",
+  "categoryName": {
+    "zh": "编解码",
+    "en": "Encoder / Decoder"
+  },
+  "keywords": [
+    "unicode",
+    "encoder",
+    "Unicode",
+    "编码",
+    "Encoder"
+  ],
+  "search": [
+    "unicode",
+    "encoder",
+    "编码",
+    "bianma",
+    "bm"
+  ],
+  "version": "1.0.0",
+  "source": "ctool",
+  "needs": {
+    "serialize": false,
+    "formatter": false,
+    "polyfills": [
+      "buffer",
+      "process"
+    ]
+  },
+  "categories": [
+    "encoder_decoder"
+  ],
+  "order": 0
+}

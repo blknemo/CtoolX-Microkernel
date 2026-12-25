@@ -1,0 +1,10 @@
+{
+  "tool_ip": "Ip Query",
+  "ip_input": "Please enter IP address (IPv4/IPv6)",
+  "ip_query": "Query",
+  "ip_local": "Local IP",
+  "ip_info_source": "IP information source",
+  "ip_ok": "Query Success",
+  "ip_error": "Query Fail:{0}",
+  "tool_ip_ip": "Ip Query"
+}

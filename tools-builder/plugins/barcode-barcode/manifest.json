@@ -1,0 +1,40 @@
+{
+  "id": "barcode-barcode",
+  "tool": "barcode",
+  "feature": "barcode",
+  "directory": "barcode",
+  "component": "/tools/barcode/Barcode.vue",
+  "nameZh": "条形码",
+  "nameEn": "Barcode",
+  "description": "条形码",
+  "category": "generate",
+  "categoryName": {
+    "zh": "生成",
+    "en": "Generate"
+  },
+  "keywords": [
+    "barcode",
+    "条形码",
+    "Barcode"
+  ],
+  "search": [
+    "barcode",
+    "条形码",
+    "tiaoxingma",
+    "txm"
+  ],
+  "version": "1.0.0",
+  "source": "ctool",
+  "needs": {
+    "serialize": false,
+    "formatter": false,
+    "polyfills": [
+      "buffer",
+      "process"
+    ]
+  },
+  "categories": [
+    "generate"
+  ],
+  "order": 0
+}
