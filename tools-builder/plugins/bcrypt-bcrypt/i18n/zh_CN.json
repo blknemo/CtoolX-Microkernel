@@ -1,0 +1,12 @@
+{
+  "tool_bcrypt": "Bcrypt",
+  "bcrypt_generate": "生成",
+  "bcrypt_password": "明文(String)",
+  "bcrypt_hash": "哈希(Hash)",
+  "bcrypt_rounds": "Rounds",
+  "bcrypt_check": "校验",
+  "bcrypt_check_result_success": "正确",
+  "bcrypt_check_result_error": "错误",
+  "bcrypt_rounds_range": "Rounds 范围 [{0} - {1}]",
+  "tool_bcrypt_bcrypt": "Bcrypt"
+}

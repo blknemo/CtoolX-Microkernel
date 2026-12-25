@@ -1,0 +1,12 @@
+{
+  "tool_bcrypt": "Bcrypt",
+  "bcrypt_generate": "Generate",
+  "bcrypt_password": "String",
+  "bcrypt_hash": "Hash",
+  "bcrypt_rounds": "Rounds",
+  "bcrypt_check": "check",
+  "bcrypt_check_result_success": "Right",
+  "bcrypt_check_result_error": "Wrong",
+  "bcrypt_rounds_range": "Rounds range [{0} - {1}]",
+  "tool_bcrypt_bcrypt": "Bcrypt"
+}

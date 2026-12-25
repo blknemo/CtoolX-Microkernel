@@ -1,0 +1,40 @@
+{
+  "id": "regex-regex",
+  "tool": "regex",
+  "feature": "regex",
+  "directory": "regex",
+  "component": "/tools/regex/Regex.vue",
+  "nameZh": "正则表达式",
+  "nameEn": "Regex",
+  "description": "正则表达式",
+  "category": "check",
+  "categoryName": {
+    "zh": "校验",
+    "en": "Check"
+  },
+  "keywords": [
+    "regex",
+    "正则表达式",
+    "Regex"
+  ],
+  "search": [
+    "regex",
+    "正则表达式",
+    "zhengzebiaodashi",
+    "zzbds"
+  ],
+  "version": "1.0.0",
+  "source": "ctool",
+  "needs": {
+    "serialize": false,
+    "formatter": false,
+    "polyfills": [
+      "buffer",
+      "process"
+    ]
+  },
+  "categories": [
+    "check"
+  ],
+  "order": 0
+}

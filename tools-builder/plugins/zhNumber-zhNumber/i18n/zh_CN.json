@@ -1,0 +1,10 @@
+{
+  "tool_zhNumber": "中文数字转换",
+  "zhNumber_input_placeholder": "请输入{0}",
+  "zhNumber_number": "数字",
+  "zhNumber_lower": "中文小写",
+  "zhNumber_upper": "中文大写",
+  "zhNumber_money": "人民币大写",
+  "zhNumber_traditional": "繁体",
+  "tool_zhNumber_zhNumber": "中文数字转换"
+}

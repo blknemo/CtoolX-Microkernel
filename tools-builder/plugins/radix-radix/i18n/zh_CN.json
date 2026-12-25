@@ -1,0 +1,13 @@
+{
+  "tool_radix": "进制转换",
+  "radix_input_placeholder": "请输入待转换数字",
+  "radix_base": "{0} 进制",
+  "radix_result": "转换结果 {0}",
+  "radix_alphabet": "64位字母表",
+  "radix_reset": "重置",
+  "radix_alphabet_length_error": "转换字母表必须是64位长度",
+  "tool_radix_radix": "进制转换",
+  "main_ui_copy": "复制",
+  "main_ui_more": "更多",
+  "main_ui_clear": "清空"
+}

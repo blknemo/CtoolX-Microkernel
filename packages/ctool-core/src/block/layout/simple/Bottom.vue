@@ -20,7 +20,8 @@
 <script setup lang="ts">
 import useSetting from "@/store/setting";
 import Tools from "../../Tools.vue";
-import {getTool} from "@/config";
+import {getTool, toolExists} from "@/config";
+import registry from "@/kernel/registry";
 import useOperate from "@/store/operate";
 
 const storeSetting = useSetting()
@@ -28,7 +29,14 @@ const storeOperate = useOperate()
 let openTools = $ref(false);
 
 const tools = $computed(() => {
-    return storeSetting.items.common.map(name => {
+    // 【微内核最小改动 · 版本订阅】
+    // ctool-config 的 tools / categories 是普通数组，不是 Vue 响应式数据；
+    // 插件启停后 applyAll() 会直接增删这些数组，Vue 不会自动感知。
+    // 因此这里显式读一次 registry.version.value（单调递增的 ref），把本 computed
+    // 挂到「插件注册表变更」这条响应式依赖上，分类栏/常用工具才能即时刷新。
+    // 用 filter(toolExists) 兜底：用户可能把已卸载插件留在常用工具配置里，避免 getTool 返回 undefined。
+    void registry.version.value;
+    return storeSetting.items.common.filter(name => toolExists(name)).map(name => {
         return getTool(name)
     })
 })

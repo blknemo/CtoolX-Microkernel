@@ -37,7 +37,15 @@ export default defineStore(
 
         // 跳转
         const redirectTool = (_tool: string = "", _feature: string = "", _category: string = "", history: string | number = "", keyword: string = "") => {
-            const tool = getTool(toolExists(_tool) ? _tool : tools[0].name)
+            // 真微内核空态防御：编译期 0 内置工具且尚未安装任何插件时 tools 为空，
+            // 直接读 tools[0].name 会抛 Cannot read properties of undefined (reading 'name')。
+            // 此时不再跳转工具路由，而是强制打开插件库引导用户安装。
+            const target = toolExists(_tool) ? _tool : (tools.length ? tools[0].name : "")
+            if (!toolExists(target)) {
+                event.dispatch('open_plugin_manager', {force: true})
+                return Promise.resolve(false)
+            }
+            const tool = getTool(target)
             const category = getCategory(tool.inCategory(_category) ? _category : tool.firstCategory().name)
             const feature = tool.getFeature(tool.existFeature(_feature) ? _feature : tool.firstFeature().name)
             const query: Record<string, any> = {}

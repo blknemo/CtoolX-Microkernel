@@ -1,0 +1,7 @@
+{
+  "tool_hexString": "Hex/String",
+  "tool_hexString_stringToHex": "String => Hex",
+  "tool_hexString_stringToHex_keywords": "十六进制转字符串",
+  "tool_hexString_hexToString": "Hex => String",
+  "tool_hexString_hexToString_keywords": "字符串转十六进制"
+}

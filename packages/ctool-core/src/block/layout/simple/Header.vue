@@ -28,6 +28,7 @@
                 <Icon hover name="history" @click="openHistory = !openHistory" :tooltip="$t('tool_'+storeOperate.items.tool) + ' -' + $t('main_history')"/>
             </span>
             <Icon hover name="setting" @click="event.dispatch('open_setting')" :tooltip="$t('main_ui_setting')"/>
+            <Icon v-if="!platform.isDesktop()" hover name="toggle" :tooltip="$t('main_ui_plugin_manager')" @click="event.dispatch('open_plugin_manager')"/>
             <Icon v-if="platform.isChromium() || platform.isFirefox() || platform.isWeb()" hover name="full" :tooltip="$t('main_ui_open_full')"  @click="openUrl()"/>
             <Icon v-if="platform.isDesktop()" hover name="devtools" :tooltip="$t('main_ui_open_devtools')" @click="platform.runtime.call('toggleDevTools')"/>
         </Align>
@@ -54,6 +55,7 @@ import History from "../../History.vue"
 import platform from "@/helper/platform"
 import Notice from "../../Notice.vue"
 import Tools from "../../Tools.vue";
+import registry from "@/kernel/registry";
 
 const storeOperate = useOperate()
 const storeSetting = useSetting()
@@ -62,6 +64,7 @@ let openHistory = $ref(false)
 let openTools = $ref(false);
 
 const features = $computed(() => {
+    void registry.version.value;
     return toolExists(storeOperate.items.tool) && !getTool(storeOperate.items.tool).isSimple() ? getTool(storeOperate.items.tool).features : []
 })
 
@@ -92,6 +95,14 @@ onUnmounted(() => {
     border-bottom: solid 1px var(--ctool-border-color);
     background-color: var(--ctool-block-title-bg-color);
     overflow: hidden;
+}
+
+/* 极简布局第一列是 auto：工具名很长时不能把中间/右侧图标区挤没，
+   允许自身收缩并省略，右侧插件管理入口才能始终可见。 */
+.ctool-header > :first-child {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
 }
 
 .ctool-header-middle {

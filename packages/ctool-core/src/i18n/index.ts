@@ -15,6 +15,11 @@ const getMessage = (code: Locale, key: string) => {
     if ((locale in LOCALE_DETAIL) && (key in LOCALE_DETAIL[locale])) {
         text = LOCALE_DETAIL[locale][key]['message']
     }
+    // 微内核语言包已移除全部工具 i18n（由插件在运行时注入）；历史记录中可能残留
+    // 已卸载插件的 tool_<id>，去掉前缀显示 ID，避免界面出现 "tool_xxx" 裸 key。
+    if (text === key && key.startsWith("tool_")) {
+        return key.slice("tool_".length);
+    }
     return text;
 }
 

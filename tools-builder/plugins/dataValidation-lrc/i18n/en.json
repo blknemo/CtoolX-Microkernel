@@ -1,0 +1,7 @@
+{
+  "tool_dataValidation": "BCC/CRC/LRC",
+  "tool_dataValidation_bcc": "BCC",
+  "tool_dataValidation_crc": "CRC",
+  "tool_dataValidation_lrc": "LRC",
+  "main_ui_output": "Output"
+}

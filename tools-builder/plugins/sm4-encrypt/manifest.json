@@ -1,0 +1,43 @@
+{
+  "id": "sm4-encrypt",
+  "tool": "sm4",
+  "feature": "encrypt",
+  "directory": "encrypt/sm4",
+  "component": "/tools/encrypt/sm4/Encrypt.vue",
+  "nameZh": "SM4 · 加密",
+  "nameEn": "SM4 · Encrypt",
+  "description": "SM4",
+  "category": "encryption",
+  "categoryName": {
+    "zh": "加解密/签名",
+    "en": "Encryption / Signature"
+  },
+  "keywords": [
+    "sm4",
+    "encrypt",
+    "SM4",
+    "加密",
+    "Encrypt"
+  ],
+  "search": [
+    "sm4",
+    "encrypt",
+    "加密",
+    "jiami",
+    "jm"
+  ],
+  "version": "1.0.0",
+  "source": "ctool",
+  "needs": {
+    "serialize": false,
+    "formatter": false,
+    "polyfills": [
+      "buffer",
+      "process"
+    ]
+  },
+  "categories": [
+    "encryption"
+  ],
+  "order": 0
+}

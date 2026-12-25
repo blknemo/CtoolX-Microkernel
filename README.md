@@ -1,4 +1,21 @@
-# 程序开发常用工具
+# CtoolX Microkernel · 真微内核插件版
+
+作者：Nemo（基于 [baiy/Ctool](https://github.com/baiy/Ctool)（MIT）改造，保留上游版权声明），**内核与插件完全分离**：
+
+- 扩展包 `_release/ctoolx_chrome.zip` 约 410KB，**0 内置工具、0 插件文件、0 工具源码、0 工具专用权限**；
+- 原版 Ctool 的 74 个功能由 `tools-builder/` 逐一编译为独立单文件 HTML 插件，已拆分到独立插件库仓 `blknemo/CtoolX-Plugins`（本地同级目录 `../CtoolX-Plugins/plugins/` 与 `../CtoolX-Plugins/catalog/`）；本内核仓保留过渡源码副本仅供本地回退，正式维护请以插件库仓为准；
+- 官方公共目录：`https://blknemo.github.io/CtoolX-Plugins/catalog.json`（已内置为默认地址，也可在扩展「插件管理 → 插件库地址」改成自建目录、jsDelivr 镜像或本机静态服务）；按需下载安装并校验 SHA-256，已安装插件常驻本地，断网可用；
+- 插件在 `sandbox.html` 的独立 iframe 中运行，只通过 `window.$ctool` 调用宿主能力；
+- 运行链式复用 Ctool 的工具注册、路由、搜索、分类与最近使用逻辑，因此 UI 仍保留 Ctool 的布局与交互。
+
+> **GitHub 发布与协作教程**：[docs/GITHUB-PUBLISH-GUIDE.md](./docs/GITHUB-PUBLISH-GUIDE.md)（双仓结构、Pages、Actions、CODEOWNERS、维护者 PR 流程与逐步骤说明）。
+
+> 与原版 Ctool 的关系：本仓库以 baiy/Ctool 的基线提交 `4f9255f` 为起点，未携带上游完整 `.git` 历史；原版 Ctool 的完整 git 仓库与最小改动版改动保留在同级 `../Ctool/` 目录。
+> 下方为上游 Ctool 的原版 README，仅作为来源与致谢保留，其中「安装使用 / 功能列表」描述的是原版 Ctool，并非本微内核版。
+
+---
+
+# 程序开发常用工具（上游 Ctool 原版 README）
 
 使用过程中的任何问题或者需要新的工具欢迎提交`Issue`,新工具如果可以提供实现代码就完美了O(∩_∩)O
 

@@ -1,0 +1,169 @@
+# 插件库仓发布工作流：增量构建变更插件 → 更新 catalog.json → 部署 GitHub Pages。
+#
+# 部署后的目录地址（也是内核 DEFAULT_CATALOG_URL）：
+#   https://blknemo.github.io/CtoolX-Plugins/catalog.json
+#
+# 关键设计：
+# 1. if 条件限定只在 blknemo/CtoolX-Plugins 仓库运行，避免尚未拆仓时误触发内核仓；
+# 2. 两次 checkout：内核仓 → kernel/，插件库仓 → kernel/tools-builder/plugins-repo/。
+#    把插件库仓放在内核仓目录树内，是为了让 Vite 解析 node_modules 的行为与
+#    本地单仓开发完全一致，从而产出字节级相同的插件 HTML 与 SHA-256；
+# 3. 只构建 git 变更的插件 ID，再用 --merge-catalog 合并进现有 catalog.json，
+#    配合 --prune 清理源码已删除的旧条目；这样维护者 PR 不会重写其他人的产物；
+# 4. 上传 Pages 的目录就是 catalog/ 本身，因此 catalog.json 位于站点根路径。
+
+name: catalog-pages
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "plugins/**"
+      - ".github/workflows/catalog-pages.yml"
+  workflow_dispatch:
+    inputs:
+      plugin_ids:
+        description: "只重建指定插件 ID（逗号分隔；留空则全量重建）"
+        required: false
+        default: ""
+
+# 限制并发部署，防止两次 push 同时部署造成 Pages 状态错乱
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+permissions:
+  # contents: write 用于将 CI 生成的 catalog/ 回写插件库仓：
+  # 若不回写，下次 PR 的 --merge-catalog 会以旧 catalog.json 为基线，
+  # 导致上一次 PR 新增/更新的插件从线上目录静默丢失（分仓增量构建最易踩的坑）。
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  build-and-deploy:
+    if: github.repository == 'blknemo/CtoolX-Plugins'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Checkout kernel repo (provides builder, sdk, core)
+        uses: actions/checkout@v4
+        with:
+          repository: blknemo/CtoolX-Microkernel
+          ref: main
+          path: kernel
+
+      # 插件库仓 checkout 到内核仓树内，保证依赖解析和本地一致
+      - name: Checkout plugins repo inside kernel tree
+        uses: actions/checkout@v4
+        with:
+          path: kernel/tools-builder/plugins-repo
+          fetch-depth: 2
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: kernel/pnpm-lock.yaml
+
+      - name: Install kernel dependencies
+        working-directory: kernel
+        run: pnpm install --frozen-lockfile
+
+      # 计算本次提交变更的插件 ID；首次提交无 HEAD~1 时退化为全量构建
+      - name: Detect changed plugin IDs
+        working-directory: kernel/tools-builder/plugins-repo
+        run: |
+          # 手动触发时允许直接指定插件 ID，避免为了重编一两个插件而全量构建 74 个
+          if [ -n "${{ inputs.plugin_ids }}" ]; then
+            CHANGED="${{ inputs.plugin_ids }}"
+          elif git rev-parse --verify HEAD~1 >/dev/null 2>&1; then
+            CHANGED=$(git diff --name-only HEAD~1 HEAD -- plugins/ \
+              | sed -n 's#^plugins/\([^/]*\)/.*#\1#p' | sort -u | paste -sd, -)
+          else
+            CHANGED=""
+          fi
+          echo "CTOOLX_CHANGED_IDS=$CHANGED" >> "$GITHUB_ENV"
+          echo "Changed plugins: ${CHANGED:-<all>}"
+
+      - name: Build changed plugins and merge catalog
+        working-directory: kernel
+        env:
+          CTOOLX_KERNEL_ROOT: ${{ github.workspace }}/kernel
+          CTOOLX_PLUGINS_ROOT: ${{ github.workspace }}/kernel/tools-builder/plugins-repo
+        run: |
+          if [ -n "$CTOOLX_CHANGED_IDS" ]; then
+            node tools-builder/builder/build.mjs --changed --merge-catalog --prune
+          else
+            node tools-builder/builder/build.mjs --prune
+          fi
+
+      # 完整性自检：目录格式正确、每个条目的 SHA-256 与 HTML 实际一致，
+      # 并且 plugins/ 下所有源码目录都出现在目录中（防止增量合并基线漂移导致静默丢插件）
+      - name: Verify catalog integrity
+        working-directory: kernel/tools-builder/plugins-repo
+        run: |
+          node -e '
+            const fs=require("fs"),crypto=require("crypto"),path=require("path");
+            const c=JSON.parse(fs.readFileSync("catalog/catalog.json","utf8"));
+            if(c.format!=="ctoolx-plugin-catalog"||!Array.isArray(c.plugins)) throw new Error("bad catalog format");
+            const ids=new Set();
+            for(const p of c.plugins){
+              if(ids.has(p.id)) throw new Error("duplicate plugin id: "+p.id);
+              ids.add(p.id);
+              const html=fs.readFileSync(path.join("catalog",p.file),"utf8");
+              const sha=crypto.createHash("sha256").update(html,"utf8").digest("hex");
+              if(!p.sha256 || sha!==p.sha256) throw new Error("sha missing or mismatch: "+p.id);
+              if(Buffer.byteLength(html,"utf8")!==p.size) throw new Error("size mismatch: "+p.id);
+            }
+            const disk=fs.readdirSync("plugins",{withFileTypes:true})
+              .filter(d=>d.isDirectory() && fs.existsSync(path.join("plugins",d.name,"manifest.json")))
+              .map(d=>d.name);
+            const missing=disk.filter(id=>!ids.has(id));
+            if(missing.length) throw new Error("plugins missing from catalog: "+missing.join(","));
+            console.log("catalog OK:",c.plugins.length,"plugins");
+          '
+
+      - name: Prepare Pages site
+        run: |
+          mkdir -p site
+          cp -r kernel/tools-builder/plugins-repo/catalog/. site/
+          touch site/.nojekyll
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Deploy to GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@v4
+
+      # 把生成的 catalog/ 回写插件库仓 main，保证下一次增量合并的基线始终是最新目录。
+      # 回写只改 catalog/，而 workflow 的 push paths 只监听 plugins/ 与工作流文件，
+      # 因此不会触发二次部署；[skip ci] 是额外保险。
+      - name: Commit generated catalog back to plugins repo
+        working-directory: kernel/tools-builder/plugins-repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- catalog/ && [ -z "$(git ls-files --others --exclude-standard -- catalog/)" ]; then
+            echo "catalog unchanged, nothing to commit"
+            exit 0
+          fi
+          git add catalog/
+          git commit -m "chore(catalog): rebuild generated catalog [skip ci]"
+          git pull --rebase origin main
+          git push origin HEAD:main

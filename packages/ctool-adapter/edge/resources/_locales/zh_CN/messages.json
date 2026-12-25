@@ -1,12 +1,12 @@
 {
     "main_manifest_name": {
-        "message": "Ctool 程序开发常用工具"
+        "message": "CtoolX Microkernel 微内核插件版"
     },
     "main_manifest_description": {
-        "message": "程序开发常用工具,哈希/加解密/编码转换/时间戳/二维码/拼音/IP查询/代码优化/Unicode/正则等..."
+        "message": "真正按需安装的微内核开发工具：内核零内置工具，74 个 Ctool 工具全部在插件库中按需安装到独立沙箱运行。"
     },
     "main_manifest_default_title": {
-        "message": "常用开发工具"
+        "message": "CtoolX 微内核"
     },
     "main_manifest_commands_panel_description": {
         "message": "打开独立工具窗口"

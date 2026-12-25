@@ -1,0 +1,10 @@
+{
+  "tool_binary": "原码/反码/补码",
+  "binary_input": "输入",
+  "binary_length": "{0} 位",
+  "binary_true_form": "原码",
+  "binary_inverse": "反码",
+  "binary_complement": "补码",
+  "binary_error": "错误: {0}",
+  "tool_binary_binary": "原码/反码/补码"
+}

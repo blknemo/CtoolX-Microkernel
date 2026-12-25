@@ -1,0 +1,47 @@
+{
+  "id": "code-run",
+  "tool": "code",
+  "feature": "run",
+  "directory": "code",
+  "component": "/tools/code/Run.vue",
+  "nameZh": "代码 · 运行",
+  "nameEn": "Code · Run",
+  "description": "代码",
+  "category": "other",
+  "categoryName": {
+    "zh": "其他",
+    "en": "Other"
+  },
+  "keywords": [
+    "code",
+    "run",
+    "代码",
+    "运行",
+    "Code",
+    "Run"
+  ],
+  "search": [
+    "code",
+    "run",
+    "代码",
+    "运行",
+    "daima",
+    "dm",
+    "yunxing",
+    "yx"
+  ],
+  "version": "1.0.0",
+  "source": "ctool",
+  "needs": {
+    "serialize": false,
+    "formatter": true,
+    "polyfills": [
+      "buffer",
+      "process"
+    ]
+  },
+  "categories": [
+    "other"
+  ],
+  "order": 1
+}

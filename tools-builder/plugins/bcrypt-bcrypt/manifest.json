@@ -1,0 +1,37 @@
+{
+  "id": "bcrypt-bcrypt",
+  "tool": "bcrypt",
+  "feature": "bcrypt",
+  "directory": "bcrypt",
+  "component": "/tools/bcrypt/Bcrypt.vue",
+  "nameZh": "Bcrypt",
+  "nameEn": "Bcrypt",
+  "description": "Bcrypt",
+  "category": "encryption",
+  "categoryName": {
+    "zh": "加解密/签名",
+    "en": "Encryption / Signature"
+  },
+  "keywords": [
+    "bcrypt",
+    "Bcrypt"
+  ],
+  "search": [
+    "bcrypt"
+  ],
+  "version": "1.0.0",
+  "source": "ctool",
+  "needs": {
+    "serialize": false,
+    "formatter": false,
+    "polyfills": [
+      "buffer",
+      "process"
+    ]
+  },
+  "categories": [
+    "encryption",
+    "check"
+  ],
+  "order": 0
+}

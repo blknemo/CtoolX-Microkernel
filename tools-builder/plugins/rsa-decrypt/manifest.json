@@ -1,0 +1,43 @@
+{
+  "id": "rsa-decrypt",
+  "tool": "rsa",
+  "feature": "decrypt",
+  "directory": "encrypt/rsa",
+  "component": "/tools/encrypt/rsa/Decrypt.vue",
+  "nameZh": "RSA · 解密",
+  "nameEn": "RSA · Decrypt",
+  "description": "RSA",
+  "category": "encryption",
+  "categoryName": {
+    "zh": "加解密/签名",
+    "en": "Encryption / Signature"
+  },
+  "keywords": [
+    "rsa",
+    "decrypt",
+    "RSA",
+    "解密",
+    "Decrypt"
+  ],
+  "search": [
+    "rsa",
+    "decrypt",
+    "解密",
+    "jiemi",
+    "jm"
+  ],
+  "version": "1.0.0",
+  "source": "ctool",
+  "needs": {
+    "serialize": false,
+    "formatter": false,
+    "polyfills": [
+      "buffer",
+      "process"
+    ]
+  },
+  "categories": [
+    "encryption"
+  ],
+  "order": 1
+}

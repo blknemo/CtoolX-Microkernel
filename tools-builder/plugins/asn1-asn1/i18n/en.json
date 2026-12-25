@@ -1,0 +1,9 @@
+{
+  "tool_asn1": "ASN.1 Decode",
+  "asn1_input_der_text": "Please enter ASN.1 DER text",
+  "asn1_output_result": "decode result",
+  "tool_asn1_asn1": "ASN.1 Decode",
+  "code_not_support": "Not Support {0} {1}",
+  "code_beautify": "Beautify",
+  "code_compress": "Compress"
+}

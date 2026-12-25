@@ -1,0 +1,43 @@
+{
+  "id": "gzip-encoder",
+  "tool": "gzip",
+  "feature": "encoder",
+  "directory": "gzip",
+  "component": "/tools/gzip/Encoder.vue",
+  "nameZh": "GZIP · 编码/压缩",
+  "nameEn": "GZIP · Encoder",
+  "description": "GZIP",
+  "category": "encoder_decoder",
+  "categoryName": {
+    "zh": "编解码",
+    "en": "Encoder / Decoder"
+  },
+  "keywords": [
+    "gzip",
+    "encoder",
+    "GZIP",
+    "编码/压缩",
+    "Encoder"
+  ],
+  "search": [
+    "gzip",
+    "encoder",
+    "编码/压缩",
+    "bianma/yasuo",
+    "bm/ys"
+  ],
+  "version": "1.0.0",
+  "source": "ctool",
+  "needs": {
+    "serialize": false,
+    "formatter": false,
+    "polyfills": [
+      "buffer",
+      "process"
+    ]
+  },
+  "categories": [
+    "encoder_decoder"
+  ],
+  "order": 0
+}

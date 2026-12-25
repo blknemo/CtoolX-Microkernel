@@ -1,0 +1,15 @@
+# CODEOWNERS：按目录自动指派 reviewer，保证维护者只审自己负责的插件。
+# 语法：路径模式 + GitHub 用户名/团队；最后一条通配规则兜底全仓。
+# 实际使用时把下面的示例 ID 替换成各维护者的 GitHub 账号。
+
+/plugins/aes-* @blknemo
+/plugins/base64-* @blknemo
+/plugins/time-* @blknemo
+
+# 新增维护者时按目录追加一行，例如：
+# /plugins/qrcode-* @some-maintainer
+
+# 目录元数据与工作流由仓库管理员统一把关
+/catalog/catalog.json @blknemo
+/.github/ @blknemo
+* @blknemo

@@ -1,12 +1,5 @@
 {
     // 分类
-    "category_common": "常用",
-    "category_encryption": "加解密/签名",
-    "category_conversion": "转换",
-    "category_encoder_decoder": "编解码",
-    "category_check": "校验",
-    "category_generate": "生成",
-    "category_other": "其他",
     // ui
     "ui_ok": "确认",
     "ui_error": "错误: {0}",

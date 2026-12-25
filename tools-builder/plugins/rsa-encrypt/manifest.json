@@ -1,0 +1,43 @@
+{
+  "id": "rsa-encrypt",
+  "tool": "rsa",
+  "feature": "encrypt",
+  "directory": "encrypt/rsa",
+  "component": "/tools/encrypt/rsa/Encrypt.vue",
+  "nameZh": "RSA · 加密",
+  "nameEn": "RSA · Encrypt",
+  "description": "RSA",
+  "category": "encryption",
+  "categoryName": {
+    "zh": "加解密/签名",
+    "en": "Encryption / Signature"
+  },
+  "keywords": [
+    "rsa",
+    "encrypt",
+    "RSA",
+    "加密",
+    "Encrypt"
+  ],
+  "search": [
+    "rsa",
+    "encrypt",
+    "加密",
+    "jiami",
+    "jm"
+  ],
+  "version": "1.0.0",
+  "source": "ctool",
+  "needs": {
+    "serialize": false,
+    "formatter": false,
+    "polyfills": [
+      "buffer",
+      "process"
+    ]
+  },
+  "categories": [
+    "encryption"
+  ],
+  "order": 0
+}

@@ -1,0 +1,9 @@
+{
+  "tool_hmac": "HMAC",
+  "tool_hmac_hmac_keywords": "md5,sha1,sha256,sha512,sm3",
+  "hmac_uppercase": "大写",
+  "hmac_secret": "密钥",
+  "hmac_multiple": "批量",
+  "hmac_multiple_tooltip": "按行执行操作",
+  "tool_hmac_hmac": "HMAC"
+}

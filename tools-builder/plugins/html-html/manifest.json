@@ -1,0 +1,41 @@
+{
+  "id": "html-html",
+  "tool": "html",
+  "feature": "html",
+  "directory": "html",
+  "component": "/tools/html/Html.vue",
+  "nameZh": "Html编码",
+  "nameEn": "Html En/Decode",
+  "description": "Html编码",
+  "category": "encoder_decoder",
+  "categoryName": {
+    "zh": "编解码",
+    "en": "Encoder / Decoder"
+  },
+  "keywords": [
+    "html",
+    "Html编码",
+    "Html En/Decode"
+  ],
+  "search": [
+    "html",
+    "html编码",
+    "htmlbianma",
+    "htmlbm",
+    "html en/decode"
+  ],
+  "version": "1.0.0",
+  "source": "ctool",
+  "needs": {
+    "serialize": false,
+    "formatter": false,
+    "polyfills": [
+      "buffer",
+      "process"
+    ]
+  },
+  "categories": [
+    "encoder_decoder"
+  ],
+  "order": 0
+}

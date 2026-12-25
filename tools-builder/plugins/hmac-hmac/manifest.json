@@ -1,0 +1,46 @@
+{
+  "id": "hmac-hmac",
+  "tool": "hmac",
+  "feature": "hmac",
+  "directory": "hmac",
+  "component": "/tools/hmac/Hmac.vue",
+  "nameZh": "HMAC",
+  "nameEn": "HMAC",
+  "description": "HMAC",
+  "category": "encryption",
+  "categoryName": {
+    "zh": "加解密/签名",
+    "en": "Encryption / Signature"
+  },
+  "keywords": [
+    "hmac",
+    "HMAC",
+    "md5",
+    "sha1",
+    "sha256",
+    "sha512",
+    "sm3"
+  ],
+  "search": [
+    "hmac",
+    "md5",
+    "sha1",
+    "sha256",
+    "sha512",
+    "sm3"
+  ],
+  "version": "1.0.0",
+  "source": "ctool",
+  "needs": {
+    "serialize": false,
+    "formatter": false,
+    "polyfills": [
+      "buffer",
+      "process"
+    ]
+  },
+  "categories": [
+    "encryption"
+  ],
+  "order": 0
+}

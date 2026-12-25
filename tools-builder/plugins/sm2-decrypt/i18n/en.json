@@ -1,0 +1,22 @@
+{
+  "tool_sm2": "SM2",
+  "tool_sm2_encrypt": "Encrypt",
+  "tool_sm2_decrypt": "Decrypt",
+  "tool_sm2_sign": "Sign",
+  "tool_sm2_verify": "VerifySign",
+  "main_ui_config": "Config",
+  "sign_verify_fail": "Verify Fail",
+  "sign_verify_ok": "Verify Success",
+  "aes_iv_auto_fill": "Auto fill IV",
+  "rsa_private": "RSA private key",
+  "rsa_public": "RSA public key",
+  "rsa_decrypt_input": "Input ciphertext to decrypt",
+  "rsa_encrypt_input": "Input plaintext to encrypt",
+  "sm2_private_key": "Private key",
+  "sm2_public_key": "Public key",
+  "sm2_generate_keypair": "Generate keypair",
+  "public_key_error": "Invalid public key",
+  "sm2_userId": "User ID",
+  "sm2_source_data": "Source data",
+  "sm2_sign_value": "Signature value"
+}

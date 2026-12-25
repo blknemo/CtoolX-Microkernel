@@ -1,0 +1,76 @@
+{
+  "id": "code-code",
+  "tool": "code",
+  "feature": "code",
+  "directory": "code",
+  "component": "/tools/code/Code.vue",
+  "nameZh": "代码 · 格式化",
+  "nameEn": "Code · Formatter",
+  "description": "代码",
+  "category": "other",
+  "categoryName": {
+    "zh": "其他",
+    "en": "Other"
+  },
+  "keywords": [
+    "code",
+    "代码",
+    "格式化",
+    "js",
+    "javascript",
+    "markdown",
+    "typescript",
+    "css",
+    "less",
+    "scss",
+    "yaml",
+    "html",
+    "xml",
+    "php",
+    "vue",
+    "angular",
+    "graphql",
+    "sql",
+    "Code",
+    "Formatter"
+  ],
+  "search": [
+    "code",
+    "代码",
+    "格式化",
+    "js",
+    "javascript",
+    "markdown",
+    "typescript",
+    "css",
+    "less",
+    "scss",
+    "yaml",
+    "html",
+    "xml",
+    "php",
+    "vue",
+    "angular",
+    "graphql",
+    "sql",
+    "daima",
+    "dm",
+    "geshihua",
+    "gsh",
+    "formatter"
+  ],
+  "version": "1.0.0",
+  "source": "ctool",
+  "needs": {
+    "serialize": false,
+    "formatter": true,
+    "polyfills": [
+      "buffer",
+      "process"
+    ]
+  },
+  "categories": [
+    "other"
+  ],
+  "order": 0
+}

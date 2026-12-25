@@ -1,0 +1,43 @@
+{
+  "id": "aes-decrypt",
+  "tool": "aes",
+  "feature": "decrypt",
+  "directory": "encrypt/aes",
+  "component": "/tools/encrypt/aes/Decrypt.vue",
+  "nameZh": "AES · 解密",
+  "nameEn": "AES · Decrypt",
+  "description": "AES",
+  "category": "encryption",
+  "categoryName": {
+    "zh": "加解密/签名",
+    "en": "Encryption / Signature"
+  },
+  "keywords": [
+    "aes",
+    "decrypt",
+    "AES",
+    "解密",
+    "Decrypt"
+  ],
+  "search": [
+    "aes",
+    "decrypt",
+    "解密",
+    "jiemi",
+    "jm"
+  ],
+  "version": "1.0.0",
+  "source": "ctool",
+  "needs": {
+    "serialize": false,
+    "formatter": false,
+    "polyfills": [
+      "buffer",
+      "process"
+    ]
+  },
+  "categories": [
+    "encryption"
+  ],
+  "order": 1
+}

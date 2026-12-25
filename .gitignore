@@ -29,4 +29,8 @@ _temp
 .npmrc
 todo_list.md
 
+# 构建期临时产物（含本机构建绝对路径，不应进入版本库）
+tools-builder/generated/
+tsup.config.bundled_*.mjs
+
 .vercel

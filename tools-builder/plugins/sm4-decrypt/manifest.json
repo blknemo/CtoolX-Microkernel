@@ -1,0 +1,43 @@
+{
+  "id": "sm4-decrypt",
+  "tool": "sm4",
+  "feature": "decrypt",
+  "directory": "encrypt/sm4",
+  "component": "/tools/encrypt/sm4/Decrypt.vue",
+  "nameZh": "SM4 · 解密",
+  "nameEn": "SM4 · Decrypt",
+  "description": "SM4",
+  "category": "encryption",
+  "categoryName": {
+    "zh": "加解密/签名",
+    "en": "Encryption / Signature"
+  },
+  "keywords": [
+    "sm4",
+    "decrypt",
+    "SM4",
+    "解密",
+    "Decrypt"
+  ],
+  "search": [
+    "sm4",
+    "decrypt",
+    "解密",
+    "jiemi",
+    "jm"
+  ],
+  "version": "1.0.0",
+  "source": "ctool",
+  "needs": {
+    "serialize": false,
+    "formatter": false,
+    "polyfills": [
+      "buffer",
+      "process"
+    ]
+  },
+  "categories": [
+    "encryption"
+  ],
+  "order": 1
+}

@@ -1,0 +1,7 @@
+{
+  "tool_sqlFillParameter": "Fill SQL Parameters",
+  "sqlFillParameter_parameter": "Parameter",
+  "sqlFillParameter_parameter_too_little": "No Enough Parameters",
+  "tool_sqlFillParameter_sqlFillParameter": "Fill SQL Parameters",
+  "main_ui_output": "Output"
+}

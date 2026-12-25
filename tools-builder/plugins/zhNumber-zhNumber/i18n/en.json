@@ -1,0 +1,10 @@
+{
+  "tool_zhNumber": "Chinese digital conversion",
+  "zhNumber_input_placeholder": "Please enter {0}",
+  "zhNumber_number": "number",
+  "zhNumber_lower": "lower(zh)",
+  "zhNumber_upper": "upper(zh)",
+  "zhNumber_money": "Money(zh)",
+  "zhNumber_traditional": "Traditional",
+  "tool_zhNumber_zhNumber": "Chinese digital conversion"
+}

@@ -1,0 +1,41 @@
+{
+  "id": "diffs-diffs",
+  "tool": "diffs",
+  "feature": "diffs",
+  "directory": "diffs",
+  "component": "/tools/diffs/Diffs.vue",
+  "nameZh": "文本比对",
+  "nameEn": "Compare Text",
+  "description": "文本比对",
+  "category": "check",
+  "categoryName": {
+    "zh": "校验",
+    "en": "Check"
+  },
+  "keywords": [
+    "diffs",
+    "文本比对",
+    "Compare Text"
+  ],
+  "search": [
+    "diffs",
+    "文本比对",
+    "wenbenbidui",
+    "wbbd",
+    "compare text"
+  ],
+  "version": "1.0.0",
+  "source": "ctool",
+  "needs": {
+    "serialize": false,
+    "formatter": false,
+    "polyfills": [
+      "buffer",
+      "process"
+    ]
+  },
+  "categories": [
+    "check"
+  ],
+  "order": 0
+}

@@ -1,0 +1,19 @@
+{
+  "tool_aes": "AES",
+  "tool_aes_encrypt": "加密",
+  "tool_aes_decrypt": "解密",
+  "main_ui_advanced": "高级",
+  "main_ui_simple": "简单",
+  "aes_iv_auto_fill": "自动生成 IV",
+  "rsa_private": "RSA 私钥",
+  "rsa_public": "RSA 公钥",
+  "rsa_decrypt_input": "请输入待解密内容",
+  "rsa_encrypt_input": "请输入待加密内容",
+  "sm2_private_key": "私钥",
+  "sm2_public_key": "公钥",
+  "sm2_generate_keypair": "生成密钥对",
+  "public_key_error": "公钥格式错误",
+  "sm2_userId": "用户 ID",
+  "sm2_source_data": "源数据",
+  "sm2_sign_value": "签名值"
+}

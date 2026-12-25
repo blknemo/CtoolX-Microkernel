@@ -1,0 +1,43 @@
+{
+  "id": "rc4-encrypt",
+  "tool": "rc4",
+  "feature": "encrypt",
+  "directory": "encrypt/rc4",
+  "component": "/tools/encrypt/rc4/Encrypt.vue",
+  "nameZh": "RC4 · 加密",
+  "nameEn": "RC4 · Encrypt",
+  "description": "RC4",
+  "category": "encryption",
+  "categoryName": {
+    "zh": "加解密/签名",
+    "en": "Encryption / Signature"
+  },
+  "keywords": [
+    "rc4",
+    "encrypt",
+    "RC4",
+    "加密",
+    "Encrypt"
+  ],
+  "search": [
+    "rc4",
+    "encrypt",
+    "加密",
+    "jiami",
+    "jm"
+  ],
+  "version": "1.0.0",
+  "source": "ctool",
+  "needs": {
+    "serialize": false,
+    "formatter": false,
+    "polyfills": [
+      "buffer",
+      "process"
+    ]
+  },
+  "categories": [
+    "encryption"
+  ],
+  "order": 0
+}

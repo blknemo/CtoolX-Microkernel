@@ -1,0 +1,6 @@
+{
+  "tool_myPlugin": "My Plugin",
+  "tool_myPlugin_demo": "My Plugin",
+  "myPlugin_hello": "Hello, this is a self-contained plugin directory",
+  "myPlugin_copy": "Copy"
+}

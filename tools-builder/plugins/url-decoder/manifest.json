@@ -1,0 +1,48 @@
+{
+  "id": "url-decoder",
+  "tool": "url",
+  "feature": "decoder",
+  "directory": "url",
+  "component": "/tools/url/Decoder.vue",
+  "nameZh": "URL编码 · 解码",
+  "nameEn": "Url En/Decode · Decoder",
+  "description": "URL编码",
+  "category": "encoder_decoder",
+  "categoryName": {
+    "zh": "编解码",
+    "en": "Encoder / Decoder"
+  },
+  "keywords": [
+    "url",
+    "decoder",
+    "URL编码",
+    "解码",
+    "Url En/Decode",
+    "Decoder"
+  ],
+  "search": [
+    "url",
+    "decoder",
+    "url编码",
+    "解码",
+    "urlbianma",
+    "urlbm",
+    "jiema",
+    "jm",
+    "url en/decode"
+  ],
+  "version": "1.0.0",
+  "source": "ctool",
+  "needs": {
+    "serialize": false,
+    "formatter": false,
+    "polyfills": [
+      "buffer",
+      "process"
+    ]
+  },
+  "categories": [
+    "encoder_decoder"
+  ],
+  "order": 1
+}

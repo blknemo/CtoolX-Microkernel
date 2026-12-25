@@ -1,0 +1,48 @@
+{
+  "id": "qrCode-parse",
+  "tool": "qrCode",
+  "feature": "parse",
+  "directory": "qrCode",
+  "component": "/tools/qrCode/Parse.vue",
+  "nameZh": "二维码 · 解析",
+  "nameEn": "QR Code · Parse",
+  "description": "二维码",
+  "category": "generate",
+  "categoryName": {
+    "zh": "生成",
+    "en": "Generate"
+  },
+  "keywords": [
+    "qrCode",
+    "parse",
+    "二维码",
+    "解析",
+    "QR Code",
+    "Parse"
+  ],
+  "search": [
+    "qrcode",
+    "parse",
+    "二维码",
+    "解析",
+    "erweima",
+    "ewm",
+    "jiexi",
+    "jx",
+    "qr code"
+  ],
+  "version": "1.0.0",
+  "source": "ctool",
+  "needs": {
+    "serialize": false,
+    "formatter": false,
+    "polyfills": [
+      "buffer",
+      "process"
+    ]
+  },
+  "categories": [
+    "generate"
+  ],
+  "order": 1
+}

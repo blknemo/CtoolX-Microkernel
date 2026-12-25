@@ -1,0 +1,41 @@
+{
+  "id": "urlParse-urlParse",
+  "tool": "urlParse",
+  "feature": "urlParse",
+  "directory": "urlParse",
+  "component": "/tools/urlParse/UrlParse.vue",
+  "nameZh": "Url解析",
+  "nameEn": "Url Parse",
+  "description": "Url解析",
+  "category": "conversion",
+  "categoryName": {
+    "zh": "转换",
+    "en": "Conversion"
+  },
+  "keywords": [
+    "urlParse",
+    "Url解析",
+    "Url Parse"
+  ],
+  "search": [
+    "urlparse",
+    "url解析",
+    "urljiexi",
+    "urljx",
+    "url parse"
+  ],
+  "version": "1.0.0",
+  "source": "ctool",
+  "needs": {
+    "serialize": true,
+    "formatter": false,
+    "polyfills": [
+      "buffer",
+      "process"
+    ]
+  },
+  "categories": [
+    "conversion"
+  ],
+  "order": 0
+}

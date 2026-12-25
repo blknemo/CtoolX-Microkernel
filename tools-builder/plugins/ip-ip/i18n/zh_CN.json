@@ -1,0 +1,10 @@
+{
+  "tool_ip": "IP地址查询",
+  "ip_input": "请输入IP地址 (IPv4/IPv6)",
+  "ip_query": "查询",
+  "ip_local": "本地IP",
+  "ip_info_source": "IP 信息来源",
+  "ip_ok": "查询成功",
+  "ip_error": "查询异常:{0}",
+  "tool_ip_ip": "IP地址查询"
+}

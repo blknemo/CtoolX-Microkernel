@@ -1,0 +1,41 @@
+{
+  "id": "randomString-randomString",
+  "tool": "randomString",
+  "feature": "randomString",
+  "directory": "randomString",
+  "component": "/tools/randomString/RandomString.vue",
+  "nameZh": "随机字符生成",
+  "nameEn": "Random String",
+  "description": "随机字符生成",
+  "category": "generate",
+  "categoryName": {
+    "zh": "生成",
+    "en": "Generate"
+  },
+  "keywords": [
+    "randomString",
+    "随机字符生成",
+    "Random String"
+  ],
+  "search": [
+    "randomstring",
+    "随机字符生成",
+    "suijizifushengcheng",
+    "sjzfsc",
+    "random string"
+  ],
+  "version": "1.0.0",
+  "source": "ctool",
+  "needs": {
+    "serialize": true,
+    "formatter": false,
+    "polyfills": [
+      "buffer",
+      "process"
+    ]
+  },
+  "categories": [
+    "generate"
+  ],
+  "order": 0
+}

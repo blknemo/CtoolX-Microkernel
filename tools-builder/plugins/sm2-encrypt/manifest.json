@@ -1,0 +1,43 @@
+{
+  "id": "sm2-encrypt",
+  "tool": "sm2",
+  "feature": "encrypt",
+  "directory": "encrypt/sm2",
+  "component": "/tools/encrypt/sm2/Encrypt.vue",
+  "nameZh": "SM2 · 加密",
+  "nameEn": "SM2 · Encrypt",
+  "description": "SM2",
+  "category": "encryption",
+  "categoryName": {
+    "zh": "加解密/签名",
+    "en": "Encryption / Signature"
+  },
+  "keywords": [
+    "sm2",
+    "encrypt",
+    "SM2",
+    "加密",
+    "Encrypt"
+  ],
+  "search": [
+    "sm2",
+    "encrypt",
+    "加密",
+    "jiami",
+    "jm"
+  ],
+  "version": "1.0.0",
+  "source": "ctool",
+  "needs": {
+    "serialize": false,
+    "formatter": false,
+    "polyfills": [
+      "buffer",
+      "process"
+    ]
+  },
+  "categories": [
+    "encryption"
+  ],
+  "order": 0
+}

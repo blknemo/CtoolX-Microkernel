@@ -1,0 +1,13 @@
+{
+  "tool_radix": "Base Convert",
+  "radix_input_placeholder": "Please enter the number to be converted",
+  "radix_base": "Base-{0}",
+  "radix_result": "Result {0}",
+  "radix_alphabet": "64 Alphabet",
+  "radix_reset": "Reset",
+  "radix_alphabet_length_error": "The conversion alphabet must be 64 bits in length",
+  "tool_radix_radix": "Base Convert",
+  "main_ui_copy": "Copy",
+  "main_ui_more": "More",
+  "main_ui_clear": "Clear"
+}

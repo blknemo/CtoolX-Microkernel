@@ -1,0 +1,41 @@
+{
+  "id": "asn1-asn1",
+  "tool": "asn1",
+  "feature": "asn1",
+  "directory": "asn1",
+  "component": "/tools/asn1/Asn1.vue",
+  "nameZh": "ASN.1解码",
+  "nameEn": "ASN.1 Decode",
+  "description": "ASN.1解码",
+  "category": "encoder_decoder",
+  "categoryName": {
+    "zh": "编解码",
+    "en": "Encoder / Decoder"
+  },
+  "keywords": [
+    "asn1",
+    "ASN.1解码",
+    "ASN.1 Decode"
+  ],
+  "search": [
+    "asn1",
+    "asn.1解码",
+    "asn.1jiema",
+    "asn.1jm",
+    "asn.1 decode"
+  ],
+  "version": "1.0.0",
+  "source": "ctool",
+  "needs": {
+    "serialize": false,
+    "formatter": false,
+    "polyfills": [
+      "buffer",
+      "process"
+    ]
+  },
+  "categories": [
+    "encoder_decoder"
+  ],
+  "order": 0
+}

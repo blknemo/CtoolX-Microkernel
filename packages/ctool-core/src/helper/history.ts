@@ -38,6 +38,11 @@ class History<T = any> {
     constructor(name: string) {
         this.name = name
         this.lists = storage.get<HistoryItemStructure<T>[]>(this.cacheName(), [], true) || []
+        // 微内核插件的历史经桥镜像写入宿主存储后会派发 history_change；
+        // 单例原本只在构造时读一次，这里同步刷新自身内存，否则历史面板/角标看不到插件新增的记录。
+        event.addListener('history_change', () => {
+            this.lists = storage.get<HistoryItemStructure<T>[]>(this.cacheName(), [], true) || []
+        })
     }
 
     cacheName() {

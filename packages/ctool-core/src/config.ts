@@ -7,4 +7,7 @@ export type {
     FeatureInterface
 } from "ctool-config"
 
-export {tools, categories, commonTool, toolExists, categoryExists, getTool, getCategory} from "ctool-config"
+export {
+    tools, categories, commonTool, toolExists, categoryExists, getTool, getCategory,
+    registerRuntimeTool, unregisterRuntimeTool
+} from "ctool-config"

@@ -1,0 +1,26 @@
+{
+  "id": "my-plugin",
+  "tool": "myPlugin",
+  "feature": "demo",
+  "order": 0,
+  "directory": "myPlugin",
+  "component": "/tools/myPlugin/Demo.vue",
+  "nameZh": "我的插件",
+  "nameEn": "My Plugin",
+  "description": "示例官方插件",
+  "category": "plugin",
+  "categoryName": {
+    "zh": "插件",
+    "en": "Plugins"
+  },
+  "categories": ["plugin"],
+  "keywords": ["demo"],
+  "search": ["demo"],
+  "version": "1.0.0",
+  "source": "custom",
+  "needs": {
+    "serialize": false,
+    "formatter": false,
+    "polyfills": ["buffer", "process"]
+  }
+}

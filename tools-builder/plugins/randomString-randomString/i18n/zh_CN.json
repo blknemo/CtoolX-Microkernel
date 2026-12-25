@@ -1,0 +1,13 @@
+{
+  "tool_randomString": "随机字符生成",
+  "randomString_length": "长度",
+  "randomString_amount": "数量",
+  "randomString_digital": "数字",
+  "randomString_lowercase": "小写字母",
+  "randomString_uppercase": "大写字母",
+  "randomString_chars": "字符",
+  "randomString_symbol": "特殊符号",
+  "tool_randomString_randomString": "随机字符生成",
+  "main_ui_setting": "设置",
+  "main_ui_reset": "重置"
+}

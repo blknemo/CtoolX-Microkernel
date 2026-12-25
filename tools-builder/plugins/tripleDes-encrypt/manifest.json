@@ -1,0 +1,44 @@
+{
+  "id": "tripleDes-encrypt",
+  "tool": "tripleDes",
+  "feature": "encrypt",
+  "directory": "encrypt/tripleDes",
+  "component": "/tools/encrypt/tripleDes/Encrypt.vue",
+  "nameZh": "Triple DES · 加密",
+  "nameEn": "Triple DES · Encrypt",
+  "description": "Triple DES",
+  "category": "encryption",
+  "categoryName": {
+    "zh": "加解密/签名",
+    "en": "Encryption / Signature"
+  },
+  "keywords": [
+    "tripleDes",
+    "encrypt",
+    "Triple DES",
+    "加密",
+    "Encrypt"
+  ],
+  "search": [
+    "tripledes",
+    "encrypt",
+    "triple des",
+    "加密",
+    "jiami",
+    "jm"
+  ],
+  "version": "1.0.0",
+  "source": "ctool",
+  "needs": {
+    "serialize": false,
+    "formatter": false,
+    "polyfills": [
+      "buffer",
+      "process"
+    ]
+  },
+  "categories": [
+    "encryption"
+  ],
+  "order": 0
+}

@@ -1,0 +1,17 @@
+{
+  "tool_pinyin": "汉字转拼音",
+  "pinyin_normal": "无声调",
+  "pinyin_tone": "有声调",
+  "pinyin_abbr": "首字母",
+  "pinyin_delimiter_null": "无分隔符",
+  "pinyin_delimiter_space": "空格分隔",
+  "pinyin_delimiter_1": "'-'中划线分隔",
+  "pinyin_delimiter_2": "'_'下划线分隔",
+  "pinyin_delimiter_3": "'.'点分隔",
+  "pinyin_multiple_flag": "显示多音字",
+  "pinyin_tone_is_number": "数字声调",
+  "pinyin_upper": "大写",
+  "tool_pinyin_pinyin": "汉字转拼音",
+  "main_ui_input": "输入",
+  "main_ui_output": "输出"
+}

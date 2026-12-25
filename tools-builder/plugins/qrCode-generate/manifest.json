@@ -1,0 +1,48 @@
+{
+  "id": "qrCode-generate",
+  "tool": "qrCode",
+  "feature": "generate",
+  "directory": "qrCode",
+  "component": "/tools/qrCode/Generate.vue",
+  "nameZh": "二维码 · 生成",
+  "nameEn": "QR Code · Generate",
+  "description": "二维码",
+  "category": "generate",
+  "categoryName": {
+    "zh": "生成",
+    "en": "Generate"
+  },
+  "keywords": [
+    "qrCode",
+    "generate",
+    "二维码",
+    "生成",
+    "QR Code",
+    "Generate"
+  ],
+  "search": [
+    "qrcode",
+    "generate",
+    "二维码",
+    "生成",
+    "erweima",
+    "ewm",
+    "shengcheng",
+    "sc",
+    "qr code"
+  ],
+  "version": "1.0.0",
+  "source": "ctool",
+  "needs": {
+    "serialize": false,
+    "formatter": false,
+    "polyfills": [
+      "buffer",
+      "process"
+    ]
+  },
+  "categories": [
+    "generate"
+  ],
+  "order": 0
+}

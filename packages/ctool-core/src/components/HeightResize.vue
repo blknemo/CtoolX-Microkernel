@@ -4,7 +4,7 @@
     </div>
 </template>
 <script setup lang="ts">
-import event, { mainToolHeight } from "@/event";
+import event, { getMainOperateHeight } from "@/event";
 import { onMounted, PropType, onUnmounted, watch, nextTick, onUpdated } from "vue";
 import { debounce } from "lodash";
 const props = defineProps({
@@ -50,14 +50,18 @@ const getAbsoluteHeight = (select: string) => {
     return Math.ceil(el.offsetHeight + parseFloat(styles["marginTop"]) + parseFloat(styles["marginBottom"]));
 };
 
-const resize = debounce(function () {
-    let current: number = props.fatherHeight || mainToolHeight;
-    let defaultFilterBlock: string[] = props.fatherHeight ? [] : [];
-    const filterBlock = defaultFilterBlock
-        .filter(item => {
-            return !props.remove.includes(item);
-        })
-        .concat(props.append || []);
+/**
+ * 实际高度计算（同步、无定时器与缓存依赖）。
+ * 为什么挂载时直接读实时高度而非模块级缓存：
+ *   sandbox iframe 可能在 event 模块加载后才完成布局，缓存值会停在 0；
+ *   隐藏/后台 iframe 的布局变化还未必触发 resize，缓存值将永久过期，
+ *   使根模板 v-if="slotHeight > 0" 恒为 false（白屏）。
+ *   实时读取 getMainOperateHeight() 让首屏挂载自洽；后续常规尺寸变化仍走 300ms debounce 合并。
+ */
+const computeHeight = function () {
+    let current: number = props.fatherHeight || getMainOperateHeight();
+    // 当前内核没有默认扣除块，仅按插件通过 append 声明的块扣除；remove 保留用于剔除 append 项
+    const filterBlock = (props.append || []).filter(item => !props.remove.includes(item));
     for (let block of filterBlock) {
         current = current - getAbsoluteHeight(block);
     }
@@ -72,15 +76,22 @@ const resize = debounce(function () {
     large = current - small;
     emit("resize", current);
     event.dispatch("component_resize");
-}, 300);
+};
+const resize = debounce(computeHeight, 300);
 
 const windowResize = async () => {
     await nextTick();
-    resize();
+    // 首屏还没拿到有效高度时同步计算，绕过 debounce 定时器；稳态仍用 debounce 合并抖动
+    if (slotHeight <= 0) {
+        computeHeight();
+    } else {
+        resize();
+    }
 };
 onMounted(() => {
     event.addListener("window_height_resize", windowResize);
-    resize();
+    // 首次挂载同步算一次，保证首屏立即可见（不等待 300ms）
+    computeHeight();
 });
 onUnmounted(() => {
     event.removeListener("window_height_resize", windowResize);

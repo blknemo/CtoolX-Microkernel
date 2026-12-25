@@ -1,0 +1,40 @@
+{
+  "id": "uuid-uuid",
+  "tool": "uuid",
+  "feature": "uuid",
+  "directory": "uuid",
+  "component": "/tools/uuid/Uuid.vue",
+  "nameZh": "UUID生成",
+  "nameEn": "UUID",
+  "description": "UUID生成",
+  "category": "generate",
+  "categoryName": {
+    "zh": "生成",
+    "en": "Generate"
+  },
+  "keywords": [
+    "uuid",
+    "UUID生成",
+    "UUID"
+  ],
+  "search": [
+    "uuid",
+    "uuid生成",
+    "uuidshengcheng",
+    "uuidsc"
+  ],
+  "version": "1.0.0",
+  "source": "ctool",
+  "needs": {
+    "serialize": true,
+    "formatter": false,
+    "polyfills": [
+      "buffer",
+      "process"
+    ]
+  },
+  "categories": [
+    "generate"
+  ],
+  "order": 0
+}

@@ -1,0 +1,43 @@
+{
+  "id": "sm2-sign",
+  "tool": "sm2",
+  "feature": "sign",
+  "directory": "encrypt/sm2",
+  "component": "/tools/encrypt/sm2/Sign.vue",
+  "nameZh": "SM2 · 签名",
+  "nameEn": "SM2 · Sign",
+  "description": "SM2",
+  "category": "encryption",
+  "categoryName": {
+    "zh": "加解密/签名",
+    "en": "Encryption / Signature"
+  },
+  "keywords": [
+    "sm2",
+    "sign",
+    "SM2",
+    "签名",
+    "Sign"
+  ],
+  "search": [
+    "sm2",
+    "sign",
+    "签名",
+    "qianming",
+    "qm"
+  ],
+  "version": "1.0.0",
+  "source": "ctool",
+  "needs": {
+    "serialize": false,
+    "formatter": false,
+    "polyfills": [
+      "buffer",
+      "process"
+    ]
+  },
+  "categories": [
+    "encryption"
+  ],
+  "order": 2
+}

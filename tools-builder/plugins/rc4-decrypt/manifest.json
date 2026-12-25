@@ -1,0 +1,43 @@
+{
+  "id": "rc4-decrypt",
+  "tool": "rc4",
+  "feature": "decrypt",
+  "directory": "encrypt/rc4",
+  "component": "/tools/encrypt/rc4/Decrypt.vue",
+  "nameZh": "RC4 · 解密",
+  "nameEn": "RC4 · Decrypt",
+  "description": "RC4",
+  "category": "encryption",
+  "categoryName": {
+    "zh": "加解密/签名",
+    "en": "Encryption / Signature"
+  },
+  "keywords": [
+    "rc4",
+    "decrypt",
+    "RC4",
+    "解密",
+    "Decrypt"
+  ],
+  "search": [
+    "rc4",
+    "decrypt",
+    "解密",
+    "jiemi",
+    "jm"
+  ],
+  "version": "1.0.0",
+  "source": "ctool",
+  "needs": {
+    "serialize": false,
+    "formatter": false,
+    "polyfills": [
+      "buffer",
+      "process"
+    ]
+  },
+  "categories": [
+    "encryption"
+  ],
+  "order": 1
+}

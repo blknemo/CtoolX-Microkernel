@@ -1,0 +1,40 @@
+{
+  "id": "jwt-jwt",
+  "tool": "jwt",
+  "feature": "jwt",
+  "directory": "jwt",
+  "component": "/tools/jwt/Jwt.vue",
+  "nameZh": "JWT解码",
+  "nameEn": "JWT",
+  "description": "JWT解码",
+  "category": "encoder_decoder",
+  "categoryName": {
+    "zh": "编解码",
+    "en": "Encoder / Decoder"
+  },
+  "keywords": [
+    "jwt",
+    "JWT解码",
+    "JWT"
+  ],
+  "search": [
+    "jwt",
+    "jwt解码",
+    "jwtjiema",
+    "jwtjm"
+  ],
+  "version": "1.0.0",
+  "source": "ctool",
+  "needs": {
+    "serialize": true,
+    "formatter": false,
+    "polyfills": [
+      "buffer",
+      "process"
+    ]
+  },
+  "categories": [
+    "encoder_decoder"
+  ],
+  "order": 0
+}

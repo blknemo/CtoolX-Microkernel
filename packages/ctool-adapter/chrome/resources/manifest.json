@@ -2,9 +2,10 @@
     "name": "__MSG_main_manifest_name__",
     "description": "__MSG_main_manifest_description__",
     "version": "##version##",
-    "author": "wo@baiy.org",
+    "author": "Nemo",
     "offline_enabled": true,
-    "homepage_url": "https://github.com/baiy/Ctool",
+    "homepage_url": "https://github.com/blknemo/CtoolX-Microkernel",
+    "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqSsN9Q9HZ1Z5WCWqvawMHILKWH+QHSE+5/yUWT/cZ7qDjd1EBYaf7gTt3B1NG/8FxE1+MJT7wQ9c05NUF+zkJTy4nN0h5IYBGNT/hz2AwNU/QX5I6OWCyQvtgsQ1zDAzelgEjUTJIjBHc9jr4qER8bzlA6LNDDh2nUMej6SxYEuzhAZaILkYwUNQdZ493falkOXWMMa5ojCTH8x3IyRTIVX7f7aDEbe0AEls6LpeCLN8Zq8wM7uDfN1WEUcoCjllPaYtP0cbWdSpSU8vTMisJZCZMexhHrIDr53cNdTC7X9S62dkdxCyrmFmy3TO1RLzjh+NeOi+F3rv1I25CZUvSQIDAQAB",
     "manifest_version": 3,
     "default_locale": "zh_CN",
     "action": {
@@ -15,20 +16,35 @@
     "background": {
         "service_worker": "background.js"
     },
+    "sandbox": {
+        "pages": [
+            "sandbox.html"
+        ]
+    },
+    "content_security_policy": {
+        "extension_pages": "script-src 'self'; object-src 'self'",
+        "sandbox": "sandbox allow-scripts allow-forms allow-popups allow-modals; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; child-src 'self'; object-src 'self'"
+    },
     "icons": {
         "16": "icon/icon_chrome.png",
         "48": "icon/icon_chrome.png",
         "128": "icon/icon_chrome.png"
     },
     "permissions": [
+        "storage",
         "clipboardWrite",
-        "clipboardRead"
+        "clipboardRead",
+        "unlimitedStorage"
     ],
     "host_permissions": [
         "##permissions##",
-        "*://*.baiy.org/*",
-        "*://ctool.dev/*",
-        "*://*.ctool.dev/*"
+        "https://raw.githubusercontent.com/*",
+        "https://*.github.io/*",
+        "https://cdn.jsdelivr.net/*",
+        "http://localhost/*",
+        "http://127.0.0.1/*",
+        "https://api.jdoodle.com/*",
+        "https://armconverter.com/*"
     ],
     "commands": {
         "_execute_action": {},
@@ -36,6 +52,5 @@
             "description": "__MSG_main_manifest_commands_panel_description__",
             "global": true
         }
-    },
-    "update_url": "http://clients2.google.com/service/update2/crx"
+    }
 }

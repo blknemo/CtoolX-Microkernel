@@ -10,11 +10,13 @@ import Button from "./ui/Button.vue";
 import Dropdown from "./ui/Dropdown.vue";
 import Tooltip from "./ui/Tooltip.vue";
 import Radio from "./ui/Radio.vue";
-import TextInput from "./text/TextInput.vue";
-import TextOutput from "./text/TextOutput.vue";
-import SerializeInput from "./serialize/SerializeInput.vue";
-import SerializeOutput from "./serialize/SerializeOutput.vue";
-import Editor from "./editor/Editor.vue";
+// 微内核：TextInput/TextOutput（通用数据输入输出组件）只有工具插件使用，内核自身 UI 无引用；
+// 内核不再全局注册（全局注册无法被 tree-shake，会把组件与其依赖一并打进内核主包），
+// 插件构建时由 tools-builder/sdk/compat-register.ts 自行引入注册。
+// 微内核：序列化输入/输出组件依赖工具侧 formatter，仅由工具插件使用，
+// 内核 UI 不注册；插件构建时由 sdk/compat-register-serialize.ts 自行注入。
+// 微内核：monaco 编辑器组件（Editor/Diff）已迁至 tools-builder/sdk/editor-src，
+// 仅由需要代码编辑能力的插件按需内联，内核 UI 不注册，避免把 ~10MB monaco 打进扩展主包。
 import ExtendPage from "./ExtendPage.vue";
 import Card from "./ui/Card.vue";
 import Color from "./ui/Color.vue";
@@ -54,12 +56,6 @@ const components = {
     Tooltip,
     // 单选
     Radio,
-    // 通用数据输入输出组件
-    TextInput, TextOutput,
-    // 序列化数据输入输出组件
-    SerializeInput, SerializeOutput,
-    // 代码编辑器
-    Editor,
     // tabs
     Tabs,
     // 帮助按钮

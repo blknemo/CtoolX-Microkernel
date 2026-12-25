@@ -1,0 +1,10 @@
+{
+  "tool_binary": "trueForm/inverse/complement",
+  "binary_input": "Input",
+  "binary_length": "{0} bit",
+  "binary_true_form": "trueForm",
+  "binary_inverse": "Inverse",
+  "binary_complement": "Complement",
+  "binary_error": "error: {0}",
+  "tool_binary_binary": "trueForm/inverse/complement"
+}

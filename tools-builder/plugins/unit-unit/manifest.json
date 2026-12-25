@@ -1,0 +1,42 @@
+{
+  "id": "unit-unit",
+  "tool": "unit",
+  "feature": "unit",
+  "directory": "unit",
+  "component": "/tools/unit/Unit.vue",
+  "nameZh": "单位换算",
+  "nameEn": "Unit Convert",
+  "description": "单位换算",
+  "category": "conversion",
+  "categoryName": {
+    "zh": "转换",
+    "en": "Conversion"
+  },
+  "keywords": [
+    "unit",
+    "单位换算",
+    "Unit Convert"
+  ],
+  "search": [
+    "unit",
+    "单位换算",
+    "danweihuansuan",
+    "dwhs",
+    "unit convert"
+  ],
+  "version": "1.0.0",
+  "source": "ctool",
+  "needs": {
+    "serialize": false,
+    "formatter": false,
+    "polyfills": [
+      "buffer",
+      "process"
+    ]
+  },
+  "categories": [
+    "conversion",
+    "other"
+  ],
+  "order": 0
+}

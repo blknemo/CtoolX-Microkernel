@@ -1,0 +1,43 @@
+{
+  "id": "ipcalc-ipv4",
+  "tool": "ipcalc",
+  "feature": "ipv4",
+  "directory": "ipcalc",
+  "component": "/tools/ipcalc/Ipv4.vue",
+  "nameZh": "IP网络计算器 · IPv4",
+  "nameEn": "Ipcalc · IPv4",
+  "description": "IP网络计算器",
+  "category": "generate",
+  "categoryName": {
+    "zh": "生成",
+    "en": "Generate"
+  },
+  "keywords": [
+    "ipcalc",
+    "ipv4",
+    "IP网络计算器",
+    "IPv4",
+    "Ipcalc"
+  ],
+  "search": [
+    "ipcalc",
+    "ipv4",
+    "ip网络计算器",
+    "ipwangluojisuanqi",
+    "ipwljsq"
+  ],
+  "version": "1.0.0",
+  "source": "ctool",
+  "needs": {
+    "serialize": true,
+    "formatter": false,
+    "polyfills": [
+      "buffer",
+      "process"
+    ]
+  },
+  "categories": [
+    "generate"
+  ],
+  "order": 0
+}

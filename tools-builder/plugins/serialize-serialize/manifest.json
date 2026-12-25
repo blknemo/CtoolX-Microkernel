@@ -1,0 +1,64 @@
+{
+  "id": "serialize-serialize",
+  "tool": "serialize",
+  "feature": "serialize",
+  "directory": "serialize",
+  "component": "/tools/serialize/Serialize.vue",
+  "nameZh": "序列化",
+  "nameEn": "Serialize",
+  "description": "序列化",
+  "category": "conversion",
+  "categoryName": {
+    "zh": "转换",
+    "en": "Conversion"
+  },
+  "keywords": [
+    "serialize",
+    "序列化",
+    "json",
+    "http query string",
+    "csv",
+    "html table",
+    "xml",
+    "yaml",
+    "toml",
+    "properties",
+    "php array",
+    "php serialize",
+    "Serialize"
+  ],
+  "search": [
+    "serialize",
+    "序列化",
+    "json",
+    "http query string",
+    "csv",
+    "html table",
+    "xml",
+    "yaml",
+    "toml",
+    "properties",
+    "php array",
+    "php serialize",
+    "httpquerystring",
+    "htmltable",
+    "phparray",
+    "phpserialize",
+    "xuliehua",
+    "xlh"
+  ],
+  "version": "1.0.0",
+  "source": "ctool",
+  "needs": {
+    "serialize": true,
+    "formatter": false,
+    "polyfills": [
+      "buffer",
+      "process"
+    ]
+  },
+  "categories": [
+    "conversion"
+  ],
+  "order": 0
+}

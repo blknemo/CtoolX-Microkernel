@@ -1,0 +1,43 @@
+{
+  "id": "aes-encrypt",
+  "tool": "aes",
+  "feature": "encrypt",
+  "directory": "encrypt/aes",
+  "component": "/tools/encrypt/aes/Encrypt.vue",
+  "nameZh": "AES · 加密",
+  "nameEn": "AES · Encrypt",
+  "description": "AES",
+  "category": "encryption",
+  "categoryName": {
+    "zh": "加解密/签名",
+    "en": "Encryption / Signature"
+  },
+  "keywords": [
+    "aes",
+    "encrypt",
+    "AES",
+    "加密",
+    "Encrypt"
+  ],
+  "search": [
+    "aes",
+    "encrypt",
+    "加密",
+    "jiami",
+    "jm"
+  ],
+  "version": "1.0.0",
+  "source": "ctool",
+  "needs": {
+    "serialize": false,
+    "formatter": false,
+    "polyfills": [
+      "buffer",
+      "process"
+    ]
+  },
+  "categories": [
+    "encryption"
+  ],
+  "order": 0
+}

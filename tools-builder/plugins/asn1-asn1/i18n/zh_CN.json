@@ -1,0 +1,9 @@
+{
+  "tool_asn1": "ASN.1解码",
+  "asn1_input_der_text": "请输入ASN.1 DER格式文本",
+  "asn1_output_result": "解码结果",
+  "tool_asn1_asn1": "ASN.1解码",
+  "code_not_support": "暂不支持{0}的{1}",
+  "code_beautify": "格式化",
+  "code_compress": "压缩"
+}

@@ -1,7 +1,7 @@
 <template>
     <Card :title="$t('main_ui_setting')" height="100%" padding="20px 10px 10px 30px">
         <template #extra>
-            Ctool v{{ version }} {{ $t(`main_last_updated`) }}{{ lastUpdate }}
+            CtoolX Microkernel v{{ version }} {{ $t(`main_last_updated`) }}{{ lastUpdate }}
         </template>
         <div class="ctool-setting">
             <template v-if="platform.isChromium()">
@@ -99,6 +99,10 @@
                     <Button :size="'small'" @click="openUtoolsKeyword = !openUtoolsKeyword" :text="`${$t(`main_ui_keyword`)}${$t(`main_ui_config`)}`"/>
                 </div>
             </template>
+            <span>{{ $t('main_ui_plugin_manager') }}</span>
+            <div>
+                <Button :size="'small'" @click="openPluginManager" :text="$t('main_ui_plugin_manager')"/>
+            </div>
             <span>{{ $t('main_ui_other') }}</span>
             <div>
                 <Bool
@@ -127,6 +131,7 @@ import UtoolsKeyword from "./utools/Keyword.vue"
 import Common from "./Common.vue";
 import {version, buildTimestamp} from "@/helper/util";
 import {proxy} from "ctool-config"
+import event from "@/event"
 import dayjs from "dayjs";
 import Bool from "@/components/ui/Bool.vue";
 import Align from "@/components/Align.vue";
@@ -146,6 +151,9 @@ const localeOptions = locales.map((item) => {
 })
 
 const {state: clipboardState} = useClipboardPermission()
+
+// 从设置页跳转到插件管理：ExtendPage 自带互斥替换，打开插件管理时会自动关闭设置页
+const openPluginManager = () => event.dispatch('open_plugin_manager')
 </script>
 <style>
 .ctool-setting {

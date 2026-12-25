@@ -29,7 +29,8 @@
 </template>
 <script setup lang="ts">
 import {toolKeywords} from "@/buildDataTemp";
-import {getTool, FeatureInterface} from "@/config";
+import {getTool, toolExists, FeatureInterface} from "@/config";
+import registry, {asStringArray} from "@/kernel/registry";
 import useOperate from "@/store/operate";
 import useSetting from "@/store/setting";
 import {watch} from "vue";
@@ -49,7 +50,7 @@ const items = $computed(() => {
             ...(new Set(
                     [
                         ...operate.getRecently(),
-                        ...setting.items.common.map(name => {
+                        ...setting.items.common.filter(name => toolExists(name)).map(name => {
                             return getTool(name).firstFeature()
                         })
                     ]
@@ -57,9 +58,22 @@ const items = $computed(() => {
             )
         ]
     } else {
-        lists = toolKeywords.filter((item) => item.search.join(",").includes(input.toLowerCase())).map(item => {
-            return getTool(item.name).getFeature(item.feature)
-        })
+        const keyword = input.toLowerCase();
+        // 内置工具走构建期生成的 toolKeywords（见 ctool-config/src/generate/keyword.ts），
+        // 这是原项目既有链路，保持不变。
+        const builtin = toolKeywords
+            .filter((item) => asStringArray(item.search).join(",").includes(keyword))
+            .map(item => getTool(item.name).getFeature(item.feature));
+        // 插件工具没有经过构建期关键字生成，因此在运行时按 id / 名称 / 说明 / 关键词即时匹配；
+        // 订阅 registry.version.value 是为了让插件启停后搜索结果能立刻重算（容器本身非响应式）。
+        void registry.version.value;
+        const plugins = registry.records.value
+            .filter(item => item.enabled)
+            .filter(item => [item.id, item.tool || "", item.toolName || "", item.name, item.nameEn || "", item.description || "", ...asStringArray(item.keywords)]
+                .join(" ").toLowerCase().includes(keyword))
+            .map(item => getTool((item.tool || item.id) as any)?.getFeature((item.feature || "default") as any))
+            .filter(Boolean) as FeatureInterface[];
+        lists = [...builtin, ...plugins];
     }
     if (lists.length === 0) {
         return [{label: $t(`main_ui_null`), tool: "", feature: ""}]

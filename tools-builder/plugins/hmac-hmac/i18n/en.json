@@ -1,0 +1,8 @@
+{
+  "tool_hmac": "HMAC",
+  "hmac_uppercase": "Uppercase",
+  "hmac_secret": "Secret key",
+  "hmac_multiple": "Multiple",
+  "hmac_multiple_tooltip": "Operation By Row",
+  "tool_hmac_hmac": "HMAC"
+}

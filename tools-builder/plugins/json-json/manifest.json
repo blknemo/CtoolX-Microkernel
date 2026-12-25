@@ -1,0 +1,40 @@
+{
+  "id": "json-json",
+  "tool": "json",
+  "feature": "json",
+  "directory": "json",
+  "component": "/tools/json/Json.vue",
+  "nameZh": "JSON工具",
+  "nameEn": "JSON",
+  "description": "JSON工具",
+  "category": "conversion",
+  "categoryName": {
+    "zh": "转换",
+    "en": "Conversion"
+  },
+  "keywords": [
+    "json",
+    "JSON工具",
+    "JSON"
+  ],
+  "search": [
+    "json",
+    "json工具",
+    "jsongongju",
+    "jsongj"
+  ],
+  "version": "1.0.0",
+  "source": "ctool",
+  "needs": {
+    "serialize": true,
+    "formatter": false,
+    "polyfills": [
+      "buffer",
+      "process"
+    ]
+  },
+  "categories": [
+    "conversion"
+  ],
+  "order": 0
+}

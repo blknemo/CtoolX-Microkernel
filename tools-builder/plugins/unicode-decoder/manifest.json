@@ -1,0 +1,43 @@
+{
+  "id": "unicode-decoder",
+  "tool": "unicode",
+  "feature": "decoder",
+  "directory": "unicode",
+  "component": "/tools/unicode/Decoder.vue",
+  "nameZh": "Unicode · 解码",
+  "nameEn": "Unicode · Decoder",
+  "description": "Unicode",
+  "category": "encoder_decoder",
+  "categoryName": {
+    "zh": "编解码",
+    "en": "Encoder / Decoder"
+  },
+  "keywords": [
+    "unicode",
+    "decoder",
+    "Unicode",
+    "解码",
+    "Decoder"
+  ],
+  "search": [
+    "unicode",
+    "decoder",
+    "解码",
+    "jiema",
+    "jm"
+  ],
+  "version": "1.0.0",
+  "source": "ctool",
+  "needs": {
+    "serialize": false,
+    "formatter": false,
+    "polyfills": [
+      "buffer",
+      "process"
+    ]
+  },
+  "categories": [
+    "encoder_decoder"
+  ],
+  "order": 1
+}

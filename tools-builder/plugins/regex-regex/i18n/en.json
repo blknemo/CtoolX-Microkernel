@@ -1,0 +1,18 @@
+{
+  "tool_regex": "Regex",
+  "regex_common": "Common",
+  "regex_expression": "Expression",
+  "regex_replace_content": "Replace Content",
+  "regex_replace": "Replace",
+  "regex_delete": "Delete",
+  "regex_input": "Input",
+  "regex_global": "Global",
+  "regex_ignore_case": "Ignore Case",
+  "regex_output_count": "{0} Total Matches",
+  "regex_output_empty": "No match result, please check expression",
+  "regex_reference_name": "Char",
+  "regex_reference_text": "Description",
+  "tool_regex_regex": "Regex",
+  "main_ui_reference": "Reference",
+  "main_ui_output": "Output"
+}

@@ -1,0 +1,22 @@
+{
+  "tool_sm2": "SM2",
+  "tool_sm2_encrypt": "加密",
+  "tool_sm2_decrypt": "解密",
+  "tool_sm2_sign": "签名",
+  "tool_sm2_verify": "验签",
+  "main_ui_config": "配置",
+  "sign_verify_fail": "验签失败",
+  "sign_verify_ok": "验签成功",
+  "aes_iv_auto_fill": "自动生成 IV",
+  "rsa_private": "RSA 私钥",
+  "rsa_public": "RSA 公钥",
+  "rsa_decrypt_input": "请输入待解密内容",
+  "rsa_encrypt_input": "请输入待加密内容",
+  "sm2_private_key": "私钥",
+  "sm2_public_key": "公钥",
+  "sm2_generate_keypair": "生成密钥对",
+  "public_key_error": "公钥格式错误",
+  "sm2_userId": "用户 ID",
+  "sm2_source_data": "源数据",
+  "sm2_sign_value": "签名值"
+}

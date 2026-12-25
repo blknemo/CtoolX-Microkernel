@@ -1,0 +1,47 @@
+{
+  "id": "punycode-encoder",
+  "tool": "punycode",
+  "feature": "encoder",
+  "directory": "punycode",
+  "component": "/tools/punycode/Encoder.vue",
+  "nameZh": "域名编码 · 编码",
+  "nameEn": "Punycode · Encoder",
+  "description": "域名编码",
+  "category": "encoder_decoder",
+  "categoryName": {
+    "zh": "编解码",
+    "en": "Encoder / Decoder"
+  },
+  "keywords": [
+    "punycode",
+    "encoder",
+    "域名编码",
+    "编码",
+    "Punycode",
+    "Encoder"
+  ],
+  "search": [
+    "punycode",
+    "encoder",
+    "域名编码",
+    "编码",
+    "yumingbianma",
+    "ymbm",
+    "bianma",
+    "bm"
+  ],
+  "version": "1.0.0",
+  "source": "ctool",
+  "needs": {
+    "serialize": false,
+    "formatter": false,
+    "polyfills": [
+      "buffer",
+      "process"
+    ]
+  },
+  "categories": [
+    "encoder_decoder"
+  ],
+  "order": 0
+}

@@ -1,12 +1,5 @@
 {
     // category
-    "category_common": "Common",
-    "category_encryption": "En/Decrypt/Sign",
-    "category_conversion": "Convert",
-    "category_encoder_decoder": "En/Decoder",
-    "category_check": "Validator",
-    "category_generate": "Generate",
-    "category_other": "Other",
     // ui
     "ui_ok": "Ok",
     "ui_error": "Error: {0}",

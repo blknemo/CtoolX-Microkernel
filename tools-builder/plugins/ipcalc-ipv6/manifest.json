@@ -1,0 +1,43 @@
+{
+  "id": "ipcalc-ipv6",
+  "tool": "ipcalc",
+  "feature": "ipv6",
+  "directory": "ipcalc",
+  "component": "/tools/ipcalc/Ipv6.vue",
+  "nameZh": "IP网络计算器 · IPv6",
+  "nameEn": "Ipcalc · IPv6",
+  "description": "IP网络计算器",
+  "category": "generate",
+  "categoryName": {
+    "zh": "生成",
+    "en": "Generate"
+  },
+  "keywords": [
+    "ipcalc",
+    "ipv6",
+    "IP网络计算器",
+    "IPv6",
+    "Ipcalc"
+  ],
+  "search": [
+    "ipcalc",
+    "ipv6",
+    "ip网络计算器",
+    "ipwangluojisuanqi",
+    "ipwljsq"
+  ],
+  "version": "1.0.0",
+  "source": "ctool",
+  "needs": {
+    "serialize": true,
+    "formatter": false,
+    "polyfills": [
+      "buffer",
+      "process"
+    ]
+  },
+  "categories": [
+    "generate"
+  ],
+  "order": 1
+}

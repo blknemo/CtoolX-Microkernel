@@ -1,0 +1,2660 @@
+{
+  "format": "ctoolx-plugin-catalog",
+  "version": 1,
+  "generatedAt": "2026-12-25T08:06:01.633Z",
+  "source": "github.com/baiy/Ctool",
+  "categories": [
+    {
+      "id": "encryption",
+      "nameZh": "加解密/签名",
+      "nameEn": "Encryption / Signature"
+    },
+    {
+      "id": "check",
+      "nameZh": "校验",
+      "nameEn": "Check"
+    },
+    {
+      "id": "encoder_decoder",
+      "nameZh": "编解码",
+      "nameEn": "Encoder / Decoder"
+    },
+    {
+      "id": "conversion",
+      "nameZh": "转换",
+      "nameEn": "Conversion"
+    },
+    {
+      "id": "generate",
+      "nameZh": "生成",
+      "nameEn": "Generate"
+    },
+    {
+      "id": "other",
+      "nameZh": "其他",
+      "nameEn": "Other"
+    }
+  ],
+  "categoryOrder": [
+    "encryption",
+    "check",
+    "encoder_decoder",
+    "conversion",
+    "generate",
+    "other"
+  ],
+  "categoryToolOrder": {
+    "encryption": [
+      "hash",
+      "hmac",
+      "aes",
+      "des",
+      "tripleDes",
+      "rc4",
+      "rabbit",
+      "sm2",
+      "sm4",
+      "rsa",
+      "sign",
+      "base64",
+      "bcrypt"
+    ],
+    "check": [
+      "sign",
+      "regex",
+      "diffs",
+      "crontab",
+      "bcrypt",
+      "dataValidation"
+    ],
+    "encoder_decoder": [
+      "base64",
+      "url",
+      "unicode",
+      "jwt",
+      "hexString",
+      "html",
+      "gzip",
+      "asn1",
+      "punycode"
+    ],
+    "conversion": [
+      "json",
+      "pinyin",
+      "radix",
+      "serialize",
+      "unit",
+      "time",
+      "ascii",
+      "variableConversion",
+      "hexString",
+      "arm",
+      "httpSnippet",
+      "color",
+      "urlParse",
+      "dockerCompose",
+      "zhNumber"
+    ],
+    "generate": [
+      "qrCode",
+      "barcode",
+      "randomString",
+      "uuid",
+      "binary",
+      "ipcalc",
+      "sqlFillParameter",
+      "httpSnippet"
+    ],
+    "other": [
+      "ip",
+      "code",
+      "websocket",
+      "unit",
+      "text"
+    ]
+  },
+  "common": [
+    "hash",
+    "json",
+    "base64",
+    "url",
+    "time",
+    "qrCode",
+    "pinyin",
+    "ip",
+    "code",
+    "unicode",
+    "text",
+    "randomString",
+    "diffs"
+  ],
+  "plugins": [
+    {
+      "id": "aes-decrypt",
+      "tool": "aes",
+      "feature": "decrypt",
+      "toolName": "AES",
+      "toolNameEn": "AES",
+      "order": 1,
+      "name": "AES · 解密",
+      "nameEn": "AES · Decrypt",
+      "description": "AES",
+      "category": "encryption",
+      "categories": [
+        "encryption"
+      ],
+      "keywords": [
+        "aes",
+        "decrypt",
+        "AES",
+        "解密",
+        "Decrypt"
+      ],
+      "search": [
+        "aes",
+        "decrypt",
+        "解密",
+        "jiemi",
+        "jm"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/aes-decrypt.html",
+      "sha256": "ddd6c37c091be7e5a410b8df45d2aa604c575ae3c7ba754a8cac4541dc151299",
+      "size": 900081
+    },
+    {
+      "id": "aes-encrypt",
+      "tool": "aes",
+      "feature": "encrypt",
+      "toolName": "AES",
+      "toolNameEn": "AES",
+      "order": 0,
+      "name": "AES · 加密",
+      "nameEn": "AES · Encrypt",
+      "description": "AES",
+      "category": "encryption",
+      "categories": [
+        "encryption"
+      ],
+      "keywords": [
+        "aes",
+        "encrypt",
+        "AES",
+        "加密",
+        "Encrypt"
+      ],
+      "search": [
+        "aes",
+        "encrypt",
+        "加密",
+        "jiami",
+        "jm"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/aes-encrypt.html",
+      "sha256": "c12eddd81347bc855728b930c35f8e07000cb71a51514c40025bd37dcb1fbbb8",
+      "size": 900169
+    },
+    {
+      "id": "arm-armToHex",
+      "tool": "arm",
+      "feature": "armToHex",
+      "toolName": "ARM/HEX",
+      "toolNameEn": "ARM/HEX",
+      "order": 0,
+      "name": "ARM/HEX · ARM to HEX",
+      "nameEn": "ARM/HEX · ARM to HEX",
+      "description": "ARM/HEX",
+      "category": "conversion",
+      "categories": [
+        "conversion"
+      ],
+      "keywords": [
+        "arm",
+        "armToHex",
+        "ARM/HEX",
+        "ARM to HEX"
+      ],
+      "search": [
+        "arm",
+        "armtohex",
+        "arm/hex",
+        "arm to hex"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/arm-armToHex.html",
+      "sha256": "0e34adba822bf8b7a57e8c556be925a08998bed868da5481086d672624e1068b",
+      "size": 902560
+    },
+    {
+      "id": "arm-hexToArm",
+      "tool": "arm",
+      "feature": "hexToArm",
+      "toolName": "ARM/HEX",
+      "toolNameEn": "ARM/HEX",
+      "order": 1,
+      "name": "ARM/HEX · HEX to ARM",
+      "nameEn": "ARM/HEX · HEX to ARM",
+      "description": "ARM/HEX",
+      "category": "conversion",
+      "categories": [
+        "conversion"
+      ],
+      "keywords": [
+        "arm",
+        "hexToArm",
+        "ARM/HEX",
+        "HEX to ARM"
+      ],
+      "search": [
+        "arm",
+        "hextoarm",
+        "arm/hex",
+        "hex to arm"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/arm-hexToArm.html",
+      "sha256": "c16335a9118972bded1e7b39880666949abef1972fd98e1ade6844c314f61922",
+      "size": 902382
+    },
+    {
+      "id": "ascii-ascii",
+      "tool": "ascii",
+      "feature": "ascii",
+      "order": 0,
+      "name": "ASCII",
+      "nameEn": "ASCII",
+      "description": "ASCII",
+      "category": "conversion",
+      "categories": [
+        "conversion"
+      ],
+      "keywords": [
+        "ascii",
+        "ASCII"
+      ],
+      "search": [
+        "ascii"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/ascii-ascii.html",
+      "sha256": "5a50ddb77367dd799ac5ddc7154e2e45325d2e0fda8f924f9c2bd101b8ed15a8",
+      "size": 854087
+    },
+    {
+      "id": "asn1-asn1",
+      "tool": "asn1",
+      "feature": "asn1",
+      "order": 0,
+      "name": "ASN.1解码",
+      "nameEn": "ASN.1 Decode",
+      "description": "ASN.1解码",
+      "category": "encoder_decoder",
+      "categories": [
+        "encoder_decoder"
+      ],
+      "keywords": [
+        "asn1",
+        "ASN.1解码",
+        "ASN.1 Decode"
+      ],
+      "search": [
+        "asn1",
+        "asn.1解码",
+        "asn.1jiema",
+        "asn.1jm",
+        "asn.1 decode"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/asn1-asn1.html",
+      "sha256": "8075446acf1ee0a1c3b434fb8708f5665df9589b6ca5cecfa141a1747c9319c9",
+      "size": 5559114
+    },
+    {
+      "id": "barcode-barcode",
+      "tool": "barcode",
+      "feature": "barcode",
+      "order": 0,
+      "name": "条形码",
+      "nameEn": "Barcode",
+      "description": "条形码",
+      "category": "generate",
+      "categories": [
+        "generate"
+      ],
+      "keywords": [
+        "barcode",
+        "条形码",
+        "Barcode"
+      ],
+      "search": [
+        "barcode",
+        "条形码",
+        "tiaoxingma",
+        "txm"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/barcode-barcode.html",
+      "sha256": "2533a92c76624e577c4c5c39c92872362a22e39e34ce3bf3d04e9fc147f12851",
+      "size": 891195
+    },
+    {
+      "id": "base64-decoder",
+      "tool": "base64",
+      "feature": "decoder",
+      "toolName": "Base64",
+      "toolNameEn": "Base64",
+      "order": 1,
+      "name": "Base64 · 解码",
+      "nameEn": "Base64 · Decoder",
+      "description": "Base64",
+      "category": "encryption",
+      "categories": [
+        "encryption",
+        "encoder_decoder"
+      ],
+      "keywords": [
+        "base64",
+        "decoder",
+        "Base64",
+        "解码",
+        "Decoder"
+      ],
+      "search": [
+        "base64",
+        "decoder",
+        "解码",
+        "jiema",
+        "jm"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/base64-decoder.html",
+      "sha256": "30d42232239c66a4dfcfd2ddd49f1fedaeeb581504ede0a8e2d9d19d35dcfe93",
+      "size": 824089
+    },
+    {
+      "id": "base64-encoder",
+      "tool": "base64",
+      "feature": "encoder",
+      "toolName": "Base64",
+      "toolNameEn": "Base64",
+      "order": 0,
+      "name": "Base64 · 编码",
+      "nameEn": "Base64 · Encoder",
+      "description": "Base64",
+      "category": "encryption",
+      "categories": [
+        "encryption",
+        "encoder_decoder"
+      ],
+      "keywords": [
+        "base64",
+        "encoder",
+        "Base64",
+        "编码",
+        "Encoder"
+      ],
+      "search": [
+        "base64",
+        "encoder",
+        "编码",
+        "bianma",
+        "bm"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/base64-encoder.html",
+      "sha256": "9cf7b84a56c4472bb36b4b86a21ac7797c730cc6e3e0598c693e00cbf56fa284",
+      "size": 824103
+    },
+    {
+      "id": "bcrypt-bcrypt",
+      "tool": "bcrypt",
+      "feature": "bcrypt",
+      "order": 0,
+      "name": "Bcrypt",
+      "nameEn": "Bcrypt",
+      "description": "Bcrypt",
+      "category": "encryption",
+      "categories": [
+        "encryption",
+        "check"
+      ],
+      "keywords": [
+        "bcrypt",
+        "Bcrypt"
+      ],
+      "search": [
+        "bcrypt"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/bcrypt-bcrypt.html",
+      "sha256": "b1a619537aae13d3bb84a1ca2f4e9068d8d209b88a2b97bde338f26d2068c6b2",
+      "size": 852581
+    },
+    {
+      "id": "binary-binary",
+      "tool": "binary",
+      "feature": "binary",
+      "order": 0,
+      "name": "原码/反码/补码",
+      "nameEn": "trueForm/inverse/complement",
+      "description": "原码/反码/补码",
+      "category": "generate",
+      "categories": [
+        "generate"
+      ],
+      "keywords": [
+        "binary",
+        "原码/反码/补码",
+        "trueForm/inverse/complement"
+      ],
+      "search": [
+        "binary",
+        "原码/反码/补码",
+        "yuanma/fanma/buma",
+        "ym/fm/bm",
+        "trueform/inverse/complement"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/binary-binary.html",
+      "sha256": "7ea1be81372e4f2fda185786d1428a50c27410e7007961b3cf05e2ad4df2f87e",
+      "size": 826863
+    },
+    {
+      "id": "code-code",
+      "tool": "code",
+      "feature": "code",
+      "toolName": "代码",
+      "toolNameEn": "Code",
+      "order": 0,
+      "name": "代码 · 格式化",
+      "nameEn": "Code · Formatter",
+      "description": "代码",
+      "category": "other",
+      "categories": [
+        "other"
+      ],
+      "keywords": [
+        "code",
+        "代码",
+        "格式化",
+        "js",
+        "javascript",
+        "markdown",
+        "typescript",
+        "css",
+        "less",
+        "scss",
+        "yaml",
+        "html",
+        "xml",
+        "php",
+        "vue",
+        "angular",
+        "graphql",
+        "sql",
+        "Code",
+        "Formatter"
+      ],
+      "search": [
+        "code",
+        "代码",
+        "格式化",
+        "js",
+        "javascript",
+        "markdown",
+        "typescript",
+        "css",
+        "less",
+        "scss",
+        "yaml",
+        "html",
+        "xml",
+        "php",
+        "vue",
+        "angular",
+        "graphql",
+        "sql",
+        "daima",
+        "dm",
+        "geshihua",
+        "gsh",
+        "formatter"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/code-code.html",
+      "sha256": "268943cddbb4a486657e5edc1639e080e5e9b1ea0122a942bc9f690356b03391",
+      "size": 5351665
+    },
+    {
+      "id": "code-run",
+      "tool": "code",
+      "feature": "run",
+      "toolName": "代码",
+      "toolNameEn": "Code",
+      "order": 1,
+      "name": "代码 · 运行",
+      "nameEn": "Code · Run",
+      "description": "代码",
+      "category": "other",
+      "categories": [
+        "other"
+      ],
+      "keywords": [
+        "code",
+        "run",
+        "代码",
+        "运行",
+        "Code",
+        "Run"
+      ],
+      "search": [
+        "code",
+        "run",
+        "代码",
+        "运行",
+        "daima",
+        "dm",
+        "yunxing",
+        "yx"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/code-run.html",
+      "sha256": "a4b7b89bbc2f65e1943d0bdba84fb3058c1d2519a059b73aee71a7b1c3557c2f",
+      "size": 989162
+    },
+    {
+      "id": "color-color",
+      "tool": "color",
+      "feature": "color",
+      "order": 0,
+      "name": "颜色",
+      "nameEn": "Color",
+      "description": "颜色",
+      "category": "conversion",
+      "categories": [
+        "conversion"
+      ],
+      "keywords": [
+        "color",
+        "颜色",
+        "Color"
+      ],
+      "search": [
+        "color",
+        "颜色",
+        "yanse",
+        "ys"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/color-color.html",
+      "sha256": "02fa183aa66892f6a05f037ac603a589f94ae6755394914124ca6b4fedab5283",
+      "size": 886158
+    },
+    {
+      "id": "crontab-crontab",
+      "tool": "crontab",
+      "feature": "crontab",
+      "order": 0,
+      "name": "Crontab",
+      "nameEn": "Crontab",
+      "description": "Crontab",
+      "category": "check",
+      "categories": [
+        "check"
+      ],
+      "keywords": [
+        "crontab",
+        "Crontab"
+      ],
+      "search": [
+        "crontab"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/crontab-crontab.html",
+      "sha256": "b7bf074de9256ee1b1f133cc76d13e926c46d91d55b694a8014d3098f00145ce",
+      "size": 1167298
+    },
+    {
+      "id": "dataValidation-bcc",
+      "tool": "dataValidation",
+      "feature": "bcc",
+      "toolName": "BCC/CRC/LRC",
+      "toolNameEn": "BCC/CRC/LRC",
+      "order": 0,
+      "name": "BCC/CRC/LRC · BCC",
+      "nameEn": "BCC/CRC/LRC · BCC",
+      "description": "BCC/CRC/LRC",
+      "category": "check",
+      "categories": [
+        "check"
+      ],
+      "keywords": [
+        "dataValidation",
+        "bcc",
+        "BCC/CRC/LRC",
+        "BCC"
+      ],
+      "search": [
+        "datavalidation",
+        "bcc",
+        "bcc/crc/lrc"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/dataValidation-bcc.html",
+      "sha256": "0fff93ed794681e38ef0f898a6502f2c3db0d0490046fde9ea1f51e2d6429208",
+      "size": 870177
+    },
+    {
+      "id": "dataValidation-crc",
+      "tool": "dataValidation",
+      "feature": "crc",
+      "toolName": "BCC/CRC/LRC",
+      "toolNameEn": "BCC/CRC/LRC",
+      "order": 1,
+      "name": "BCC/CRC/LRC · CRC",
+      "nameEn": "BCC/CRC/LRC · CRC",
+      "description": "BCC/CRC/LRC",
+      "category": "check",
+      "categories": [
+        "check"
+      ],
+      "keywords": [
+        "dataValidation",
+        "crc",
+        "BCC/CRC/LRC",
+        "CRC"
+      ],
+      "search": [
+        "datavalidation",
+        "crc",
+        "bcc/crc/lrc"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/dataValidation-crc.html",
+      "sha256": "a181d33ec1083936f6e9014719482b7c09718f96ea3403f5abfba0669be3455d",
+      "size": 871461
+    },
+    {
+      "id": "dataValidation-lrc",
+      "tool": "dataValidation",
+      "feature": "lrc",
+      "toolName": "BCC/CRC/LRC",
+      "toolNameEn": "BCC/CRC/LRC",
+      "order": 2,
+      "name": "BCC/CRC/LRC · LRC",
+      "nameEn": "BCC/CRC/LRC · LRC",
+      "description": "BCC/CRC/LRC",
+      "category": "check",
+      "categories": [
+        "check"
+      ],
+      "keywords": [
+        "dataValidation",
+        "lrc",
+        "BCC/CRC/LRC",
+        "LRC"
+      ],
+      "search": [
+        "datavalidation",
+        "lrc",
+        "bcc/crc/lrc"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/dataValidation-lrc.html",
+      "sha256": "c7c65db78546adfe0d19a36cd3a01fb63431dd4da81ce06eb8da51d2edb5ec4b",
+      "size": 870185
+    },
+    {
+      "id": "des-decrypt",
+      "tool": "des",
+      "feature": "decrypt",
+      "toolName": "DES",
+      "toolNameEn": "DES",
+      "order": 1,
+      "name": "DES · 解密",
+      "nameEn": "DES · Decrypt",
+      "description": "DES",
+      "category": "encryption",
+      "categories": [
+        "encryption"
+      ],
+      "keywords": [
+        "des",
+        "decrypt",
+        "DES",
+        "解密",
+        "Decrypt"
+      ],
+      "search": [
+        "des",
+        "decrypt",
+        "解密",
+        "jiemi",
+        "jm"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/des-decrypt.html",
+      "sha256": "91baa12a55e0a5e75a349c00e5ba5aca5738acf2d97754b7ff50ed8c73e94979",
+      "size": 900408
+    },
+    {
+      "id": "des-encrypt",
+      "tool": "des",
+      "feature": "encrypt",
+      "toolName": "DES",
+      "toolNameEn": "DES",
+      "order": 0,
+      "name": "DES · 加密",
+      "nameEn": "DES · Encrypt",
+      "description": "DES",
+      "category": "encryption",
+      "categories": [
+        "encryption"
+      ],
+      "keywords": [
+        "des",
+        "encrypt",
+        "DES",
+        "加密",
+        "Encrypt"
+      ],
+      "search": [
+        "des",
+        "encrypt",
+        "加密",
+        "jiami",
+        "jm"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/des-encrypt.html",
+      "sha256": "1bc7a38d98102af2fbedf46bcc4c067a832146e1fd982a3ce40415747e478a1f",
+      "size": 900407
+    },
+    {
+      "id": "diffs-diffs",
+      "tool": "diffs",
+      "feature": "diffs",
+      "order": 0,
+      "name": "文本比对",
+      "nameEn": "Compare Text",
+      "description": "文本比对",
+      "category": "check",
+      "categories": [
+        "check"
+      ],
+      "keywords": [
+        "diffs",
+        "文本比对",
+        "Compare Text"
+      ],
+      "search": [
+        "diffs",
+        "文本比对",
+        "wenbenbidui",
+        "wbbd",
+        "compare text"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/diffs-diffs.html",
+      "sha256": "61b655b5f16b865bb2a8154850a044f6b11995b50702cfb259497f24be6c1fa1",
+      "size": 5003466
+    },
+    {
+      "id": "dockerCompose-dockerCompose",
+      "tool": "dockerCompose",
+      "feature": "dockerCompose",
+      "order": 0,
+      "name": "Docker run到Compose",
+      "nameEn": "Docker run to Compose",
+      "description": "Docker run到Compose",
+      "category": "conversion",
+      "categories": [
+        "conversion"
+      ],
+      "keywords": [
+        "dockerCompose",
+        "Docker run到Compose",
+        "Docker run to Compose"
+      ],
+      "search": [
+        "dockercompose",
+        "docker run到compose",
+        "docker rundaocompose",
+        "docker rundcompose",
+        "docker run to compose"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/dockerCompose-dockerCompose.html",
+      "sha256": "63b98c91810f24c786490becae64f598763379d226e96a733d2d515652c25fbd",
+      "size": 942971
+    },
+    {
+      "id": "gzip-decoder",
+      "tool": "gzip",
+      "feature": "decoder",
+      "toolName": "GZIP",
+      "toolNameEn": "GZIP",
+      "order": 1,
+      "name": "GZIP · 解码/解压",
+      "nameEn": "GZIP · Decoder",
+      "description": "GZIP",
+      "category": "encoder_decoder",
+      "categories": [
+        "encoder_decoder"
+      ],
+      "keywords": [
+        "gzip",
+        "decoder",
+        "GZIP",
+        "解码/解压",
+        "Decoder"
+      ],
+      "search": [
+        "gzip",
+        "decoder",
+        "解码/解压",
+        "jiema/jieya",
+        "jm/jy"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/gzip-decoder.html",
+      "sha256": "4b77dba9f957791c988b78a65b7506c5649dbcb7a41371f50f9d807b7975da34",
+      "size": 872162
+    },
+    {
+      "id": "gzip-encoder",
+      "tool": "gzip",
+      "feature": "encoder",
+      "toolName": "GZIP",
+      "toolNameEn": "GZIP",
+      "order": 0,
+      "name": "GZIP · 编码/压缩",
+      "nameEn": "GZIP · Encoder",
+      "description": "GZIP",
+      "category": "encoder_decoder",
+      "categories": [
+        "encoder_decoder"
+      ],
+      "keywords": [
+        "gzip",
+        "encoder",
+        "GZIP",
+        "编码/压缩",
+        "Encoder"
+      ],
+      "search": [
+        "gzip",
+        "encoder",
+        "编码/压缩",
+        "bianma/yasuo",
+        "bm/ys"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/gzip-encoder.html",
+      "sha256": "a20b752502f7c00c2a52da9cad1271405e5632811dfbaa6e6eec0718cffd079a",
+      "size": 872647
+    },
+    {
+      "id": "hash-hash",
+      "tool": "hash",
+      "feature": "hash",
+      "order": 0,
+      "name": "哈希(hash)",
+      "nameEn": "Hash",
+      "description": "哈希(hash)",
+      "category": "encryption",
+      "categories": [
+        "encryption"
+      ],
+      "keywords": [
+        "hash",
+        "哈希(hash)",
+        "md5",
+        "sha1",
+        "sha256",
+        "sha512",
+        "sm3",
+        "Hash"
+      ],
+      "search": [
+        "hash",
+        "哈希(hash)",
+        "md5",
+        "sha1",
+        "sha256",
+        "sha512",
+        "sm3",
+        "haxi(hash)",
+        "hx(hash)"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/hash-hash.html",
+      "sha256": "c2be5971c1e91baef62583fa2fef3a1081543cada8ff90b7ce284ab484ba5b2b",
+      "size": 940939
+    },
+    {
+      "id": "hexString-hexToString",
+      "tool": "hexString",
+      "feature": "hexToString",
+      "toolName": "Hex/String",
+      "toolNameEn": "Hex/String",
+      "order": 1,
+      "name": "Hex/String · Hex => String",
+      "nameEn": "Hex/String · Hex => String",
+      "description": "Hex/String",
+      "category": "encoder_decoder",
+      "categories": [
+        "encoder_decoder",
+        "conversion"
+      ],
+      "keywords": [
+        "hexString",
+        "hexToString",
+        "Hex/String",
+        "Hex => String",
+        "字符串转十六进制"
+      ],
+      "search": [
+        "hexstring",
+        "hextostring",
+        "hex/string",
+        "hex => string",
+        "字符串转十六进制",
+        "zifuchuanzhuanshiliujinzhi",
+        "zfczsljz"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/hexString-hexToString.html",
+      "sha256": "c08ab9c9cd56823d2a5a2494966822d78367e5dd3b49a55e0416b8cd41417053",
+      "size": 824539
+    },
+    {
+      "id": "hexString-stringToHex",
+      "tool": "hexString",
+      "feature": "stringToHex",
+      "toolName": "Hex/String",
+      "toolNameEn": "Hex/String",
+      "order": 0,
+      "name": "Hex/String · String => Hex",
+      "nameEn": "Hex/String · String => Hex",
+      "description": "Hex/String",
+      "category": "encoder_decoder",
+      "categories": [
+        "encoder_decoder",
+        "conversion"
+      ],
+      "keywords": [
+        "hexString",
+        "stringToHex",
+        "Hex/String",
+        "String => Hex",
+        "十六进制转字符串"
+      ],
+      "search": [
+        "hexstring",
+        "stringtohex",
+        "hex/string",
+        "string => hex",
+        "十六进制转字符串",
+        "shiliujinzhizhuanzifuchuan",
+        "sljzzzfc"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/hexString-stringToHex.html",
+      "sha256": "ed86940a6aa2485001b06d6c6e4f3903f664f4f2df53f17f3ccfc31bf1572eef",
+      "size": 824554
+    },
+    {
+      "id": "hmac-hmac",
+      "tool": "hmac",
+      "feature": "hmac",
+      "order": 0,
+      "name": "HMAC",
+      "nameEn": "HMAC",
+      "description": "HMAC",
+      "category": "encryption",
+      "categories": [
+        "encryption"
+      ],
+      "keywords": [
+        "hmac",
+        "HMAC",
+        "md5",
+        "sha1",
+        "sha256",
+        "sha512",
+        "sm3"
+      ],
+      "search": [
+        "hmac",
+        "md5",
+        "sha1",
+        "sha256",
+        "sha512",
+        "sm3"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/hmac-hmac.html",
+      "sha256": "112fd1c3a7b31f061991f41879b18a5a175ce2d860b26e480e3a9b3ed79dd1f3",
+      "size": 937965
+    },
+    {
+      "id": "html-html",
+      "tool": "html",
+      "feature": "html",
+      "order": 0,
+      "name": "Html编码",
+      "nameEn": "Html En/Decode",
+      "description": "Html编码",
+      "category": "encoder_decoder",
+      "categories": [
+        "encoder_decoder"
+      ],
+      "keywords": [
+        "html",
+        "Html编码",
+        "Html En/Decode"
+      ],
+      "search": [
+        "html",
+        "html编码",
+        "htmlbianma",
+        "htmlbm",
+        "html en/decode"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/html-html.html",
+      "sha256": "cce064a570baaec8343ad8b697e0003106ac9db1d557a7d28764c454243ead87",
+      "size": 831021
+    },
+    {
+      "id": "httpSnippet-httpSnippet",
+      "tool": "httpSnippet",
+      "feature": "httpSnippet",
+      "order": 0,
+      "name": "Http请求代码",
+      "nameEn": "Http Request Code",
+      "description": "Http请求代码",
+      "category": "conversion",
+      "categories": [
+        "conversion",
+        "generate"
+      ],
+      "keywords": [
+        "httpSnippet",
+        "Http请求代码",
+        "Http Request Code"
+      ],
+      "search": [
+        "httpsnippet",
+        "http请求代码",
+        "httpqingqiudaima",
+        "httpqqdm",
+        "http request code"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/httpSnippet-httpSnippet.html",
+      "sha256": "82acc2f34bc261e3fbbcc1c5c0dbe81930be127fb7b993a88e52f5e8dfca8348",
+      "size": 1053329
+    },
+    {
+      "id": "ip-ip",
+      "tool": "ip",
+      "feature": "ip",
+      "order": 0,
+      "name": "IP地址查询",
+      "nameEn": "Ip Query",
+      "description": "IP地址查询",
+      "category": "other",
+      "categories": [
+        "other"
+      ],
+      "keywords": [
+        "ip",
+        "IP地址查询",
+        "Ip Query"
+      ],
+      "search": [
+        "ip",
+        "ip地址查询",
+        "ipdizhichaxun",
+        "ipdzcx",
+        "ip query"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/ip-ip.html",
+      "sha256": "850186645f2cab23bceb7fc0f00a66876865c941d5275eb372514517f409dac2",
+      "size": 1202605
+    },
+    {
+      "id": "ipcalc-ipv4",
+      "tool": "ipcalc",
+      "feature": "ipv4",
+      "toolName": "IP网络计算器",
+      "toolNameEn": "Ipcalc",
+      "order": 0,
+      "name": "IP网络计算器 · IPv4",
+      "nameEn": "Ipcalc · IPv4",
+      "description": "IP网络计算器",
+      "category": "generate",
+      "categories": [
+        "generate"
+      ],
+      "keywords": [
+        "ipcalc",
+        "ipv4",
+        "IP网络计算器",
+        "IPv4",
+        "Ipcalc"
+      ],
+      "search": [
+        "ipcalc",
+        "ipv4",
+        "ip网络计算器",
+        "ipwangluojisuanqi",
+        "ipwljsq"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/ipcalc-ipv4.html",
+      "sha256": "9116d20e5dea4f95858ac129f2cbebd9644766660708287054870e9587b6b6e6",
+      "size": 1201247
+    },
+    {
+      "id": "ipcalc-ipv6",
+      "tool": "ipcalc",
+      "feature": "ipv6",
+      "toolName": "IP网络计算器",
+      "toolNameEn": "Ipcalc",
+      "order": 1,
+      "name": "IP网络计算器 · IPv6",
+      "nameEn": "Ipcalc · IPv6",
+      "description": "IP网络计算器",
+      "category": "generate",
+      "categories": [
+        "generate"
+      ],
+      "keywords": [
+        "ipcalc",
+        "ipv6",
+        "IP网络计算器",
+        "IPv6",
+        "Ipcalc"
+      ],
+      "search": [
+        "ipcalc",
+        "ipv6",
+        "ip网络计算器",
+        "ipwangluojisuanqi",
+        "ipwljsq"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/ipcalc-ipv6.html",
+      "sha256": "35630c753002bb452a2f292d4269237e7bc7cc34481641205f33496704aaa73d",
+      "size": 1178518
+    },
+    {
+      "id": "json-json",
+      "tool": "json",
+      "feature": "json",
+      "order": 0,
+      "name": "JSON工具",
+      "nameEn": "JSON",
+      "description": "JSON工具",
+      "category": "conversion",
+      "categories": [
+        "conversion"
+      ],
+      "keywords": [
+        "json",
+        "JSON工具",
+        "JSON"
+      ],
+      "search": [
+        "json",
+        "json工具",
+        "jsongongju",
+        "jsongj"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/json-json.html",
+      "sha256": "5de64bc4e57026ffc72182c0657a3847f5655af9d0fd401afe8568d7319fa80a",
+      "size": 7148176
+    },
+    {
+      "id": "jwt-jwt",
+      "tool": "jwt",
+      "feature": "jwt",
+      "order": 0,
+      "name": "JWT解码",
+      "nameEn": "JWT",
+      "description": "JWT解码",
+      "category": "encoder_decoder",
+      "categories": [
+        "encoder_decoder"
+      ],
+      "keywords": [
+        "jwt",
+        "JWT解码",
+        "JWT"
+      ],
+      "search": [
+        "jwt",
+        "jwt解码",
+        "jwtjiema",
+        "jwtjm"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/jwt-jwt.html",
+      "sha256": "148bd339573aeeeaf181130b82ef98d9fb9d52520945d088ebaa8353fd231c83",
+      "size": 1165633
+    },
+    {
+      "id": "pinyin-pinyin",
+      "tool": "pinyin",
+      "feature": "pinyin",
+      "order": 0,
+      "name": "汉字转拼音",
+      "nameEn": "Chinese Pinyin",
+      "description": "汉字转拼音",
+      "category": "conversion",
+      "categories": [
+        "conversion"
+      ],
+      "keywords": [
+        "pinyin",
+        "汉字转拼音",
+        "Chinese Pinyin"
+      ],
+      "search": [
+        "pinyin",
+        "汉字转拼音",
+        "hanzizhuanpinyin",
+        "hzzpy",
+        "chinese pinyin"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/pinyin-pinyin.html",
+      "sha256": "070ef5d8776699881e8ebe4c3b57873d5a295ccc7fcea7097593c105ef6c37ce",
+      "size": 1140616
+    },
+    {
+      "id": "punycode-decoder",
+      "tool": "punycode",
+      "feature": "decoder",
+      "toolName": "域名编码",
+      "toolNameEn": "Punycode",
+      "order": 1,
+      "name": "域名编码 · 解码",
+      "nameEn": "Punycode · Decoder",
+      "description": "域名编码",
+      "category": "encoder_decoder",
+      "categories": [
+        "encoder_decoder"
+      ],
+      "keywords": [
+        "punycode",
+        "decoder",
+        "域名编码",
+        "解码",
+        "Punycode",
+        "Decoder"
+      ],
+      "search": [
+        "punycode",
+        "decoder",
+        "域名编码",
+        "解码",
+        "yumingbianma",
+        "ymbm",
+        "jiema",
+        "jm"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/punycode-decoder.html",
+      "sha256": "32680d371be7b18d87c5198fd751a283469ca8c447169029966a326f6ab4abed",
+      "size": 826785
+    },
+    {
+      "id": "punycode-encoder",
+      "tool": "punycode",
+      "feature": "encoder",
+      "toolName": "域名编码",
+      "toolNameEn": "Punycode",
+      "order": 0,
+      "name": "域名编码 · 编码",
+      "nameEn": "Punycode · Encoder",
+      "description": "域名编码",
+      "category": "encoder_decoder",
+      "categories": [
+        "encoder_decoder"
+      ],
+      "keywords": [
+        "punycode",
+        "encoder",
+        "域名编码",
+        "编码",
+        "Punycode",
+        "Encoder"
+      ],
+      "search": [
+        "punycode",
+        "encoder",
+        "域名编码",
+        "编码",
+        "yumingbianma",
+        "ymbm",
+        "bianma",
+        "bm"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/punycode-encoder.html",
+      "sha256": "d8d4d784ae8f2b5de3e72a3d1c4abe7d6a1971241794c3106af3980381a8a9a6",
+      "size": 826783
+    },
+    {
+      "id": "qrCode-generate",
+      "tool": "qrCode",
+      "feature": "generate",
+      "toolName": "二维码",
+      "toolNameEn": "QR Code",
+      "order": 0,
+      "name": "二维码 · 生成",
+      "nameEn": "QR Code · Generate",
+      "description": "二维码",
+      "category": "generate",
+      "categories": [
+        "generate"
+      ],
+      "keywords": [
+        "qrCode",
+        "generate",
+        "二维码",
+        "生成",
+        "QR Code",
+        "Generate"
+      ],
+      "search": [
+        "qrcode",
+        "generate",
+        "二维码",
+        "生成",
+        "erweima",
+        "ewm",
+        "shengcheng",
+        "sc",
+        "qr code"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/qrCode-generate.html",
+      "sha256": "cb8dec99fb9c1498e325ef65e0edb68730bee3db357c221eec053f0eb224f3cd",
+      "size": 1046644
+    },
+    {
+      "id": "qrCode-parse",
+      "tool": "qrCode",
+      "feature": "parse",
+      "toolName": "二维码",
+      "toolNameEn": "QR Code",
+      "order": 1,
+      "name": "二维码 · 解析",
+      "nameEn": "QR Code · Parse",
+      "description": "二维码",
+      "category": "generate",
+      "categories": [
+        "generate"
+      ],
+      "keywords": [
+        "qrCode",
+        "parse",
+        "二维码",
+        "解析",
+        "QR Code",
+        "Parse"
+      ],
+      "search": [
+        "qrcode",
+        "parse",
+        "二维码",
+        "解析",
+        "erweima",
+        "ewm",
+        "jiexi",
+        "jx",
+        "qr code"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/qrCode-parse.html",
+      "sha256": "781d989b4c3adca2490cb5bb9965bac2f9d1dafa203c1fd206ff024410478fcd",
+      "size": 1004970
+    },
+    {
+      "id": "rabbit-decrypt",
+      "tool": "rabbit",
+      "feature": "decrypt",
+      "toolName": "Rabbit",
+      "toolNameEn": "Rabbit",
+      "order": 1,
+      "name": "Rabbit · 解密",
+      "nameEn": "Rabbit · Decrypt",
+      "description": "Rabbit",
+      "category": "encryption",
+      "categories": [
+        "encryption"
+      ],
+      "keywords": [
+        "rabbit",
+        "decrypt",
+        "Rabbit",
+        "解密",
+        "Decrypt"
+      ],
+      "search": [
+        "rabbit",
+        "decrypt",
+        "解密",
+        "jiemi",
+        "jm"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/rabbit-decrypt.html",
+      "sha256": "ff498e5154190f9b10aca74e9bac9476b00435e99281c11965a3d7bc3178c825",
+      "size": 895714
+    },
+    {
+      "id": "rabbit-encrypt",
+      "tool": "rabbit",
+      "feature": "encrypt",
+      "toolName": "Rabbit",
+      "toolNameEn": "Rabbit",
+      "order": 0,
+      "name": "Rabbit · 加密",
+      "nameEn": "Rabbit · Encrypt",
+      "description": "Rabbit",
+      "category": "encryption",
+      "categories": [
+        "encryption"
+      ],
+      "keywords": [
+        "rabbit",
+        "encrypt",
+        "Rabbit",
+        "加密",
+        "Encrypt"
+      ],
+      "search": [
+        "rabbit",
+        "encrypt",
+        "加密",
+        "jiami",
+        "jm"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/rabbit-encrypt.html",
+      "sha256": "686b5e8c6ace7eaa83a0f33004c2a37cef30d6060cb50f02223704f411a8ef6a",
+      "size": 895802
+    },
+    {
+      "id": "radix-radix",
+      "tool": "radix",
+      "feature": "radix",
+      "order": 0,
+      "name": "进制转换",
+      "nameEn": "Base Convert",
+      "description": "进制转换",
+      "category": "conversion",
+      "categories": [
+        "conversion"
+      ],
+      "keywords": [
+        "radix",
+        "进制转换",
+        "Base Convert"
+      ],
+      "search": [
+        "radix",
+        "进制转换",
+        "jinzhizhuanhuan",
+        "jzzh",
+        "base convert"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/radix-radix.html",
+      "sha256": "d822c65281bd76117be891f51dc6a1de7d66b38aac9b62777cb14748a699aad2",
+      "size": 847603
+    },
+    {
+      "id": "randomString-randomString",
+      "tool": "randomString",
+      "feature": "randomString",
+      "order": 0,
+      "name": "随机字符生成",
+      "nameEn": "Random String",
+      "description": "随机字符生成",
+      "category": "generate",
+      "categories": [
+        "generate"
+      ],
+      "keywords": [
+        "randomString",
+        "随机字符生成",
+        "Random String"
+      ],
+      "search": [
+        "randomstring",
+        "随机字符生成",
+        "suijizifushengcheng",
+        "sjzfsc",
+        "random string"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/randomString-randomString.html",
+      "sha256": "4f1f052d38cba302dce715769f031d4794de7df46ce2c6283b4787b30e88d535",
+      "size": 1168638
+    },
+    {
+      "id": "rc4-decrypt",
+      "tool": "rc4",
+      "feature": "decrypt",
+      "toolName": "RC4",
+      "toolNameEn": "RC4",
+      "order": 1,
+      "name": "RC4 · 解密",
+      "nameEn": "RC4 · Decrypt",
+      "description": "RC4",
+      "category": "encryption",
+      "categories": [
+        "encryption"
+      ],
+      "keywords": [
+        "rc4",
+        "decrypt",
+        "RC4",
+        "解密",
+        "Decrypt"
+      ],
+      "search": [
+        "rc4",
+        "decrypt",
+        "解密",
+        "jiemi",
+        "jm"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/rc4-decrypt.html",
+      "sha256": "41c7cb84ea6d9d381362a2258c65ab2359435dc64b06affcdf4644afa072a023",
+      "size": 895629
+    },
+    {
+      "id": "rc4-encrypt",
+      "tool": "rc4",
+      "feature": "encrypt",
+      "toolName": "RC4",
+      "toolNameEn": "RC4",
+      "order": 0,
+      "name": "RC4 · 加密",
+      "nameEn": "RC4 · Encrypt",
+      "description": "RC4",
+      "category": "encryption",
+      "categories": [
+        "encryption"
+      ],
+      "keywords": [
+        "rc4",
+        "encrypt",
+        "RC4",
+        "加密",
+        "Encrypt"
+      ],
+      "search": [
+        "rc4",
+        "encrypt",
+        "加密",
+        "jiami",
+        "jm"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/rc4-encrypt.html",
+      "sha256": "c86aeb972ff193082d8d5cde9a060ceb23017cb0c2e234fc7fb4a4ed6d9c9f9a",
+      "size": 895707
+    },
+    {
+      "id": "regex-regex",
+      "tool": "regex",
+      "feature": "regex",
+      "order": 0,
+      "name": "正则表达式",
+      "nameEn": "Regex",
+      "description": "正则表达式",
+      "category": "check",
+      "categories": [
+        "check"
+      ],
+      "keywords": [
+        "regex",
+        "正则表达式",
+        "Regex"
+      ],
+      "search": [
+        "regex",
+        "正则表达式",
+        "zhengzebiaodashi",
+        "zzbds"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/regex-regex.html",
+      "sha256": "fc75287fa67edc1d30fcba33f1a9d176d77331b18d240fceea9dc56fa101d3b2",
+      "size": 846207
+    },
+    {
+      "id": "rsa-decrypt",
+      "tool": "rsa",
+      "feature": "decrypt",
+      "toolName": "RSA",
+      "toolNameEn": "RSA",
+      "order": 1,
+      "name": "RSA · 解密",
+      "nameEn": "RSA · Decrypt",
+      "description": "RSA",
+      "category": "encryption",
+      "categories": [
+        "encryption"
+      ],
+      "keywords": [
+        "rsa",
+        "decrypt",
+        "RSA",
+        "解密",
+        "Decrypt"
+      ],
+      "search": [
+        "rsa",
+        "decrypt",
+        "解密",
+        "jiemi",
+        "jm"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/rsa-decrypt.html",
+      "sha256": "957e1060dbce7eb6348325e006e9c96ec53a1f1203637535b54e9ca084c11774",
+      "size": 1130508
+    },
+    {
+      "id": "rsa-encrypt",
+      "tool": "rsa",
+      "feature": "encrypt",
+      "toolName": "RSA",
+      "toolNameEn": "RSA",
+      "order": 0,
+      "name": "RSA · 加密",
+      "nameEn": "RSA · Encrypt",
+      "description": "RSA",
+      "category": "encryption",
+      "categories": [
+        "encryption"
+      ],
+      "keywords": [
+        "rsa",
+        "encrypt",
+        "RSA",
+        "加密",
+        "Encrypt"
+      ],
+      "search": [
+        "rsa",
+        "encrypt",
+        "加密",
+        "jiami",
+        "jm"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/rsa-encrypt.html",
+      "sha256": "70321db49c0d1500a017f59cdeaebf1515c1d9729718dd9f3f354b8026c9ecc2",
+      "size": 1130590
+    },
+    {
+      "id": "serialize-serialize",
+      "tool": "serialize",
+      "feature": "serialize",
+      "order": 0,
+      "name": "序列化",
+      "nameEn": "Serialize",
+      "description": "序列化",
+      "category": "conversion",
+      "categories": [
+        "conversion"
+      ],
+      "keywords": [
+        "serialize",
+        "序列化",
+        "json",
+        "http query string",
+        "csv",
+        "html table",
+        "xml",
+        "yaml",
+        "toml",
+        "properties",
+        "php array",
+        "php serialize",
+        "Serialize"
+      ],
+      "search": [
+        "serialize",
+        "序列化",
+        "json",
+        "http query string",
+        "csv",
+        "html table",
+        "xml",
+        "yaml",
+        "toml",
+        "properties",
+        "php array",
+        "php serialize",
+        "httpquerystring",
+        "htmltable",
+        "phparray",
+        "phpserialize",
+        "xuliehua",
+        "xlh"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/serialize-serialize.html",
+      "sha256": "2efbb28f7d790d7330a0747e51b22c89466323d08b8640043fb1a03416839fcb",
+      "size": 1163914
+    },
+    {
+      "id": "sign-sign",
+      "tool": "sign",
+      "feature": "sign",
+      "order": 0,
+      "name": "签名/验签",
+      "nameEn": "Sign",
+      "description": "签名/验签",
+      "category": "encryption",
+      "categories": [
+        "encryption",
+        "check"
+      ],
+      "keywords": [
+        "sign",
+        "签名/验签",
+        "Sign"
+      ],
+      "search": [
+        "sign",
+        "签名/验签",
+        "qianming/yanqian",
+        "qm/yq"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/sign-sign.html",
+      "sha256": "62a5a8823ec65c1074dbb4aa3a9acf6572715cb7e242b28e12c87cda6785c7e6",
+      "size": 1133372
+    },
+    {
+      "id": "sm2-decrypt",
+      "tool": "sm2",
+      "feature": "decrypt",
+      "toolName": "SM2",
+      "toolNameEn": "SM2",
+      "order": 1,
+      "name": "SM2 · 解密",
+      "nameEn": "SM2 · Decrypt",
+      "description": "SM2",
+      "category": "encryption",
+      "categories": [
+        "encryption"
+      ],
+      "keywords": [
+        "sm2",
+        "decrypt",
+        "SM2",
+        "解密",
+        "Decrypt"
+      ],
+      "search": [
+        "sm2",
+        "decrypt",
+        "解密",
+        "jiemi",
+        "jm"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/sm2-decrypt.html",
+      "sha256": "e7e667cd276b13097214c1717ddefc373de9a8f09940cb001fc5e7818b451e64",
+      "size": 867120
+    },
+    {
+      "id": "sm2-encrypt",
+      "tool": "sm2",
+      "feature": "encrypt",
+      "toolName": "SM2",
+      "toolNameEn": "SM2",
+      "order": 0,
+      "name": "SM2 · 加密",
+      "nameEn": "SM2 · Encrypt",
+      "description": "SM2",
+      "category": "encryption",
+      "categories": [
+        "encryption"
+      ],
+      "keywords": [
+        "sm2",
+        "encrypt",
+        "SM2",
+        "加密",
+        "Encrypt"
+      ],
+      "search": [
+        "sm2",
+        "encrypt",
+        "加密",
+        "jiami",
+        "jm"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/sm2-encrypt.html",
+      "sha256": "15434430572bf374bb54c7d2d03d9ce48af6a37191cc4478ca9b90a2e3e7212f",
+      "size": 867787
+    },
+    {
+      "id": "sm2-sign",
+      "tool": "sm2",
+      "feature": "sign",
+      "toolName": "SM2",
+      "toolNameEn": "SM2",
+      "order": 2,
+      "name": "SM2 · 签名",
+      "nameEn": "SM2 · Sign",
+      "description": "SM2",
+      "category": "encryption",
+      "categories": [
+        "encryption"
+      ],
+      "keywords": [
+        "sm2",
+        "sign",
+        "SM2",
+        "签名",
+        "Sign"
+      ],
+      "search": [
+        "sm2",
+        "sign",
+        "签名",
+        "qianming",
+        "qm"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/sm2-sign.html",
+      "sha256": "b6dba7b3d0800acb8a713e2086251ca55878ad80b9f781c062c83bbb779195f0",
+      "size": 867095
+    },
+    {
+      "id": "sm2-verify",
+      "tool": "sm2",
+      "feature": "verify",
+      "toolName": "SM2",
+      "toolNameEn": "SM2",
+      "order": 3,
+      "name": "SM2 · 验签",
+      "nameEn": "SM2 · VerifySign",
+      "description": "SM2",
+      "category": "encryption",
+      "categories": [
+        "encryption"
+      ],
+      "keywords": [
+        "sm2",
+        "verify",
+        "SM2",
+        "验签",
+        "VerifySign"
+      ],
+      "search": [
+        "sm2",
+        "verify",
+        "验签",
+        "yanqian",
+        "yq",
+        "verifysign"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/sm2-verify.html",
+      "sha256": "7c2cdbf75d49a7a085f252b406ae575353a369f41b9b752ac6ebdb6029f53686",
+      "size": 867893
+    },
+    {
+      "id": "sm4-decrypt",
+      "tool": "sm4",
+      "feature": "decrypt",
+      "toolName": "SM4",
+      "toolNameEn": "SM4",
+      "order": 1,
+      "name": "SM4 · 解密",
+      "nameEn": "SM4 · Decrypt",
+      "description": "SM4",
+      "category": "encryption",
+      "categories": [
+        "encryption"
+      ],
+      "keywords": [
+        "sm4",
+        "decrypt",
+        "SM4",
+        "解密",
+        "Decrypt"
+      ],
+      "search": [
+        "sm4",
+        "decrypt",
+        "解密",
+        "jiemi",
+        "jm"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/sm4-decrypt.html",
+      "sha256": "edab76d52f6fca23124f844677741c9813fcd5db0bef6df065562d6df2634efd",
+      "size": 865778
+    },
+    {
+      "id": "sm4-encrypt",
+      "tool": "sm4",
+      "feature": "encrypt",
+      "toolName": "SM4",
+      "toolNameEn": "SM4",
+      "order": 0,
+      "name": "SM4 · 加密",
+      "nameEn": "SM4 · Encrypt",
+      "description": "SM4",
+      "category": "encryption",
+      "categories": [
+        "encryption"
+      ],
+      "keywords": [
+        "sm4",
+        "encrypt",
+        "SM4",
+        "加密",
+        "Encrypt"
+      ],
+      "search": [
+        "sm4",
+        "encrypt",
+        "加密",
+        "jiami",
+        "jm"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/sm4-encrypt.html",
+      "sha256": "3d52e61d4fe9378a1b355ef7be82acd7cbb7ef50230623aa1fbd8a888a0aa8ca",
+      "size": 865845
+    },
+    {
+      "id": "sqlFillParameter-sqlFillParameter",
+      "tool": "sqlFillParameter",
+      "feature": "sqlFillParameter",
+      "order": 0,
+      "name": "SQL参数填充",
+      "nameEn": "Fill SQL Parameters",
+      "description": "SQL参数填充",
+      "category": "generate",
+      "categories": [
+        "generate"
+      ],
+      "keywords": [
+        "sqlFillParameter",
+        "SQL参数填充",
+        "Fill SQL Parameters"
+      ],
+      "search": [
+        "sqlfillparameter",
+        "sql参数填充",
+        "sqlcanshutianchong",
+        "sqlcstc",
+        "fill sql parameters"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/sqlFillParameter-sqlFillParameter.html",
+      "sha256": "82bf35ef0bbdba4c296dd1003dbe5fb5531150b3114b97470a027099d009856a",
+      "size": 826550
+    },
+    {
+      "id": "text-text",
+      "tool": "text",
+      "feature": "text",
+      "order": 0,
+      "name": "文本处理",
+      "nameEn": "Text",
+      "description": "文本处理",
+      "category": "other",
+      "categories": [
+        "other"
+      ],
+      "keywords": [
+        "text",
+        "文本处理",
+        "大小写转换",
+        "中英文标点转换",
+        "简繁转换",
+        "字符替换",
+        "字符统计",
+        "行去重",
+        "添加行号",
+        "行排序",
+        "过滤行首尾不可见字符",
+        "过滤空行",
+        "Text"
+      ],
+      "search": [
+        "text",
+        "文本处理",
+        "大小写转换",
+        "中英文标点转换",
+        "简繁转换",
+        "字符替换",
+        "字符统计",
+        "行去重",
+        "添加行号",
+        "行排序",
+        "过滤行首尾不可见字符",
+        "过滤空行",
+        "wenbenchuli",
+        "wbcl",
+        "daxiaoxiezhuanhuan",
+        "dxxzh",
+        "zhongyingwenbiaodianzhuanhuan",
+        "zywbdzh",
+        "jianfanzhuanhuan",
+        "jfzh",
+        "zifutihuan",
+        "zfth",
+        "zifutongji",
+        "zftj",
+        "xingquzhong",
+        "xqz",
+        "tianjiahanghao",
+        "tjhh",
+        "xingpaixu",
+        "xpx",
+        "guolvhangshouweibukejianzifu",
+        "glhswbkjzf",
+        "guolvkongxing",
+        "glkx"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/text-text.html",
+      "sha256": "5247d0a2af03043137205fc8208ff1c61bc950fa4d31c912b3c29c3ab975f90e",
+      "size": 1848066
+    },
+    {
+      "id": "time-calculator",
+      "tool": "time",
+      "feature": "calculator",
+      "toolName": "时间日期",
+      "toolNameEn": "Data Time",
+      "order": 2,
+      "name": "时间日期 · 计算器",
+      "nameEn": "Data Time · Calculator",
+      "description": "时间日期",
+      "category": "conversion",
+      "categories": [
+        "conversion"
+      ],
+      "keywords": [
+        "time",
+        "calculator",
+        "时间日期",
+        "计算器",
+        "Data Time",
+        "Calculator"
+      ],
+      "search": [
+        "time",
+        "calculator",
+        "时间日期",
+        "计算器",
+        "shijianriqi",
+        "sjrq",
+        "jisuanqi",
+        "jsq",
+        "data time"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/time-calculator.html",
+      "sha256": "56a0df787027a57521fe856e7f7561f783bcff8934afbef71e752dd1f57b995d",
+      "size": 837306
+    },
+    {
+      "id": "time-timestamp",
+      "tool": "time",
+      "feature": "timestamp",
+      "toolName": "时间日期",
+      "toolNameEn": "Data Time",
+      "order": 0,
+      "name": "时间日期 · 时间戳",
+      "nameEn": "Data Time · Timestamp",
+      "description": "时间日期",
+      "category": "conversion",
+      "categories": [
+        "conversion"
+      ],
+      "keywords": [
+        "time",
+        "timestamp",
+        "时间日期",
+        "时间戳",
+        "Data Time",
+        "Timestamp"
+      ],
+      "search": [
+        "time",
+        "timestamp",
+        "时间日期",
+        "时间戳",
+        "shijianriqi",
+        "sjrq",
+        "shijianchuo",
+        "sjc",
+        "data time"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/time-timestamp.html",
+      "sha256": "9998fd65b0743a2b15329797a6979108bf66906101fa331d1ed48a17b4ce64ae",
+      "size": 859784
+    },
+    {
+      "id": "time-timezone",
+      "tool": "time",
+      "feature": "timezone",
+      "toolName": "时间日期",
+      "toolNameEn": "Data Time",
+      "order": 1,
+      "name": "时间日期 · 时区",
+      "nameEn": "Data Time · Timezone",
+      "description": "时间日期",
+      "category": "conversion",
+      "categories": [
+        "conversion"
+      ],
+      "keywords": [
+        "time",
+        "timezone",
+        "时间日期",
+        "时区",
+        "Data Time",
+        "Timezone"
+      ],
+      "search": [
+        "time",
+        "timezone",
+        "时间日期",
+        "时区",
+        "shijianriqi",
+        "sjrq",
+        "shiqu",
+        "sq",
+        "data time"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/time-timezone.html",
+      "sha256": "36c17f2aee7201a98a58c21dedcd484ba1cd330884d0076d9ca53429539cdefb",
+      "size": 857877
+    },
+    {
+      "id": "tripleDes-decrypt",
+      "tool": "tripleDes",
+      "feature": "decrypt",
+      "toolName": "Triple DES",
+      "toolNameEn": "Triple DES",
+      "order": 1,
+      "name": "Triple DES · 解密",
+      "nameEn": "Triple DES · Decrypt",
+      "description": "Triple DES",
+      "category": "encryption",
+      "categories": [
+        "encryption"
+      ],
+      "keywords": [
+        "tripleDes",
+        "decrypt",
+        "Triple DES",
+        "解密",
+        "Decrypt"
+      ],
+      "search": [
+        "tripledes",
+        "decrypt",
+        "triple des",
+        "解密",
+        "jiemi",
+        "jm"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/tripleDes-decrypt.html",
+      "sha256": "1d0b94511c0b150c88af76b258de708f8152dbedf5497ab85006343fee468d78",
+      "size": 900669
+    },
+    {
+      "id": "tripleDes-encrypt",
+      "tool": "tripleDes",
+      "feature": "encrypt",
+      "toolName": "Triple DES",
+      "toolNameEn": "Triple DES",
+      "order": 0,
+      "name": "Triple DES · 加密",
+      "nameEn": "Triple DES · Encrypt",
+      "description": "Triple DES",
+      "category": "encryption",
+      "categories": [
+        "encryption"
+      ],
+      "keywords": [
+        "tripleDes",
+        "encrypt",
+        "Triple DES",
+        "加密",
+        "Encrypt"
+      ],
+      "search": [
+        "tripledes",
+        "encrypt",
+        "triple des",
+        "加密",
+        "jiami",
+        "jm"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/tripleDes-encrypt.html",
+      "sha256": "74a7c6c71bb65621130391cd66adc02f45e402d9e6b125ab58093bbf56ee5d63",
+      "size": 900668
+    },
+    {
+      "id": "unicode-decoder",
+      "tool": "unicode",
+      "feature": "decoder",
+      "toolName": "Unicode",
+      "toolNameEn": "Unicode",
+      "order": 1,
+      "name": "Unicode · 解码",
+      "nameEn": "Unicode · Decoder",
+      "description": "Unicode",
+      "category": "encoder_decoder",
+      "categories": [
+        "encoder_decoder"
+      ],
+      "keywords": [
+        "unicode",
+        "decoder",
+        "Unicode",
+        "解码",
+        "Decoder"
+      ],
+      "search": [
+        "unicode",
+        "decoder",
+        "解码",
+        "jiema",
+        "jm"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/unicode-decoder.html",
+      "sha256": "00e56a70db9299de2cb2fcb2348ab20ba66d20b4c73fbdf4a0a47bfa529edcde",
+      "size": 828894
+    },
+    {
+      "id": "unicode-encoder",
+      "tool": "unicode",
+      "feature": "encoder",
+      "toolName": "Unicode",
+      "toolNameEn": "Unicode",
+      "order": 0,
+      "name": "Unicode · 编码",
+      "nameEn": "Unicode · Encoder",
+      "description": "Unicode",
+      "category": "encoder_decoder",
+      "categories": [
+        "encoder_decoder"
+      ],
+      "keywords": [
+        "unicode",
+        "encoder",
+        "Unicode",
+        "编码",
+        "Encoder"
+      ],
+      "search": [
+        "unicode",
+        "encoder",
+        "编码",
+        "bianma",
+        "bm"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/unicode-encoder.html",
+      "sha256": "dc0b96afcbb3236f018c357251c59aa36dc5ff7a33b7b3c08311c2f4dbbf7693",
+      "size": 829502
+    },
+    {
+      "id": "unit-unit",
+      "tool": "unit",
+      "feature": "unit",
+      "order": 0,
+      "name": "单位换算",
+      "nameEn": "Unit Convert",
+      "description": "单位换算",
+      "category": "conversion",
+      "categories": [
+        "conversion",
+        "other"
+      ],
+      "keywords": [
+        "unit",
+        "单位换算",
+        "Unit Convert"
+      ],
+      "search": [
+        "unit",
+        "单位换算",
+        "danweihuansuan",
+        "dwhs",
+        "unit convert"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/unit-unit.html",
+      "sha256": "689d9a1d57d6cc3dd7fcf344d56563e41ba9aa0f1ec6d2cec4d337e4de8d1eff",
+      "size": 1892057
+    },
+    {
+      "id": "url-decoder",
+      "tool": "url",
+      "feature": "decoder",
+      "toolName": "URL编码",
+      "toolNameEn": "Url En/Decode",
+      "order": 1,
+      "name": "URL编码 · 解码",
+      "nameEn": "Url En/Decode · Decoder",
+      "description": "URL编码",
+      "category": "encoder_decoder",
+      "categories": [
+        "encoder_decoder"
+      ],
+      "keywords": [
+        "url",
+        "decoder",
+        "URL编码",
+        "解码",
+        "Url En/Decode",
+        "Decoder"
+      ],
+      "search": [
+        "url",
+        "decoder",
+        "url编码",
+        "解码",
+        "urlbianma",
+        "urlbm",
+        "jiema",
+        "jm",
+        "url en/decode"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/url-decoder.html",
+      "sha256": "c9fb90d0fb83a7985a732ebcf95c75659ccb5fa246d3e36efa5167713947a986",
+      "size": 824889
+    },
+    {
+      "id": "url-encoder",
+      "tool": "url",
+      "feature": "encoder",
+      "toolName": "URL编码",
+      "toolNameEn": "Url En/Decode",
+      "order": 0,
+      "name": "URL编码 · 编码",
+      "nameEn": "Url En/Decode · Encoder",
+      "description": "URL编码",
+      "category": "encoder_decoder",
+      "categories": [
+        "encoder_decoder"
+      ],
+      "keywords": [
+        "url",
+        "encoder",
+        "URL编码",
+        "编码",
+        "Url En/Decode",
+        "Encoder"
+      ],
+      "search": [
+        "url",
+        "encoder",
+        "url编码",
+        "编码",
+        "urlbianma",
+        "urlbm",
+        "bianma",
+        "bm",
+        "url en/decode"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/url-encoder.html",
+      "sha256": "49e13b8c4ed45913e7a461e154914327928cbed23ed929923ad610c44ea45c83",
+      "size": 824119
+    },
+    {
+      "id": "urlParse-urlParse",
+      "tool": "urlParse",
+      "feature": "urlParse",
+      "order": 0,
+      "name": "Url解析",
+      "nameEn": "Url Parse",
+      "description": "Url解析",
+      "category": "conversion",
+      "categories": [
+        "conversion"
+      ],
+      "keywords": [
+        "urlParse",
+        "Url解析",
+        "Url Parse"
+      ],
+      "search": [
+        "urlparse",
+        "url解析",
+        "urljiexi",
+        "urljx",
+        "url parse"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/urlParse-urlParse.html",
+      "sha256": "b6b6a97be2b923568cf53f7bccc38e1a7c00c8107d72a1be4d5c0083f35eddaa",
+      "size": 1164757
+    },
+    {
+      "id": "uuid-uuid",
+      "tool": "uuid",
+      "feature": "uuid",
+      "order": 0,
+      "name": "UUID生成",
+      "nameEn": "UUID",
+      "description": "UUID生成",
+      "category": "generate",
+      "categories": [
+        "generate"
+      ],
+      "keywords": [
+        "uuid",
+        "UUID生成",
+        "UUID"
+      ],
+      "search": [
+        "uuid",
+        "uuid生成",
+        "uuidshengcheng",
+        "uuidsc"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/uuid-uuid.html",
+      "sha256": "62c3c11fd91a8d74cc752337463d7297784ae3da94902b55941ff69b6cc5b58a",
+      "size": 1182753
+    },
+    {
+      "id": "variableConversion-variableConversion",
+      "tool": "variableConversion",
+      "feature": "variableConversion",
+      "order": 0,
+      "name": "变量名",
+      "nameEn": "Variable Name",
+      "description": "变量名",
+      "category": "conversion",
+      "categories": [
+        "conversion"
+      ],
+      "keywords": [
+        "variableConversion",
+        "变量名",
+        "Variable Name"
+      ],
+      "search": [
+        "variableconversion",
+        "变量名",
+        "bianliangming",
+        "blm",
+        "variable name"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/variableConversion-variableConversion.html",
+      "sha256": "08f9e98876b9d4cfa1ba7812b2a4657619da05cd1f99cd59b8575eb8abb9043c",
+      "size": 827223
+    },
+    {
+      "id": "websocket-websocket",
+      "tool": "websocket",
+      "feature": "websocket",
+      "order": 0,
+      "name": "Websocket",
+      "nameEn": "Websocket",
+      "description": "Websocket",
+      "category": "other",
+      "categories": [
+        "other"
+      ],
+      "keywords": [
+        "websocket",
+        "Websocket"
+      ],
+      "search": [
+        "websocket"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/websocket-websocket.html",
+      "sha256": "94b698c098d10f7157dcb2dabce5e6de783c5bc1274a73eb1b8f4134b4a7fb7e",
+      "size": 833159
+    },
+    {
+      "id": "zhNumber-zhNumber",
+      "tool": "zhNumber",
+      "feature": "zhNumber",
+      "order": 0,
+      "name": "中文数字转换",
+      "nameEn": "Chinese digital conversion",
+      "description": "中文数字转换",
+      "category": "conversion",
+      "categories": [
+        "conversion"
+      ],
+      "keywords": [
+        "zhNumber",
+        "中文数字转换",
+        "Chinese digital conversion"
+      ],
+      "search": [
+        "zhnumber",
+        "中文数字转换",
+        "zhongwenshuzizhuanhuan",
+        "zwszzh",
+        "chinese digital conversion"
+      ],
+      "version": "1.0.0",
+      "source": "ctool",
+      "file": "plugins/zhNumber-zhNumber.html",
+      "sha256": "946ced1f02bcd61382d5eac0741f3774c9f9a258d0a340040d786bfd5377d919",
+      "size": 831599
+    }
+  ]
+}
