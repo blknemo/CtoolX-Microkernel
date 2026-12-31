@@ -1,6 +1,6 @@
 {
     "name": "ctoolx-microkernel",
-    "version": "2.4.0",
+    "version": "2.5.0",
     "type": "module",
     "description": "CtoolX 真微内核插件版开发工具扩展：内核零内置工具，插件按需安装到独立沙箱",
     "homepage": "https://github.com/blknemo/CtoolX-Microkernel",

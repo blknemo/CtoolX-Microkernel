@@ -1,7 +1,7 @@
 {
   "format": "ctoolx-plugin-catalog",
   "version": 1,
-  "generatedAt": "2026-12-25T08:06:01.633Z",
+  "generatedAt": "2026-12-31T08:51:26.912Z",
   "source": "github.com/baiy/Ctool",
   "categories": [
     {
@@ -160,8 +160,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/aes-decrypt.html",
-      "sha256": "ddd6c37c091be7e5a410b8df45d2aa604c575ae3c7ba754a8cac4541dc151299",
-      "size": 900081
+      "sha256": "a89e05790621f342d0ca47b2fe489b9bdefa20e66e037ba83147d62bc1230d8d",
+      "size": 900209
     },
     {
       "id": "aes-encrypt",
@@ -194,8 +194,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/aes-encrypt.html",
-      "sha256": "c12eddd81347bc855728b930c35f8e07000cb71a51514c40025bd37dcb1fbbb8",
-      "size": 900169
+      "sha256": "4fbb886c8f217d1143ec83082f7e2c6efbb195127e65b87be03bce26efdd3195",
+      "size": 900297
     },
     {
       "id": "arm-armToHex",
@@ -226,8 +226,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/arm-armToHex.html",
-      "sha256": "0e34adba822bf8b7a57e8c556be925a08998bed868da5481086d672624e1068b",
-      "size": 902560
+      "sha256": "85a3f81b8ca765aadae57e7cc78f7d44e355c72a99435b0a3f039dbad0003cba",
+      "size": 902692
     },
     {
       "id": "arm-hexToArm",
@@ -258,8 +258,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/arm-hexToArm.html",
-      "sha256": "c16335a9118972bded1e7b39880666949abef1972fd98e1ade6844c314f61922",
-      "size": 902382
+      "sha256": "357b9bccb6694cf91aa9eee2b1904a79c58ff36c405b5fa11682563b0833104b",
+      "size": 902510
     },
     {
       "id": "ascii-ascii",
@@ -283,8 +283,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/ascii-ascii.html",
-      "sha256": "5a50ddb77367dd799ac5ddc7154e2e45325d2e0fda8f924f9c2bd101b8ed15a8",
-      "size": 854087
+      "sha256": "d0e9e46d781396260b487e1b9b0d6b077ef53b0825b6efd40ea376d780a5bb8d",
+      "size": 854203
     },
     {
       "id": "asn1-asn1",
@@ -313,8 +313,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/asn1-asn1.html",
-      "sha256": "8075446acf1ee0a1c3b434fb8708f5665df9589b6ca5cecfa141a1747c9319c9",
-      "size": 5559114
+      "sha256": "5bd8a2b1aed053f49e9dd12bff8864f9a130c51f7440cf22b609ca25c6bc346c",
+      "size": 5560021
     },
     {
       "id": "barcode-barcode",
@@ -342,8 +342,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/barcode-barcode.html",
-      "sha256": "2533a92c76624e577c4c5c39c92872362a22e39e34ce3bf3d04e9fc147f12851",
-      "size": 891195
+      "sha256": "cd30a70392cb25f0db1c76a338e2f9797eb2f4589a91003bb8f60c3a1f399f31",
+      "size": 891310
     },
     {
       "id": "base64-decoder",
@@ -377,8 +377,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/base64-decoder.html",
-      "sha256": "30d42232239c66a4dfcfd2ddd49f1fedaeeb581504ede0a8e2d9d19d35dcfe93",
-      "size": 824089
+      "sha256": "636f6742a3ce4b921e8c4c861ab09b216e0176a0ae3af49362dd3e1a9be502ad",
+      "size": 824204
     },
     {
       "id": "base64-encoder",
@@ -412,8 +412,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/base64-encoder.html",
-      "sha256": "9cf7b84a56c4472bb36b4b86a21ac7797c730cc6e3e0598c693e00cbf56fa284",
-      "size": 824103
+      "sha256": "a8ba560f47916ef0f207ab322039f6521887d506d648f497b1a897672d8958f1",
+      "size": 824218
     },
     {
       "id": "bcrypt-bcrypt",
@@ -438,8 +438,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/bcrypt-bcrypt.html",
-      "sha256": "b1a619537aae13d3bb84a1ca2f4e9068d8d209b88a2b97bde338f26d2068c6b2",
-      "size": 852581
+      "sha256": "91a92c5d714eafffc3ce88ba87cd13dabd0568860edceed366cb47a379d8788c",
+      "size": 852700
     },
     {
       "id": "binary-binary",
@@ -468,8 +468,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/binary-binary.html",
-      "sha256": "7ea1be81372e4f2fda185786d1428a50c27410e7007961b3cf05e2ad4df2f87e",
-      "size": 826863
+      "sha256": "0cbf78f499a70c7caf9042a732ff03cd17b01b7ed0761ff896d61c3c1f956c38",
+      "size": 826980
     },
     {
       "id": "code-code",
@@ -535,8 +535,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/code-code.html",
-      "sha256": "268943cddbb4a486657e5edc1639e080e5e9b1ea0122a942bc9f690356b03391",
-      "size": 5351665
+      "sha256": "e9bbbd72334cabfa4db4ed0e27a593133ae21f05722c0748c534393ecabbc794",
+      "size": 5352560
     },
     {
       "id": "code-run",
@@ -573,8 +573,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/code-run.html",
-      "sha256": "a4b7b89bbc2f65e1943d0bdba84fb3058c1d2519a059b73aee71a7b1c3557c2f",
-      "size": 989162
+      "sha256": "74319d0ff2c0db52ec7426659e888d3e4e249a20ab106413a52f19a2272b8055",
+      "size": 989286
     },
     {
       "id": "color-color",
@@ -602,8 +602,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/color-color.html",
-      "sha256": "02fa183aa66892f6a05f037ac603a589f94ae6755394914124ca6b4fedab5283",
-      "size": 886158
+      "sha256": "58a10c35ad8260b66920cd56f048bfb62dfe5be42160bba311f0f4dd87006daa",
+      "size": 886302
     },
     {
       "id": "crontab-crontab",
@@ -627,8 +627,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/crontab-crontab.html",
-      "sha256": "b7bf074de9256ee1b1f133cc76d13e926c46d91d55b694a8014d3098f00145ce",
-      "size": 1167298
+      "sha256": "1f37e7712bd68d6e24e8be5a85758142fffdb10032fcbb9237e9799f43ac69c5",
+      "size": 1167415
     },
     {
       "id": "dataValidation-bcc",
@@ -658,8 +658,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/dataValidation-bcc.html",
-      "sha256": "0fff93ed794681e38ef0f898a6502f2c3db0d0490046fde9ea1f51e2d6429208",
-      "size": 870177
+      "sha256": "318b5824e394fdedf7bce3f246ab87fd86a8ca6e3245b7340801c695c8592765",
+      "size": 870292
     },
     {
       "id": "dataValidation-crc",
@@ -689,8 +689,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/dataValidation-crc.html",
-      "sha256": "a181d33ec1083936f6e9014719482b7c09718f96ea3403f5abfba0669be3455d",
-      "size": 871461
+      "sha256": "910b5f7e63394c8bab4e6213dbb2e8ebb68b2c35fc7f3b389829ccfb04329989",
+      "size": 871576
     },
     {
       "id": "dataValidation-lrc",
@@ -720,8 +720,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/dataValidation-lrc.html",
-      "sha256": "c7c65db78546adfe0d19a36cd3a01fb63431dd4da81ce06eb8da51d2edb5ec4b",
-      "size": 870185
+      "sha256": "0e193edc2a7da76281dd868af25c84d5d9443d80200c9aecf6c3f75165f9a464",
+      "size": 870300
     },
     {
       "id": "des-decrypt",
@@ -754,8 +754,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/des-decrypt.html",
-      "sha256": "91baa12a55e0a5e75a349c00e5ba5aca5738acf2d97754b7ff50ed8c73e94979",
-      "size": 900408
+      "sha256": "e903e66afb8f05dda395c6058c341cdaac60794634f77c737d5c98a0cf06dfb3",
+      "size": 900536
     },
     {
       "id": "des-encrypt",
@@ -788,8 +788,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/des-encrypt.html",
-      "sha256": "1bc7a38d98102af2fbedf46bcc4c067a832146e1fd982a3ce40415747e478a1f",
-      "size": 900407
+      "sha256": "860b36161c1b550fd63882ccd7158af39fb8da4314aff46268988c47fa796249",
+      "size": 900535
     },
     {
       "id": "diffs-diffs",
@@ -818,8 +818,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/diffs-diffs.html",
-      "sha256": "61b655b5f16b865bb2a8154850a044f6b11995b50702cfb259497f24be6c1fa1",
-      "size": 5003466
+      "sha256": "3254ff3887dbda369518d6382427624db269947397b6a294c9d4f0fa1346a4fd",
+      "size": 5005097
     },
     {
       "id": "dockerCompose-dockerCompose",
@@ -848,8 +848,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/dockerCompose-dockerCompose.html",
-      "sha256": "63b98c91810f24c786490becae64f598763379d226e96a733d2d515652c25fbd",
-      "size": 942971
+      "sha256": "a49dba390bb1a30d2ba2236375cb4b151ea3dcdc49aa9068b4561085245462d2",
+      "size": 943141
     },
     {
       "id": "gzip-decoder",
@@ -882,8 +882,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/gzip-decoder.html",
-      "sha256": "4b77dba9f957791c988b78a65b7506c5649dbcb7a41371f50f9d807b7975da34",
-      "size": 872162
+      "sha256": "24078ef5b79ad6e72262fae6128bd206a16b60846c3c75d92fae326e1eb2a9ce",
+      "size": 872277
     },
     {
       "id": "gzip-encoder",
@@ -916,8 +916,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/gzip-encoder.html",
-      "sha256": "a20b752502f7c00c2a52da9cad1271405e5632811dfbaa6e6eec0718cffd079a",
-      "size": 872647
+      "sha256": "266ed1ea69fee0e34f4cb3225bd41fe17ee63e140d51f45c7267ad85eb1e21c8",
+      "size": 872762
     },
     {
       "id": "hash-hash",
@@ -955,8 +955,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/hash-hash.html",
-      "sha256": "c2be5971c1e91baef62583fa2fef3a1081543cada8ff90b7ce284ab484ba5b2b",
-      "size": 940939
+      "sha256": "aae7036f2b19dc0d9d50d18e75709cf656880606d47da9b6321a8775e35c656d",
+      "size": 941069
     },
     {
       "id": "hexString-hexToString",
@@ -992,8 +992,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/hexString-hexToString.html",
-      "sha256": "c08ab9c9cd56823d2a5a2494966822d78367e5dd3b49a55e0416b8cd41417053",
-      "size": 824539
+      "sha256": "56ff2f5da8ee5dfcc311401297008281947c52fc18a5984251b3d23db9e7b406",
+      "size": 824654
     },
     {
       "id": "hexString-stringToHex",
@@ -1029,8 +1029,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/hexString-stringToHex.html",
-      "sha256": "ed86940a6aa2485001b06d6c6e4f3903f664f4f2df53f17f3ccfc31bf1572eef",
-      "size": 824554
+      "sha256": "44087df56849052235a1572096027a2a794d813c60fc7da73306c113a31a65d0",
+      "size": 824669
     },
     {
       "id": "hmac-hmac",
@@ -1064,8 +1064,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/hmac-hmac.html",
-      "sha256": "112fd1c3a7b31f061991f41879b18a5a175ce2d860b26e480e3a9b3ed79dd1f3",
-      "size": 937965
+      "sha256": "69cfea58214593d682f3ea9f9320e8adc3ae51a63a5774568a635d3559cd928d",
+      "size": 938095
     },
     {
       "id": "html-html",
@@ -1094,8 +1094,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/html-html.html",
-      "sha256": "cce064a570baaec8343ad8b697e0003106ac9db1d557a7d28764c454243ead87",
-      "size": 831021
+      "sha256": "73ad262f19fc438ceb47d30552310fb7f12b63fa3c7a5c21fe7598d0e2601753",
+      "size": 831136
     },
     {
       "id": "httpSnippet-httpSnippet",
@@ -1125,8 +1125,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/httpSnippet-httpSnippet.html",
-      "sha256": "82acc2f34bc261e3fbbcc1c5c0dbe81930be127fb7b993a88e52f5e8dfca8348",
-      "size": 1053329
+      "sha256": "e3c1f5a3d7c677b2f1c617f15bba3096b7184262cff1594d020ef1f89d18ddd3",
+      "size": 1053569
     },
     {
       "id": "ip-ip",
@@ -1155,8 +1155,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/ip-ip.html",
-      "sha256": "850186645f2cab23bceb7fc0f00a66876865c941d5275eb372514517f409dac2",
-      "size": 1202605
+      "sha256": "9f7bfba58307c09086208e933c9f39f78f0858184dcf86fc80209ccff05dd49e",
+      "size": 1203000
     },
     {
       "id": "ipcalc-ipv4",
@@ -1189,8 +1189,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/ipcalc-ipv4.html",
-      "sha256": "9116d20e5dea4f95858ac129f2cbebd9644766660708287054870e9587b6b6e6",
-      "size": 1201247
+      "sha256": "81a85ea875cbe000a89a368a7a6beb0c96d6244fa5286d9b25b1bc3cadb6b550",
+      "size": 1201637
     },
     {
       "id": "ipcalc-ipv6",
@@ -1223,8 +1223,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/ipcalc-ipv6.html",
-      "sha256": "35630c753002bb452a2f292d4269237e7bc7cc34481641205f33496704aaa73d",
-      "size": 1178518
+      "sha256": "63cb2d9972913738c39d67ee24fb0fdb7589579e73e81f35cbe168070bc287fd",
+      "size": 1178908
     },
     {
       "id": "json-json",
@@ -1252,8 +1252,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/json-json.html",
-      "sha256": "5de64bc4e57026ffc72182c0657a3847f5655af9d0fd401afe8568d7319fa80a",
-      "size": 7148176
+      "sha256": "b640c4662b3c790e7b979fa34af898cb012ee1be7cdd5a69b4bfe903aba946cd",
+      "size": 7150393
     },
     {
       "id": "jwt-jwt",
@@ -1281,8 +1281,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/jwt-jwt.html",
-      "sha256": "148bd339573aeeeaf181130b82ef98d9fb9d52520945d088ebaa8353fd231c83",
-      "size": 1165633
+      "sha256": "3b22ff06d99b5b8a12e9d40aea8f4f21d9dcca7e6009cea795753005f25517be",
+      "size": 1166023
     },
     {
       "id": "pinyin-pinyin",
@@ -1311,8 +1311,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/pinyin-pinyin.html",
-      "sha256": "070ef5d8776699881e8ebe4c3b57873d5a295ccc7fcea7097593c105ef6c37ce",
-      "size": 1140616
+      "sha256": "764b1b3c2d4dca7b43e59fc3a8b506e67d7b6eb3e08be34fe7b92426601e349f",
+      "size": 1140733
     },
     {
       "id": "punycode-decoder",
@@ -1349,8 +1349,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/punycode-decoder.html",
-      "sha256": "32680d371be7b18d87c5198fd751a283469ca8c447169029966a326f6ab4abed",
-      "size": 826785
+      "sha256": "fae24acd70f7934ca5f3a933c69e7ab0a92d50849b9b9ff9a0c10cd0cfee9960",
+      "size": 826900
     },
     {
       "id": "punycode-encoder",
@@ -1387,8 +1387,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/punycode-encoder.html",
-      "sha256": "d8d4d784ae8f2b5de3e72a3d1c4abe7d6a1971241794c3106af3980381a8a9a6",
-      "size": 826783
+      "sha256": "19bcdd483c909643e01c1f20adbe2e5a2db844969a47fb4921b7bddfcec4b0ca",
+      "size": 826898
     },
     {
       "id": "qrCode-generate",
@@ -1426,8 +1426,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/qrCode-generate.html",
-      "sha256": "cb8dec99fb9c1498e325ef65e0edb68730bee3db357c221eec053f0eb224f3cd",
-      "size": 1046644
+      "sha256": "f83d09eccf2c5b35152c0365de8d3cffa733d007651a372d3537b75eac6ae91d",
+      "size": 1046763
     },
     {
       "id": "qrCode-parse",
@@ -1465,8 +1465,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/qrCode-parse.html",
-      "sha256": "781d989b4c3adca2490cb5bb9965bac2f9d1dafa203c1fd206ff024410478fcd",
-      "size": 1004970
+      "sha256": "2896ede5587dc26be9044839bd4e80729ced51040246deaf57714076b23d9cb7",
+      "size": 1005085
     },
     {
       "id": "rabbit-decrypt",
@@ -1499,8 +1499,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/rabbit-decrypt.html",
-      "sha256": "ff498e5154190f9b10aca74e9bac9476b00435e99281c11965a3d7bc3178c825",
-      "size": 895714
+      "sha256": "8e75717318a8b07169f6a1dbd9e38d2a14726a004df0fc0d99c8c64f21f65a2d",
+      "size": 895842
     },
     {
       "id": "rabbit-encrypt",
@@ -1533,8 +1533,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/rabbit-encrypt.html",
-      "sha256": "686b5e8c6ace7eaa83a0f33004c2a37cef30d6060cb50f02223704f411a8ef6a",
-      "size": 895802
+      "sha256": "8e0b4e8797eb0a5bcde48994df1c83aa740dc52dd1c68f50e0f1f3017243bd18",
+      "size": 895930
     },
     {
       "id": "radix-radix",
@@ -1563,8 +1563,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/radix-radix.html",
-      "sha256": "d822c65281bd76117be891f51dc6a1de7d66b38aac9b62777cb14748a699aad2",
-      "size": 847603
+      "sha256": "d11e90f548944df6facd79cab04d4940f7b1e34abc27b35a99409bae7a54319a",
+      "size": 847718
     },
     {
       "id": "randomString-randomString",
@@ -1593,8 +1593,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/randomString-randomString.html",
-      "sha256": "4f1f052d38cba302dce715769f031d4794de7df46ce2c6283b4787b30e88d535",
-      "size": 1168638
+      "sha256": "fac10fe8de8859e25dcb9047473499192cdff2a2b4f82bb187eb64e39f5490b2",
+      "size": 1169028
     },
     {
       "id": "rc4-decrypt",
@@ -1627,8 +1627,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/rc4-decrypt.html",
-      "sha256": "41c7cb84ea6d9d381362a2258c65ab2359435dc64b06affcdf4644afa072a023",
-      "size": 895629
+      "sha256": "738ee9dafcdebf64b478fa84f897d7bf5267811afdcf0911d90af77be41d8a9a",
+      "size": 895757
     },
     {
       "id": "rc4-encrypt",
@@ -1661,8 +1661,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/rc4-encrypt.html",
-      "sha256": "c86aeb972ff193082d8d5cde9a060ceb23017cb0c2e234fc7fb4a4ed6d9c9f9a",
-      "size": 895707
+      "sha256": "194536218ee60c257183751005d4c0b43304d9ddf59aeb64e85c67628ff56e0d",
+      "size": 895835
     },
     {
       "id": "regex-regex",
@@ -1690,8 +1690,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/regex-regex.html",
-      "sha256": "fc75287fa67edc1d30fcba33f1a9d176d77331b18d240fceea9dc56fa101d3b2",
-      "size": 846207
+      "sha256": "845a1894e0a289185ab3cd1f58e4a77272fbc8f2da5411511d3e5ed78ce8d577",
+      "size": 846323
     },
     {
       "id": "rsa-decrypt",
@@ -1724,8 +1724,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/rsa-decrypt.html",
-      "sha256": "957e1060dbce7eb6348325e006e9c96ec53a1f1203637535b54e9ca084c11774",
-      "size": 1130508
+      "sha256": "1cdf1fc4c8a1a38bdef04de9817e6c798db7f1f3abc6778dfdf4b3fe066ca515",
+      "size": 1130723
     },
     {
       "id": "rsa-encrypt",
@@ -1758,8 +1758,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/rsa-encrypt.html",
-      "sha256": "70321db49c0d1500a017f59cdeaebf1515c1d9729718dd9f3f354b8026c9ecc2",
-      "size": 1130590
+      "sha256": "62ea41c75a663bcbb0e10f3fe391e81f042a8eb68b49cfed7062af1f518b6410",
+      "size": 1130805
     },
     {
       "id": "serialize-serialize",
@@ -1811,8 +1811,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/serialize-serialize.html",
-      "sha256": "2efbb28f7d790d7330a0747e51b22c89466323d08b8640043fb1a03416839fcb",
-      "size": 1163914
+      "sha256": "b102457b10bdf603a581dd961ef78885e5a3eb9bb7edc714d25e237d2daf231d",
+      "size": 1164304
     },
     {
       "id": "sign-sign",
@@ -1841,8 +1841,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/sign-sign.html",
-      "sha256": "62a5a8823ec65c1074dbb4aa3a9acf6572715cb7e242b28e12c87cda6785c7e6",
-      "size": 1133372
+      "sha256": "757955dc33b1afc7c138439a4a95edf04044d80496cee186fc9be1660ca1daa7",
+      "size": 1133587
     },
     {
       "id": "sm2-decrypt",
@@ -1875,8 +1875,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/sm2-decrypt.html",
-      "sha256": "e7e667cd276b13097214c1717ddefc373de9a8f09940cb001fc5e7818b451e64",
-      "size": 867120
+      "sha256": "d43abe8a81944a9cad0badf99246a235188a7a03e49ca2216155d15041f7c0b9",
+      "size": 867235
     },
     {
       "id": "sm2-encrypt",
@@ -1909,8 +1909,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/sm2-encrypt.html",
-      "sha256": "15434430572bf374bb54c7d2d03d9ce48af6a37191cc4478ca9b90a2e3e7212f",
-      "size": 867787
+      "sha256": "919a4a2d2f408a526fa667a18c7a225216362f94962113cf0fead156e6ac3a59",
+      "size": 867902
     },
     {
       "id": "sm2-sign",
@@ -1943,8 +1943,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/sm2-sign.html",
-      "sha256": "b6dba7b3d0800acb8a713e2086251ca55878ad80b9f781c062c83bbb779195f0",
-      "size": 867095
+      "sha256": "1736bc659533ad8b0d61cca3253c2cdbc5b73d8f18a2bda40075f5d2548d095c",
+      "size": 867210
     },
     {
       "id": "sm2-verify",
@@ -1978,8 +1978,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/sm2-verify.html",
-      "sha256": "7c2cdbf75d49a7a085f252b406ae575353a369f41b9b752ac6ebdb6029f53686",
-      "size": 867893
+      "sha256": "75b8e4ef985f6c78c44bd9c703dac6713e6aef593f7c1d3776890a3012ca4914",
+      "size": 868008
     },
     {
       "id": "sm4-decrypt",
@@ -2012,8 +2012,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/sm4-decrypt.html",
-      "sha256": "edab76d52f6fca23124f844677741c9813fcd5db0bef6df065562d6df2634efd",
-      "size": 865778
+      "sha256": "4327e30b285cd8aaac0fe6b109fb4d32180f75a5397ae30caaa7042560bcce0f",
+      "size": 865893
     },
     {
       "id": "sm4-encrypt",
@@ -2046,8 +2046,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/sm4-encrypt.html",
-      "sha256": "3d52e61d4fe9378a1b355ef7be82acd7cbb7ef50230623aa1fbd8a888a0aa8ca",
-      "size": 865845
+      "sha256": "ae0299883b1cd22757b31206de2f7766a7e3fbee92066e0cea847f3b0eb9421b",
+      "size": 865960
     },
     {
       "id": "sqlFillParameter-sqlFillParameter",
@@ -2076,8 +2076,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/sqlFillParameter-sqlFillParameter.html",
-      "sha256": "82bf35ef0bbdba4c296dd1003dbe5fb5531150b3114b97470a027099d009856a",
-      "size": 826550
+      "sha256": "64a9a8737d61364b340026edb6419b9275c6c8775f110aa90525f569693af328",
+      "size": 826667
     },
     {
       "id": "text-text",
@@ -2145,8 +2145,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/text-text.html",
-      "sha256": "5247d0a2af03043137205fc8208ff1c61bc950fa4d31c912b3c29c3ab975f90e",
-      "size": 1848066
+      "sha256": "9b0e50522c30206288c1512808572053e1a8873ba3da3e4cf960d9ce9f5d7ec2",
+      "size": 1848203
     },
     {
       "id": "time-calculator",
@@ -2184,8 +2184,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/time-calculator.html",
-      "sha256": "56a0df787027a57521fe856e7f7561f783bcff8934afbef71e752dd1f57b995d",
-      "size": 837306
+      "sha256": "070dd72b55147a6aa0529a811ac4a9df12d3b46cad8cf1890b938787e5b27dfb",
+      "size": 837421
     },
     {
       "id": "time-timestamp",
@@ -2223,8 +2223,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/time-timestamp.html",
-      "sha256": "9998fd65b0743a2b15329797a6979108bf66906101fa331d1ed48a17b4ce64ae",
-      "size": 859784
+      "sha256": "f4e9ceae1eef57814da1a029474990db60ebbc19072d60e21517202158ee90e3",
+      "size": 859899
     },
     {
       "id": "time-timezone",
@@ -2262,8 +2262,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/time-timezone.html",
-      "sha256": "36c17f2aee7201a98a58c21dedcd484ba1cd330884d0076d9ca53429539cdefb",
-      "size": 857877
+      "sha256": "9cad9c3bc04df2d35f562d1fda073bb41cc90225c5787a4a0e0f116e9cbece9e",
+      "size": 857992
     },
     {
       "id": "tripleDes-decrypt",
@@ -2297,8 +2297,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/tripleDes-decrypt.html",
-      "sha256": "1d0b94511c0b150c88af76b258de708f8152dbedf5497ab85006343fee468d78",
-      "size": 900669
+      "sha256": "e37f42364c5885593f6b71c4a5f41610037cab38437d4eb5cca340128b58f43a",
+      "size": 900797
     },
     {
       "id": "tripleDes-encrypt",
@@ -2332,8 +2332,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/tripleDes-encrypt.html",
-      "sha256": "74a7c6c71bb65621130391cd66adc02f45e402d9e6b125ab58093bbf56ee5d63",
-      "size": 900668
+      "sha256": "4a41d84511ac6e1af208d0dcf99e1a3a0e074c8b29e5f62966d46f36ceb669a7",
+      "size": 900796
     },
     {
       "id": "unicode-decoder",
@@ -2366,8 +2366,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/unicode-decoder.html",
-      "sha256": "00e56a70db9299de2cb2fcb2348ab20ba66d20b4c73fbdf4a0a47bfa529edcde",
-      "size": 828894
+      "sha256": "912ae6e8658984caaa3ccf3c56053340f23cfdabc607a80963fcca28114d41cc",
+      "size": 829009
     },
     {
       "id": "unicode-encoder",
@@ -2400,8 +2400,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/unicode-encoder.html",
-      "sha256": "dc0b96afcbb3236f018c357251c59aa36dc5ff7a33b7b3c08311c2f4dbbf7693",
-      "size": 829502
+      "sha256": "eb080c74a74a56a37d8d6629a4f0ac89fc423bab14f460937ce1fa1614a5c1d7",
+      "size": 829617
     },
     {
       "id": "unit-unit",
@@ -2431,8 +2431,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/unit-unit.html",
-      "sha256": "689d9a1d57d6cc3dd7fcf344d56563e41ba9aa0f1ec6d2cec4d337e4de8d1eff",
-      "size": 1892057
+      "sha256": "b21e8b37b9bca57bbae77a8f35d78806e85e64b43b1d2223be22d2e4d8485ecf",
+      "size": 1892242
     },
     {
       "id": "url-decoder",
@@ -2470,8 +2470,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/url-decoder.html",
-      "sha256": "c9fb90d0fb83a7985a732ebcf95c75659ccb5fa246d3e36efa5167713947a986",
-      "size": 824889
+      "sha256": "35e6f0ee207a47e8319d5458b34c24fb08ce2d3060fff328607db78dec439bd6",
+      "size": 825004
     },
     {
       "id": "url-encoder",
@@ -2509,8 +2509,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/url-encoder.html",
-      "sha256": "49e13b8c4ed45913e7a461e154914327928cbed23ed929923ad610c44ea45c83",
-      "size": 824119
+      "sha256": "53a0883c9d398c5eb5737fc20af863b0f3dd18d563778f29a23cabdf0b103e6b",
+      "size": 824234
     },
     {
       "id": "urlParse-urlParse",
@@ -2539,8 +2539,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/urlParse-urlParse.html",
-      "sha256": "b6b6a97be2b923568cf53f7bccc38e1a7c00c8107d72a1be4d5c0083f35eddaa",
-      "size": 1164757
+      "sha256": "756ae383365fc2bc62fbc4bd4219586bdd29953b288309a8ba182e23029320ed",
+      "size": 1165147
     },
     {
       "id": "uuid-uuid",
@@ -2568,8 +2568,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/uuid-uuid.html",
-      "sha256": "62c3c11fd91a8d74cc752337463d7297784ae3da94902b55941ff69b6cc5b58a",
-      "size": 1182753
+      "sha256": "ce16277e8e8ca1b83f787be1ffe9c2cd520e633d23a5a2dd21d6813061375561",
+      "size": 1183143
     },
     {
       "id": "variableConversion-variableConversion",
@@ -2598,8 +2598,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/variableConversion-variableConversion.html",
-      "sha256": "08f9e98876b9d4cfa1ba7812b2a4657619da05cd1f99cd59b8575eb8abb9043c",
-      "size": 827223
+      "sha256": "93eefc2acf09fa2a56e7ff87da718f3e5b1ffe0f0f3350edf983860b63c244cc",
+      "size": 827340
     },
     {
       "id": "websocket-websocket",
@@ -2623,8 +2623,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/websocket-websocket.html",
-      "sha256": "94b698c098d10f7157dcb2dabce5e6de783c5bc1274a73eb1b8f4134b4a7fb7e",
-      "size": 833159
+      "sha256": "4d68b26c9aa27a40d2ff73870c2a645af51f1769c9844809b9d3e65782355f65",
+      "size": 833274
     },
     {
       "id": "zhNumber-zhNumber",
@@ -2653,8 +2653,8 @@
       "version": "1.0.0",
       "source": "ctool",
       "file": "plugins/zhNumber-zhNumber.html",
-      "sha256": "946ced1f02bcd61382d5eac0741f3774c9f9a258d0a340040d786bfd5377d919",
-      "size": 831599
+      "sha256": "74699c79753e9bb6ad629f09cafc0978b6b64deb6b10c24a5fdeba5890469ffc",
+      "size": 831714
     }
   ]
 }

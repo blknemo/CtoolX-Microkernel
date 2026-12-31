@@ -43,12 +43,80 @@ const ALLOWED_URL_PROTOCOLS = new Set(["http:", "https:", "mailto:"]);
 const ALLOWED_FETCH_PROTOCOLS = new Set(["http:", "https:"]);
 
 /**
- * 宿主代发请求的域名白名单：proxy.domains（插件库配置层声明的在线能力域名）
- * 与 manifest.host_permissions（扩展实际被授予的 host 权限）的交集。
- * 这样插件即使拿到 proxyFetch 桥，也无法借宿主权限访问任意站点；
- * 同时内核无需硬编码任何具体工具域名，权限即白名单。
+ * 宿主代发请求的保护参数（针对插件「接口测试」场景的合理上限）：
+ *   - 超时：默认 30s、硬上限 60s。插件测试接口常遇到挂死的服务端，
+ *     没有超时会永久 pending 并卡住插件 UI；硬上限防止插件传超大值变相禁用超时。
+ *   - 体积：响应体 5MB 上限。响应经 postMessage 结构化克隆传给沙箱，
+ *     超大响应（如误下载的二进制文件）会瞬间撑爆插件页内存，必须截断。
  */
-const isProxyFetchHostAllowed = (hostname: string): boolean => {
+const PROXY_FETCH_DEFAULT_TIMEOUT_MS = 30_000;
+const PROXY_FETCH_MAX_TIMEOUT_MS = 60_000;
+const PROXY_FETCH_MAX_BODY_BYTES = 5 * 1024 * 1024;
+
+/**
+ * 流式读取响应体并施加体积上限。
+ * 为什么不用 resp.text() 一步到位：text() 会把整个响应读进内存后才返回，
+ * 无法在中途刹车；用 ReadableStream 逐块累计字节数，到达上限立即 cancel 下游，
+ * 只保留已读的前 5MB，并把 truncated 标记返回给插件展示。
+ */
+const readBodyWithLimit = async (resp: Response): Promise<{body: string; truncated: boolean}> => {
+    if (!resp.body) {
+        return {body: "", truncated: false};
+    }
+    const reader = resp.body.getReader();
+    const decoder = new TextDecoder("utf-8");
+    let received = 0;
+    let truncated = false;
+    let text = "";
+    try {
+        while (true) {
+            const {done, value} = await reader.read();
+            if (done) {
+                break;
+            }
+            received += value.byteLength;
+            if (received > PROXY_FETCH_MAX_BODY_BYTES) {
+                // 只保留未超限的字节，其余丢弃；主动 cancel 让浏览器停止下载
+                const overflow = received - PROXY_FETCH_MAX_BODY_BYTES;
+                text += decoder.decode(value.subarray(0, value.byteLength - overflow), {stream: true});
+                truncated = true;
+                await reader.cancel().catch(() => {
+                    // cancel 失败不影响结果，响应连接由浏览器最终回收
+                });
+                break;
+            }
+            text += decoder.decode(value, {stream: true});
+        }
+    } finally {
+        reader.releaseLock();
+    }
+    // flush 解码器，处理跨 chunk 截断的多字节字符
+    text += decoder.decode();
+    return {body: text, truncated};
+};
+
+/**
+ * 宿主代发请求的域名判定。
+ *
+ * 两级判定，优先级从高到低：
+ *   1. 运行时授权（Chrome/Edge 扩展环境）：chrome.permissions.contains 按 origin 精确查询，
+ *      同时覆盖两类来源——manifest.host_permissions 的静态授权（github.io/jdoodle 等内置在线能力）
+ *      与用户在设置页通过 optional_host_permissions 按需授权的动态 origin。
+ *      用户显式授权是最强的允许信号：它同时表达了「用户知情」与「目标明确」两层语义，
+ *      因此命中即放行，不再叠加静态域名清单限制。
+ *   2. 静态白名单兜底（非扩展环境，如 Web/Tauri 无 chrome.permissions）：退回
+ *      proxy.domains（插件库配置层声明的在线能力域名）与 manifest.host_permissions 的交集，
+ *      行为与旧版完全一致。
+ *
+ * 这样插件即使拿到 proxyFetch 桥，也无法借宿主权限访问未经用户授权的任意站点；
+ * 同时内核不硬编码任何具体工具域名，权限即白名单。
+ */
+
+/** 从解析后的 URL 构造 Chrome 权限系统的 origin 匹配模式，如 https://api.example.com:8080/* */
+const originPatternOf = (parsed: URL): string => `${parsed.protocol}//${parsed.host}/*`;
+
+/** 旧版静态白名单：proxy.domains ∩ manifest.host_permissions 的交集判定 */
+const isHostInStaticAllowlist = (hostname: string): boolean => {
     const inDomains = proxy.getDomains().some(
         (domain) => hostname === domain || hostname.endsWith(`.${domain}`),
     );
@@ -69,6 +137,26 @@ const isProxyFetchHostAllowed = (hostname: string): boolean => {
         const host = rest.split("/")[0].replace(/^\*\./, "");
         return Boolean(host) && (hostname === host || hostname.endsWith(`.${host}`));
     });
+};
+
+/**
+ * 判定宿主是否被允许代发到该地址（异步：chrome.permissions.contains 是回调/Promise API）。
+ * 权限 API 异常时不直接放行，落入静态白名单兜底，保证「失败即收紧」的安全默认。
+ */
+const isProxyFetchHostAllowed = async (parsed: URL): Promise<boolean> => {
+    const permissionsApi = (globalThis as any).chrome?.permissions;
+    if (permissionsApi?.contains) {
+        try {
+            const granted = await permissionsApi.contains({origins: [originPatternOf(parsed)]});
+            if (granted) {
+                return true;
+            }
+        } catch {
+            // 查询失败视为「未知」，继续走静态白名单兜底而非直接拒绝，
+            // 避免权限 API 偶发异常导致内置在线能力（如 Jdoodle）整体不可用。
+        }
+    }
+    return isHostInStaticAllowlist(parsed.hostname);
 };
 
 /**
@@ -197,7 +285,7 @@ export const createPluginBridge = (
                     break;
                 }
                 case "proxyFetch": {
-                    // 沙箱插件是不透明源，无法携带扩展 host 权限；由宿主按白名单代发请求。
+                    // 沙箱插件是不透明源，无法携带扩展 host 权限；由宿主按授权/白名单代发请求。
                     const target = String(payload.url || "");
                     let parsed: URL;
                     try {
@@ -206,8 +294,11 @@ export const createPluginBridge = (
                         fail(new Error(`无效的代请求地址: ${target}`));
                         break;
                     }
-                    if (!ALLOWED_FETCH_PROTOCOLS.has(parsed.protocol) || !isProxyFetchHostAllowed(parsed.hostname)) {
-                        fail(new Error(`不允许代请求该地址: ${parsed.origin}`));
+                    if (!ALLOWED_FETCH_PROTOCOLS.has(parsed.protocol) || !(await isProxyFetchHostAllowed(parsed))) {
+                        fail(new Error(
+                            `不允许代请求该地址: ${parsed.origin}。`
+                            + `请在「设置 → 网络权限」中授权 ${parsed.protocol}//${parsed.host} 后重试`,
+                        ));
                         break;
                     }
                     const method = String(payload.method || "GET").toUpperCase();
@@ -232,24 +323,49 @@ export const createPluginBridge = (
                         headers.set("Ctool-Proxy-Url", target);
                         fetchUrl = setting.proxy_url;
                     }
-                    const resp = await fetch(fetchUrl, {
-                        method,
-                        headers,
-                        body: method === "GET" || method === "HEAD" ? undefined : payload.body,
-                        credentials: "omit",
-                    });
-                    const responseHeaders: Record<string, string> = {};
-                    resp.headers.forEach((value, key) => {
-                        responseHeaders[key] = value;
-                    });
-                    const result: ProxyFetchResponse = {
-                        ok: resp.ok,
-                        status: resp.status,
-                        statusText: resp.statusText,
-                        headers: responseHeaders,
-                        body: await resp.text(),
-                    };
-                    reply(result);
+                    // 超时保护：插件可传 timeoutMs（1ms ~ 60s），不传用默认 30s；
+                    // 用 AbortController 在超时后中断 fetch，避免挂死请求永久占用插件页。
+                    const timeoutMs = Math.min(
+                        Math.max(Number(payload.timeoutMs) || PROXY_FETCH_DEFAULT_TIMEOUT_MS, 1),
+                        PROXY_FETCH_MAX_TIMEOUT_MS,
+                    );
+                    const controller = new AbortController();
+                    const timer = setTimeout(() => controller.abort(), timeoutMs);
+                    const startedAt = performance.now();
+                    try {
+                        const resp = await fetch(fetchUrl, {
+                            method,
+                            headers,
+                            body: method === "GET" || method === "HEAD" ? undefined : payload.body,
+                            credentials: "omit",
+                            signal: controller.signal,
+                        });
+                        const responseHeaders: Record<string, string> = {};
+                        resp.headers.forEach((value, key) => {
+                            responseHeaders[key] = value;
+                        });
+                        const {body, truncated} = await readBodyWithLimit(resp);
+                        const result: ProxyFetchResponse = {
+                            ok: resp.ok,
+                            status: resp.status,
+                            statusText: resp.statusText,
+                            headers: responseHeaders,
+                            body,
+                            elapsedMs: Math.round(performance.now() - startedAt),
+                            truncated,
+                        };
+                        reply(result);
+                    } catch (e) {
+                        // AbortError 说明是超时主动中断，翻译成更友好的错误信息
+                        if ((e as Error)?.name === "AbortError") {
+                            fail(new Error(`请求超时（${timeoutMs / 1000}s），已中断。可在插件中设置更长的超时时间`));
+                        } else {
+                            fail(e);
+                        }
+                    } finally {
+                        // 无论成功失败都清理定时器，防止定时器回调触碰已废弃的 controller
+                        clearTimeout(timer);
+                    }
                     break;
                 }
                 case "theme":

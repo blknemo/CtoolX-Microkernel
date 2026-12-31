@@ -46,6 +46,10 @@
         "https://api.jdoodle.com/*",
         "https://armconverter.com/*"
     ],
+    "optional_host_permissions": [
+        "http://*/*",
+        "https://*/*"
+    ],
     "commands": {
         "_execute_action": {},
         "panel": {

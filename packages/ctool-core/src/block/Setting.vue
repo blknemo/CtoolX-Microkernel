@@ -93,6 +93,10 @@
                     </template>
                 </Align>
             </template>
+            <template v-if="networkPermissionSupported">
+                <span>{{ $t('main_network_permission') }}</span>
+                <NetworkPermission/>
+            </template>
             <template v-if="platform.isUtools()">
                 <span>uTools</span>
                 <div>
@@ -129,6 +133,7 @@ import platform from "@/helper/platform"
 import {getLocaleName} from "@/i18n"
 import UtoolsKeyword from "./utools/Keyword.vue"
 import Common from "./Common.vue";
+import NetworkPermission from "./NetworkPermission.vue";
 import {version, buildTimestamp} from "@/helper/util";
 import {proxy} from "ctool-config"
 import event from "@/event"
@@ -151,6 +156,10 @@ const localeOptions = locales.map((item) => {
 })
 
 const {state: clipboardState} = useClipboardPermission()
+
+// 「网络权限」区块只在存在 chrome.permissions 的 Chromium 扩展环境渲染；
+// Web/Tauri/uTools 无浏览器权限体系，隐藏该区块避免无效设置项
+const networkPermissionSupported = Boolean((globalThis as any).chrome?.permissions?.request)
 
 // 从设置页跳转到插件管理：ExtendPage 自带互斥替换，打开插件管理时会自动关闭设置页
 const openPluginManager = () => event.dispatch('open_plugin_manager')

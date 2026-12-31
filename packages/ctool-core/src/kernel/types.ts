@@ -80,6 +80,11 @@ export interface ProxyFetchRequest {
     method?: string;
     headers?: Record<string, string>;
     body?: string;
+    /**
+     * 请求超时毫秒数（宿主用 AbortController 中断 fetch）。
+     * 不传时宿主用默认 30s；宿主侧硬上限 60s，防止插件传超大值变相禁用超时。
+     */
+    timeoutMs?: number;
 }
 
 /** 宿主代请求结果，形状对齐浏览器 Response 的必要字段，便于 axios 适配层构造响应 */
@@ -89,6 +94,10 @@ export interface ProxyFetchResponse {
     statusText: string;
     headers: Record<string, string>;
     body: string;
+    /** 从发起请求到响应头+正文读取完成的总耗时（毫秒，四舍五入），供插件展示请求耗时 */
+    elapsedMs?: number;
+    /** 响应体超过宿主体积上限（5MB）被截断时为 true；body 仍返回已读取的前 5MB 内容 */
+    truncated?: boolean;
 }
 
 /** 插件 → 宿主的请求类型 */

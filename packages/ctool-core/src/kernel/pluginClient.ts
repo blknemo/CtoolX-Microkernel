@@ -22,7 +22,13 @@ const CHANNEL = "ctool-plugin";
 const pending = new Map<string, {resolve: (value: any) => void; reject: (reason: Error) => void}>();
 let context: PluginContext | null = null;
 
-const send = (type: PluginRequestType, payload?: any): Promise<any> => {
+/**
+ * 向宿主发送请求并等待回复。
+ * @param timeoutMs 插件侧兜底超时；默认 10s 覆盖 copy/paste/storage 等轻量操作。
+ *   proxyFetch 必须传更长的兜底（请求耗时 + 宿主侧 AbortController 超时的裕量）：
+ *   否则插件侧会抢在宿主超时保护生效前拒绝慢请求，让宿主的 30s/60s 超时形同虚设。
+ */
+const send = (type: PluginRequestType, payload?: any, timeoutMs = 10000): Promise<any> => {
     const requestId = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
     return new Promise((resolve, reject) => {
         let timer: ReturnType<typeof setTimeout> | undefined;
@@ -44,7 +50,7 @@ const send = (type: PluginRequestType, payload?: any): Promise<any> => {
             if (pending.has(requestId)) {
                 settle(() => reject(new Error(`插件请求 ${type} 超时`)));
             }
-        }, 10000);
+        }, timeoutMs);
     });
 };
 
@@ -107,7 +113,10 @@ const api: PluginClientApi = {
         return send("openUrl", {url}).then(() => undefined);
     },
     proxyFetch(request: ProxyFetchRequest): Promise<ProxyFetchResponse> {
-        return send("proxyFetch", request);
+        // 插件侧兜底 = 请求超时（与宿主 AbortController 同源计算，1s~60s）+ 15s 裕量。
+        // 裕量覆盖宿主读取响应体、postMessage 回传的开销；兜底只在宿主真正失联时触发。
+        const requestTimeout = Math.min(Math.max(Number(request?.timeoutMs) || 30000, 1), 60000);
+        return send("proxyFetch", request, requestTimeout + 15000);
     },
     getTheme(): Promise<string> {
         return send("theme");
