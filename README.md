@@ -8,7 +8,15 @@
 - 插件在 `sandbox.html` 的独立 iframe 中运行，只通过 `window.$ctool` 调用宿主能力；
 - 运行链式复用 Ctool 的工具注册、路由、搜索、分类与最近使用逻辑，因此 UI 仍保留 Ctool 的布局与交互。
 
-> **仓库边界（2027-01-02 起）**：本仓只包含扩展宿主（沙箱、`$ctool` 桥、插件管理器、adapter）。插件源码、公共目录与插件工具链全部位于 `blknemo/CtoolX-Plugins`（见其 `README.md` 与 `CONTRIBUTING.md`），本仓可随时自由切换公有/私有，不影响插件生态。运行期两端仅通过契约层 [`blknemo/CtoolX-Plugin-API`](https://github.com/blknemo/CtoolX-Plugin-API)（npm 包 `@ctoolx/plugin-api`）对接：`window.$ctool` 桥接口、catalog 格式与 `apiVersion` 版本协商都以该包的声明为准，本仓不复制这些定义。
+> **仓库边界（2027-01-02 起）**：本仓只包含扩展宿主（`packages/host` 与 `packages/ctool-adapter/*`：沙箱、`$ctool` 桥、插件管理器、平台适配器）。三仓关系：
+>
+> | 仓库 | 可见性 | 角色 | 依赖 |
+> | --- | --- | --- | --- |
+> | **CtoolX-Microkernel**（本仓） | 可私有 | 扩展宿主 | → `@ctoolx/plugin-api`、`@ctoolx/ui` |
+> | [CtoolX-SDK](https://github.com/blknemo/CtoolX-SDK) | 公开 | 公共层：`@ctoolx/plugin-api`（契约）+ `@ctoolx/ui`（共享 UI/工具库） | 无 |
+> | [CtoolX-Plugins](https://github.com/blknemo/CtoolX-Plugins) | 公开 | 插件源码、catalog 与自包含工具链（`toolchain/`） | → `@ctoolx/plugin-api`、`@ctoolx/ui` |
+>
+> 内核与插件之间**没有直接依赖**，都只依赖公共仓：`window.$ctool` 桥接口、catalog 格式与 `apiVersion` 版本协商以 `@ctoolx/plugin-api` 为准，组件/helper/store/i18n 以 `@ctoolx/ui` 为准，本仓不复制这些实现。
 
 > **维护插件 / 新增插件**：请前往 [CtoolX-Plugins](https://github.com/blknemo/CtoolX-Plugins) 的 `CONTRIBUTING.md`，工具链协议见该仓 `toolchain/tools-builder/README.md`。
 

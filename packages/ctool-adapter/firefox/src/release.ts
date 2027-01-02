@@ -1,5 +1,5 @@
 import {copyCoreDist, release, replaceFileContent, version} from "ctool-adapter-base";
-import {proxy} from "ctool-config";
+import proxy from "@ctoolx/ui/config-impl/proxy";
 import {cpSync, mkdirSync, rmSync} from "fs";
 import {join} from "path";
 

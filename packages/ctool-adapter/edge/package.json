@@ -10,13 +10,13 @@
         "platform-release": "pnpm run release"
     },
     "dependencies": {
-        "ctool-adapter-base": "workspace:*",
-        "ctool-config": "workspace:*"
+        "ctool-adapter-base": "workspace:*"
     },
     "devDependencies": {
         "@types/chrome": "^0.0.193",
         "@types/node": "catalog:",
         "tsup": "catalog:",
-        "typescript": "catalog:"
+        "typescript": "catalog:",
+        "@ctoolx/ui": "github:blknemo/CtoolX-SDK#v1.1.3&path:/packages/ui"
     }
 }

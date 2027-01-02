@@ -10,9 +10,7 @@ const lists = [
     "packages/ctool-adapter/tauri",
     "packages/ctool-adapter/utools",
     "packages/ctool-adapter/web",
-    "packages/ctool-config",
-    "packages/ctool-core",
-    "packages/ctool-site",
+    "packages/host",
 ];
 
 lists.forEach(item => {

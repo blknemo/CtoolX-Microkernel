@@ -1,5 +1,6 @@
 import {copyCoreDist, release, replaceFileContent, version, getAdditionData} from "ctool-adapter-base";
-import {tools, ToolInterface, FeatureInterface, AllLocaleStructure} from "ctool-config";
+import type {ToolInterface, FeatureInterface, AllLocaleStructure} from "@ctoolx/ui/config";
+import {tools} from "@ctoolx/ui/config";
 import {CustomCmd, customCmds} from "./config";
 import {join} from "path";
 import {cpSync, mkdirSync, rmSync} from "fs";

@@ -1,4 +1,4 @@
-import {StorageDataStructure, StorageDataStructureInterface, StorageInterface} from "ctool-config";
+import type {StorageDataStructure, StorageDataStructureInterface, StorageInterface} from "@ctoolx/ui/config";
 
 const PREFIX = "_system_"
 

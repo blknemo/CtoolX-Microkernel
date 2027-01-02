@@ -1,4 +1,4 @@
-import {PlatformRuntime} from "ctool-config";
+import type {PlatformRuntime} from "@ctoolx/ui/config";
 
 declare global {
     interface Window {

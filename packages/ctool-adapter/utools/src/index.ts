@@ -1,12 +1,5 @@
-import {
-    PlatformRuntime,
-    StorageInterface,
-    toolExists,
-    getTool,
-    FeatureInterface,
-    tools,
-    Initializer,
-} from "ctool-config";
+import type {PlatformRuntime, StorageInterface, Initializer, FeatureInterface} from "@ctoolx/ui/config";
+import {toolExists, getTool, tools} from "@ctoolx/ui/config";
 import storageUtools from "./storage";
 
 type FeatureItem = { feature: FeatureInterface, cmds: string[] }

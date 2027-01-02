@@ -31,8 +31,8 @@ const get = () => {
 
 // 清理 core dist 文件 github action 中使用
 const clear = () => {
-    rmSync(join(__dirname, "packages/ctool-core/dist/.git"), { recursive: true, force: true });
-    rmSync(join(__dirname, "packages/ctool-core/dist/.nojekyll"), { force: true });
+    rmSync(join(__dirname, "packages/host/dist/.git"), { recursive: true, force: true });
+    rmSync(join(__dirname, "packages/host/dist/.nojekyll"), { force: true });
 };
 
 const run = () => {

@@ -1,4 +1,5 @@
-import {FeatureInterface, getTool} from "ctool-config";
+import type {FeatureInterface} from "@ctoolx/ui/config";
+import {getTool} from "@ctoolx/ui/config";
 
 export type CustomCmd = {
     type: "regex" | "over"

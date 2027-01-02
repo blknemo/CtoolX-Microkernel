@@ -1,7 +1,7 @@
 import type {VercelRequest, VercelResponse} from '@vercel/node';
 import {IncomingMessage, ServerResponse, ClientRequest} from "http";
 import httpProxy from "http-proxy";
-import {proxy as proxyConfig} from "ctool-config";
+import proxyConfig from "@ctoolx/ui/config-impl/proxy";
 import url from "url";
 
 export default function (request: VercelRequest | IncomingMessage, response: VercelResponse | ServerResponse) {

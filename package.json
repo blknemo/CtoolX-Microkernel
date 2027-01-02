@@ -8,13 +8,13 @@
     "author": "Nemo",
     "license": "MIT",
     "scripts": {
-        "initialize": "pnpm --filter ctool-config run build && pnpm --filter ctool-adapter-base run build && pnpm -r run adapter-build",
-        "check": "pnpm run initialize && pnpm --filter ctool-core run check",
-        "dev": "pnpm run initialize && pnpm --filter ctool-core run dev",
-        "build": "pnpm run initialize && pnpm --filter ctool-core run build",
+        "initialize": "pnpm --filter ctool-adapter-base run build && pnpm -r run adapter-build",
+        "check": "pnpm run initialize && pnpm --filter ctoolx-host run check",
+        "dev": "pnpm run initialize && pnpm --filter ctoolx-host run dev",
+        "build": "pnpm run initialize && pnpm --filter ctoolx-host run build",
         "release": "node release.cjs && pnpm run build && pnpm -r run platform-release",
         "only-release": "node release.cjs && pnpm -r run platform-release",
-        "vercel-build": "pnpm run build && pnpm --filter ctool-site run build",
+        "vercel-build": "pnpm run build",
         "clear": "node clear.cjs"
     },
     "devDependencies": {
@@ -24,7 +24,7 @@
         "typescript": "catalog:"
     },
     "dependencies": {
-        "ctool-config": "workspace:*",
-        "http-proxy": "^1.18.1"
+        "http-proxy": "^1.18.1",
+        "@ctoolx/ui": "github:blknemo/CtoolX-SDK#v1.1.3&path:/packages/ui"
     }
 }

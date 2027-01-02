@@ -2,7 +2,7 @@
  * 组装 Chrome/Edge 扩展发布目录（纯内核，零插件 HTML）。
  *
  * 为什么需要这一步：
- * 1. ctool-core 的 Vite 构建产物（dist/）与 chrome 适配器的静态资源
+ * 1. host 的 Vite 构建产物（dist/）与 chrome 适配器的静态资源
  *    （resources/：manifest.json、_locales、sandbox.html）分属两个包，需要合并；
  * 2. manifest.json 中的 ##version## 与 ##permissions## 是构建期占位符，
  *    分别替换为 package.json 的版本和空串（host_permissions 已在 manifest 显式列出）；
@@ -19,7 +19,7 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
-const DIST = path.join(ROOT, "packages/ctool-core/dist");
+const DIST = path.join(ROOT, "packages/host/dist");
 const RES = path.join(ROOT, "packages/ctool-adapter/chrome/resources");
 const OUT = path.join(ROOT, "_release/ctoolx_chrome_unpacked");
 const STALE = path.join(ROOT, "node_modules/.cache/ctoolx-stale-assets");

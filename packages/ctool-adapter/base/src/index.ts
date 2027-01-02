@@ -6,7 +6,7 @@ export const getPath = (path = "") => {
 }
 
 export const getCoreDistPath = () => {
-    const path = getPath('packages/ctool-core/dist')
+    const path = getPath('packages/host/dist')
     if (!existsSync(path)) {
         throw new Error(`core dist path "${path}" not found`)
     }
@@ -59,7 +59,7 @@ export const getRootPackageJson = (): Record<string, any> => {
 }
 
 export const getAdditionData = (): Record<string, any> => {
-    return JSON.parse(readFileSync(getPath('packages/ctool-core/dist/ctool.addition.json')).toString())
+    return JSON.parse(readFileSync(getPath('packages/host/dist/ctool.addition.json')).toString())
 }
 
 export const version = (): string => {
