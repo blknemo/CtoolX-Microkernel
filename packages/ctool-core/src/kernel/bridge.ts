@@ -20,9 +20,16 @@ import platform from "@/helper/platform";
 import hostStorage from "@/helper/storage";
 import kernelEvent from "@/event";
 import useSetting from "@/store/setting";
-import type {PluginContext, PluginMessage, PluginRequestType, ProxyFetchResponse} from "./types";
+// 协议类型与通道常量来自契约层 @ctoolx/plugin-api：内核只是该契约的宿主侧实现，
+// 不再在本地重复声明一份（否则契约变更时两侧必然漂移）。
+import {
+    PLUGIN_CHANNEL,
+    type PluginContext,
+    type PluginMessage,
+    type PluginRequestType,
+    type ProxyFetchResponse,
+} from "@ctoolx/plugin-api";
 
-const CHANNEL = "ctool-plugin";
 const STORAGE_PREFIX = "ctool_plugin_data_";
 
 /**
@@ -172,7 +179,7 @@ export const createPluginBridge = (
 ): (() => void) => {
     /** 向插件 iframe 发送消息；reply 必须带 requestId 以匹配插件侧 Promise */
     const post = (type: PluginRequestType | "init" | "reply", payload?: any, requestId?: string, ok = true, error?: string) => {
-        const message: PluginMessage = {channel: CHANNEL, type, payload, requestId, ok, error};
+        const message: PluginMessage = {channel: PLUGIN_CHANNEL, type, payload, requestId, ok, error};
         iframe.contentWindow?.postMessage(message, "*");
     };
 
@@ -185,10 +192,11 @@ export const createPluginBridge = (
             return;
         }
         const data = event.data as PluginMessage | undefined;
-        if (!data || data.channel !== CHANNEL) {
+        if (!data || data.channel !== PLUGIN_CHANNEL) {
             return;
         }
-        const payload = data.payload || {};
+        // 语义上仍是"未经验证的 JSON"，host 侧按请求类型自行读取字段并做 String()/类型收窄
+        const payload: any = data.payload || {};
         const reply = (value: any) => post("reply", value, data.requestId, true);
         const fail = (err: unknown) => post("reply", undefined, data.requestId, false, (err as Error)?.message || String(err));
 
@@ -372,7 +380,10 @@ export const createPluginBridge = (
                     reply(document.getElementsByTagName("html")[0].dataset.theme || "light");
                     break;
                 case "locale":
-                    reply(useSetting().items.locale || "zh_CN");
+                    // 不能直接回 useSetting().items.locale：它的默认值是 "_default"（跟随默认语言），
+                    // 并不是宿主界面真正生效的语言；以 i18n 写在 <html data-locale> 上的值为准，
+                    // 与 PluginHost 下发给插件 init context.locale 的来源保持一致。
+                    reply(document.getElementsByTagName("html")[0].dataset.locale || "zh_CN");
                     break;
                 default:
                     fail(new Error(`未知的插件请求类型: ${data.type}`));

@@ -21,49 +21,17 @@
  */
 import registry, {KERNEL_LOCALES, asStringArray} from "./registry";
 import {CATALOG_URL_KEY, DEFAULT_CATALOG_URL, getCatalogUrl, resolvePluginUrl} from "./catalogUrl";
-import type {PluginManifest, PluginRecord} from "./types";
+import type {PluginManifest} from "@ctoolx/plugin-api";
 
-/** 公共库目录条目：由 tools-builder/builder/build.mjs 自动生成 */
-export interface CatalogPlugin {
-    id: string;
-    tool: string;
-    feature: string;
-    toolName?: string;
-    toolNameEn?: string;
-    order?: number;
-    name: string;
-    nameEn?: string;
-    description?: string;
-    category: string;
-    categories?: string[];
-    keywords?: string[];
-    search?: string[];
-    version: string;
-    source?: string;
-    file: string;
-    sha256?: string;
-    size?: number;
-}
-
-/** 目录下发的分类定义：显示名随 catalog.json 走，内核语言包不内置领域分类名 */
-export interface CatalogCategory {
-    id: string;
-    nameZh?: string;
-    nameEn?: string;
-}
-
-export interface CatalogData {
-    format: string;
-    version: number;
-    generatedAt?: string;
-    source?: string;
-    categories?: CatalogCategory[];
-    /** 菜单布局元数据：由插件库下发、内核不写死顺序（可当作无代码的「布局包」） */
-    categoryOrder?: string[];
-    categoryToolOrder?: Record<string, string[]>;
-    common?: string[];
-    plugins: CatalogPlugin[];
-}
+// 目录格式契约（CatalogPlugin / CatalogCategory / CatalogData）的唯一来源是 @ctoolx/plugin-api：
+// 由插件库仓的 build.mjs 生成、本仓 marketplace 消费，两侧共用同一份类型定义与 format 常量。
+import {
+    isCatalogData,
+    type CatalogCategory,
+    type CatalogData,
+    type CatalogPlugin,
+} from "@ctoolx/plugin-api";
+import type {PluginRecord} from "./types";
 
 // 目录地址常量与 URL 解析统一由 catalogUrl.ts 提供（registry.ts 与 marketplace.ts 共享同一来源）；
 // 对外保留命名导出，避免破坏既有调用方。
@@ -115,7 +83,7 @@ export const fetchCatalog = async (catalogUrl = getCatalogUrl()): Promise<Catalo
         throw new Error(`HTTP ${response.status}`);
     }
     const data = await response.json();
-    if (data?.format !== "ctoolx-plugin-catalog" || !Array.isArray(data.plugins)) {
+    if (!isCatalogData(data)) {
         throw new Error("不是有效的 CtoolX 插件目录（格式不匹配）");
     }
     // 目录里可附带菜单布局元数据（分类顺序 / 工具顺序 / 默认常用），
@@ -125,7 +93,7 @@ export const fetchCatalog = async (catalogUrl = getCatalogUrl()): Promise<Catalo
         categoryToolOrder: data.categoryToolOrder && typeof data.categoryToolOrder === "object" ? data.categoryToolOrder : undefined,
         common: Array.isArray(data.common) ? data.common.map(String) : undefined,
     });
-    return data as CatalogData;
+    return data;
 };
 
 /** 比较语义化版本：仅用于判断「是否有更新」，非严格 semver 全量实现 */
@@ -190,6 +158,9 @@ export const installFromCatalog = async (
         categoryName: categoryDef ? {zh: categoryDef.nameZh || entry.category || "other", en: categoryDef.nameEn || entry.category || "other"} : undefined,
         keywords: asStringArray(entry.keywords),
         version: entry.version || "1.0.0",
+        // 契约版本必须随目录条目带进清单：漏传会让 installCustomPlugin 的版本协商
+        // 永远读到 undefined（按 v1 放行），导致内核无法拒绝面向新一代契约的插件
+        apiVersion: entry.apiVersion,
         author: entry.source || "ctool",
     };
     await registry.installCustomPlugin(

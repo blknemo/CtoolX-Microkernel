@@ -30,7 +30,15 @@ import PluginHost from "./PluginHost.vue";
 import event from "@/event";
 import {pluginStoragePrefix} from "./bridge";
 import {getCatalogUrl, resolvePluginUrl} from "./catalogUrl";
-import type {PluginManifest, PluginRecord, PluginSource} from "./types";
+// 跨端契约来自契约层 @ctoolx/plugin-api；本文件只保留内核内部运行态类型 PluginRecord
+import {
+    SUPPORTED_PLUGIN_API_VERSIONS,
+    isSupportedPluginApiVersion,
+    resolveManifestApiVersion,
+    type PluginManifest,
+    type PluginSource,
+} from "@ctoolx/plugin-api";
+import type {PluginRecord} from "./types";
 
 /** 旧版单键全量持久化键（仅用于迁移旧数据，不再写入） */
 const STORAGE_KEY = "ctool_microkernel_plugins";
@@ -138,6 +146,10 @@ export const KERNEL_LOCALES: Record<string, {zh_CN: string; en: string}> = {
     main_ui_plugin_invalid_id: {zh_CN: "插件 ID 须为字母、数字、下划线或连字符，且不能与内置工具重名", en: "Invalid or conflicting plugin ID"},
     main_ui_plugin_invalid_name: {zh_CN: "请填写插件名称", en: "Plugin name is required"},
     main_ui_plugin_invalid_source: {zh_CN: "请填写单文件 HTML 插件源码", en: "Single-file HTML source is required"},
+    main_ui_plugin_invalid_api: {
+        zh_CN: "插件声明的契约版本（API v{v}）与当前内核支持的版本（v{supported}）不兼容",
+        en: "Plugin targets API v{v}, which this kernel (v{supported}) cannot run",
+    },
     main_ui_plugin_invalid_bundle: {zh_CN: "插件包 JSON 格式不正确，请检查文件内容", en: "Invalid plugin bundle JSON format"},
     main_ui_plugin_duplicate_id: {zh_CN: "插件 ID 已存在，请换一个", en: "Plugin ID already exists"},
     main_ui_plugin_library: {zh_CN: "插件库", en: "Plugin Library"},
@@ -505,7 +517,8 @@ const applyAll = () => {
     }
     appliedTools.clear();
 
-    const enabled = records.value.filter(item => item.enabled);
+    // 不兼容当前契约版本的记录不进入运行时容器（存储里可能残留旧内核写入或被外部篡改的记录）
+    const enabled = records.value.filter(item => item.enabled && isRecordCompatible(item));
     injectLocales(enabled);
     const groups = new Map<string, {category: string; features: {name: string; order: number}[]}>();
     for (const item of enabled) {
@@ -620,13 +633,36 @@ const getPlugin = (id: string): PluginRecord | undefined => {
 };
 
 /**
+ * 契约版本协商：拒绝 apiVersion 不被当前内核支持的插件。
+ *
+ * 为什么单独抽成函数：写入插件记录的入口不止一个（目录安装 / 手写保存走 installCustomPlugin，
+ * 导入插件包走 importBundle），版本校验必须在每个入口都生效，否则任一路径都能绕过协商；
+ * 启动加载与运行解析（applyAll / resolvePluginRecord）再各自过滤一遍，兜住存储里已有的旧记录。
+ * 缺失 apiVersion 的历史插件按 v1 解释（见 @ctoolx/plugin-api 的版本策略）。
+ */
+const assertSupportedApiVersion = (apiVersion: unknown): void => {
+    const declaredApiVersion = resolveManifestApiVersion(apiVersion);
+    if (!isSupportedPluginApiVersion(declaredApiVersion)) {
+        throw new Error(
+            KERNEL_LOCALES.main_ui_plugin_invalid_api.zh_CN
+                .replace("{v}", String(declaredApiVersion))
+                .replace("{supported}", SUPPORTED_PLUGIN_API_VERSIONS.join(" / ")),
+        );
+    }
+};
+
+/** 已持久化记录是否与当前内核契约兼容（防止旧存储/外部导入的非法版本进入运行时） */
+const isRecordCompatible = (item: PluginRecord): boolean =>
+    isSupportedPluginApiVersion(resolveManifestApiVersion(item.apiVersion));
+
+/**
  * 按路由参数 (工具组名, 功能名) 解析出真正被执行的插件记录。
  * 例如 /tool/plugin/base64/encoder → base64-encoder；
  * 单功能插件 /tool/plugin/json → json-json。
  * 只返回启用中的插件，保证已卸载/禁用的路由不会白屏。
  */
 const resolvePluginRecord = (tool: string, feature?: string): PluginRecord | undefined => {
-    const candidates = records.value.filter(item => item.enabled && groupToolOf(item) === tool);
+    const candidates = records.value.filter(item => item.enabled && isRecordCompatible(item) && groupToolOf(item) === tool);
     if (!candidates.length) return undefined;
     if (feature) {
         return candidates.find(item => groupFeatureOf(item) === feature);
@@ -674,6 +710,9 @@ const installCustomPlugin = async (
     if (!sourceCode.trim()) {
         throw new Error(KERNEL_LOCALES.main_ui_plugin_invalid_source.zh_CN);
     }
+    // 版本协商前移到安装期：插件声明它面向哪一代契约，不兼容的直接拒绝落盘，
+    // 避免装进注册表后在某个页签点击时才因为契约缺能力而崩掉。
+    assertSupportedApiVersion(manifest.apiVersion);
     if (!overwriteExisting && customRecords.value.some(item => item.id === id)) {
         throw new Error(KERNEL_LOCALES.main_ui_plugin_duplicate_id.zh_CN);
     }
@@ -710,6 +749,10 @@ const installCustomPlugin = async (
 const setEnabled = async (id: string, enabled: boolean): Promise<void> => {
     const target = customRecords.value.find(item => item.id === id);
     if (target) {
+        // 启用不兼容插件等于绕过安装期协商，这里同样拒绝；禁用始终允许
+        if (enabled) {
+            assertSupportedApiVersion(target.apiVersion);
+        }
         const previous = target.enabled;
         target.enabled = enabled;
         try {
@@ -784,6 +827,13 @@ const importBundle = async (json: string): Promise<{imported: number; errors: st
             errors.push(`跳过非法插件: ${item?.id || "(无 ID)"}`);
             continue;
         }
+        // 导入包与目录安装同样来自外部，必须走同一套版本协商，否则可以绕过安装期校验把不兼容插件塞进注册表
+        try {
+            assertSupportedApiVersion(item.apiVersion);
+        } catch (e) {
+            errors.push(`跳过不兼容插件 ${item.id}：${(e as Error).message}`);
+            continue;
+        }
         const record: PluginRecord = {
             id: item.id,
             name: String(item.name || item.id),
@@ -796,6 +846,9 @@ const importBundle = async (json: string): Promise<{imported: number; errors: st
             order: typeof item.order === "number" && Number.isFinite(item.order) ? item.order : undefined,
             description: String(item.description || ""),
             version: String(item.version || "1.0.0"),
+            // 契约版本随导入包保留并归一化为数字（导出→导入→再导出不丢失协商依据）；
+            // 缺失时按 v1 记，与加载语义一致
+            apiVersion: resolveManifestApiVersion(item.apiVersion),
             category: String(item.category || DEFAULT_CATEGORY),
             // 导出包里带有公共库安装时持久化的分类中英文名，导入时一并保留，
             // 否则分享给他人后菜单分类会退化成英文分类 key（如 encryption）。

@@ -221,7 +221,8 @@
  */
 import {computed, onMounted, reactive, ref} from "vue";
 import registry, {asStringArray} from "@/kernel/registry";
-import marketplace, {type CatalogData, type CatalogPlugin} from "@/kernel/marketplace";
+import marketplace from "@/kernel/marketplace";
+import type {CatalogData, CatalogPlugin} from "@ctoolx/plugin-api";
 import {categories} from "@/config";
 import Message from "@/helper/message";
 import useOperate from "@/store/operate";
@@ -512,7 +513,14 @@ const exportPlugins = () => {
 const applyImport = async (json: string) => {
     try {
         const result = await registry.importBundle(json);
-        Message.success(`已导入 ${result.imported} 个插件${result.errors.length ? `，跳过 ${result.errors.length} 项` : ""}`);
+        // 跳过项的原因（非法 / 版本不兼容）必须显示给用户，否则只会看到「跳过 N 项」却不知道为何被拒
+        const skipped = result.errors.length ? `，跳过 ${result.errors.length} 项（${result.errors[0]}）` : "";
+        const text = `已导入 ${result.imported} 个插件${skipped}`;
+        if (result.errors.length && result.imported === 0) {
+            Message.error(text);
+        } else {
+            Message.success(text);
+        }
         importText.value = ""; showImport.value = false;
     } catch (e) {
         Message.error((e as Error).message);

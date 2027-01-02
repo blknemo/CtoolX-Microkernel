@@ -32,7 +32,8 @@ import {onUnmounted, watch} from "vue";
 import {useRoute} from "vue-router";
 import registry from "./registry";
 import {createPluginBridge} from "./bridge";
-import type {PluginContext} from "./types";
+// 上下文类型与契约版本来自 @ctoolx/plugin-api：init 握手时把宿主实现的契约版本一并下发
+import {PLUGIN_API_VERSION, type PluginContext} from "@ctoolx/plugin-api";
 
 const route = useRoute();
 let frame = $ref<HTMLIFrameElement | null>(null);
@@ -66,6 +67,7 @@ const attachBridge = () => {
         theme: (document.getElementsByTagName("html")[0].dataset.theme || "light") as PluginContext["theme"],
         locale: document.getElementsByTagName("html")[0].dataset.locale || "zh_CN",
         source: record.source,
+        apiVersion: PLUGIN_API_VERSION,
     };
     disposeBridge = createPluginBridge(frame, context, record.sourceCode);
 };

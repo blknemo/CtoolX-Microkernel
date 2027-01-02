@@ -8,6 +8,7 @@
         "preview": "vite preview"
     },
     "dependencies": {
+        "@ctoolx/plugin-api": "github:blknemo/CtoolX-Plugin-API#v1.0.0",
         "@ltd/j-toml": "^1.38.0",
         "@monaco-editor/loader": "^1.4.0",
         "@prettier/plugin-php": "^0.22.0",

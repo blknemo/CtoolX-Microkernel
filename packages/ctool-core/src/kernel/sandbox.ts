@@ -10,14 +10,18 @@
  * 数据流向：
  *   宿主 PluginHost → postMessage(render, {html: 用户源码}) → sandbox.ts 拆分 HTML/CSS/JS
  *   → 静态结构写入 #ctool-plugin-root，<style> 注入 <head>，<script> 用 new Function 执行
- *   → 插件通过 window.$ctool（pluginClient.ts）经 postMessage 调用宿主能力。
+ *   → 插件通过 window.$ctool（由契约包 @ctoolx/plugin-api/client 注入）经 postMessage 调用宿主能力。
  *
  * 为什么用 new Function 而不是创建 <script> 元素：
  *   sandbox CSP 为 "script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline'"，
  *   允许 eval 但不允许 inline script 标签；用 new Function(code)() 才与 CSP 严格一致。
  *   new Function 在全局作用域执行，插件中声明的 function / var 可正常跨脚本块共享。
  */
-import "./pluginClient";
+// 客户端实现（postMessage 信封、requestId 配对、超时）已下沉到契约层 @ctoolx/plugin-api/client：
+// 本仓只负责把它装到 window.$ctool 上，沙箱页不再自带一份协议实现。
+import {installPluginClient} from "@ctoolx/plugin-api/client";
+
+installPluginClient();
 
 const SANDBOX_CHANNEL = "ctool-plugin-sandbox";
 
